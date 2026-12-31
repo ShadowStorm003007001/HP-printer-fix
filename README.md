@@ -76,3 +76,10 @@ Windows 11 中文桌面小应用：打开 `.docx` / `.pdf`，DOCX 可编辑，PD
 ## 最新配色（2027-01-01 02:20）
 
 顶栏改为亮白底黑字，已移除软件内顶栏应用图标；欢迎页“HP printer fix”印章改为黑色、正放不倾斜；下方标签/文档区/底部栏改为 WPS 风格的稍深浅白灰（viewer #eef0f2）。详见 ACCEPTANCE §21 与截图 49、50。
+
+
+## 打包与开源（2027-01-01）
+
+- 本机完整可运行包：`D:\HP printer fix`（含 node_modules，约 579 MB；双击其中的 `start.cmd` 启动）。
+- 公开仓库：https://github.com/ShadowStorm003007001/HP-printer-fix （MIT License；`main` 分支）。
+- 仓库文件只含源码、测试样张、验收文档/截图与构建脚本，不含 node_modules / 测试临时文件。详见 ACCEPTANCE §22。

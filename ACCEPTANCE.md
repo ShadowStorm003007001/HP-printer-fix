@@ -280,3 +280,12 @@
 - 已改 style.css：.topbar 由深蓝渐变改为 #ffffff、文字 #111111、底边浅灰线；顶栏按钮文字 #111、hover/分隔线配色同步；顶栏文件名/未保存标记黑色；formatbar 白底、标签/提示文字改黑；welcome 背景改 #f0f2f4（去掉蓝灰装饰纹），.welcome-seal 黑字黑边、去掉 rotate(-3deg) 与红色内描边、正放；viewer 背景 #eef0f2，标签栏/底部 viewerbar/statusbar 改中性浅灰（WPS 风格略深白）；--bg 改 #f0f2f4。
 - 实测（重启生产 main 后 CDP）：document 无 .brand-mark；.welcome-seal computed color rgb(17,17,17)、transform none；.topbar background rgb(255,255,255)、color rgb(17,17,17)；body background rgb(240,242,244)。欢迎页与打开 5 页样张均截图复核；打开后 viewer bg rgb(238,240,242)、顶栏文件名颜色 rgb(17,17,17)、文件名仍严格居中（center 633 / 1266，与品牌/按钮无重叠）。截图 docs/screenshots/49-restyle-white-top-welcome.png、50-restyle-white-top-doc-open.png。
 - 本轮只改配色、欢迎页印章字样式与移除顶栏图标，没有改功能；未重跑打印。旧 §19 所述“顶栏图标”已被本节要求的移除替代。
+
+
+## 22. D 盘打包与 GitHub 开源（2027-01-01 02:27–02:42）
+
+- **D 盘可运行包**：`D:\HP printer fix`，共 578,775,525 字节；包含 `src/`、`docs/`、`assets/`、`bin/`、`test-files/`、`node_modules/`（含 Electron 与 LibreOffice kit 引擎，可离线运行）、`start.cmd` 等。复制时排除了 `.tmp-test`、`.runtime-temp` 和渲染缓存目录。用该包的 `start.cmd` 带 `--remote-debugging-port=9224` 打开 `D:\HP printer fix\test-files\纸序双面打印验收样张.docx`：窗口 title 正确，CDP 显示 location 为 `file:///D:/HP%20printer%20fix/src/renderer/index.html`，appState.meta.pageCount=5，页图 naturalHeight=1796（真实五页渲染成功）。
+- **GitHub 仓库**：https://github.com/ShadowStorm003007001/HP-printer-fix ，Public，默认分支 `main`，描述为“Windows 11 本地 DOCX/PDF 阅读、编辑与应用内两趟双面打印；HP LaserJet P1106 手动双面修复。”。首次提交 `8d20060`（104 files, 6666 insertions）：源码、测试样张、验收文档与截图、图标、MIT LICENSE、THIRD_PARTY_NOTICES.md、.gitignore。未上传 node_modules 和 `.tmp-test`。GitHub API 200 检查 `private=false`、`default_branch=main`，root contents 列出 README/ACCEPTANCE/LICENSE/src/assets/docs 等，raw README 可读。浏览器改从仓库 README URL 硬导航后截图 51 确认文件列表存在。
+- **认证**：使用 Git Credential Manager（系统 credential.helper=manager）的浏览器 OAuth，Edge 中已登录 GitHub 账号 ShadowStorm003007001。授权页经用户保存的 GitHub 密码自动填充并确认（未读取或输出密码明文），GCM 显示 Authentication Succeeded。首次 push 在 OAuth 后卡住已取消重试；第二次 OAuth（浏览器已记住授权）后 push 完成：`main -> origin/main`、`branch main set up to track origin/main`。
+- **开源文件**：新增 MIT LICENSE（Copyright 2027 ShadowStorm003007001）、THIRD_PARTY_NOTICES.md、.gitignore；README 顶部加仓库与许可证链接，package.json 加 repository/homepage 字段。D 盘文件夹同时也是 git 工作区，已设置 local user.name=ShadowStorm003007001 / user.email=874590351@qq.com。
+- **证据**：`docs/screenshots/51-github-public-repo-after-push.png`（GitHub 仓库首页：分支 main、1 Branch、1 Commit、文件与目录、Public、MIT license、README）。
