@@ -1,0 +1,30 @@
+{
+  "name": "zhixu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HP printer fix — 本地 DOCX/PDF 阅读、编辑与双面打印",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "set ELECTRON_RUN_AS_NODE=&& electron . --no-sandbox",
+    "build:print-helper": "build.cmd"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@deepseek-ai/libreoffice-kit": "0.2.5",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "electron": "^39.8.10"
+  },
+  "allowScripts": {
+    "electron@39.8.10": true,
+    "koffi@3.1.1": true
+  },
+  "productName": "HP printer fix",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ShadowStorm003007001/HP-printer-fix.git"
+  },
+  "homepage": "https://github.com/ShadowStorm003007001/HP-printer-fix#readme"
+}

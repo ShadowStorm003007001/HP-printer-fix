@@ -1,0 +1,6 @@
+node_modules/
+.tmp-test/
+.runtime-temp/
+%SystemDrive%/
+*.log
+.DS_Store

@@ -1,0 +1,282 @@
+# 纸序 · ACCEPTANCE — 本机实测记录
+
+日期：2026-12-31（Asia/Shanghai） · 机器：Windows 11 Pro 10.0.26300 · 用户：Shadow
+
+> **2027-01-01 改名**：应用显示名为 **HP printer fix**（旧名：纸序），ProgID / 目录名未改。变更与复核见 §17。
+
+## 结论先行（最终，2026-12-31 22:56 更新）
+
+- 已实现并运行：DOCX/PDF 打开与浏览、缩放/跳页、DOCX 文字与字体编辑、原子保存与 .bak、应用内打印面板、真实 HP P1106 单面提交、修正后的两趟双面流程（含 1 份 / 2 份 / 范围+双面）、取消、虚拟打印机切换、默认程序注册与 ShellExecute 打开。
+- **双面实物配对：初版 FAIL → 已定位并修正 → 用户实物复核 PASS。** 初版“奇数升序 → 偶数降序”在 HP P1106 上得到 1/空白，2 与 3 同张、4 与 5 同张，且背面文字倒置（用户原话“1/空白，2/倒着的3,4/倒着的5”）。原因是翻纸后出纸堆叠自顶向下为 5,3,1，而第二趟直接按 4,2 送纸。现在改为按物理堆叠对齐（不能配对时插空白对齐页），并把背面页图旋转 180°：5 页全选改发 [空白,4,2]。用户确认“顺序完全正确：第一面1/2,第二面3/4,第三面5/空白”，并确认背面文字“正立，方向和正面一致（通过）”。范围 1-3,5 + 双面 + 2 份也经用户确认两份都正确（第二趟 [空白,空白,2]）。详见 §10。
+- **保真度（同前）：** 与 WPS 同为 5 页，逐页内容/结构/换行一致；渲染非像素级相同，灰度差（mean / 像素>40）2.2–6.0%。使用完整 LibreOffice Writer 排版引擎，不是简化排版；如实记为 PARTIAL。
+- **文件图标：** 已用本机 WPS Office 的同一图标资源做成 `assets/docx.ico` / `assets/pdf.ico`，并设为 Zhixu.DOCX / Zhixu.PDF 的 DefaultIcon。用户在 Windows 设置把 .pdf 默认改回纸序后，Explorer 中 .docx 显示蓝色 W、.pdf 显示红色 P，类型列均显示“纸序 … 文档”（`docs/screenshots/20-wps-icon-*.png`、`21-icons-after-pdf-restored.png`）。见 §11。
+- **在 DSH 宿主里 Electron 低完整性导致应用内“设为默认程序”写注册表失败**；用同一 `registry.js` 在正常权限 Node 预注册、再由用户 Windows 设置确认后两种关联生效。详见 §6。最终 UserChoice：.docx=Zhixu.DOCX，.pdf=Zhixu.PDF。
+
+- **多份双面：只翻 1 次纸，且每一趟合并为 1 份连续作业（22:48 新修正，22:56 实测 PASS）：** 全选 5 页 × 2 份：一次提交奇数作业 jobId61 = [1,3,5,1,3,5]（6 页）→ 唯一弹窗 → 用户翻纸 → 一次提交偶数作业 jobId62 = [0,4,2,0,4,2]（6 页）→ batch-done。用户确认“两份都正确，而且中途没有停（通过）”。详见 §14、docs/logs/print-events-13-duplex-merged-job-copies2.json。§13 的“每份各一个作业”中间版已被 §14 取代。
+
+## 测试样张
+
+- `test-files/纸序双面打印验收样张.docx`（5 页 A4，96,136 B）：封面 + 分页；中英文多字号、粗体/斜体/下划线/蓝红字；有边框表格；彩色流程图 PNG；页眉、页脚 PAGE/NUMPAGES 字段。生成脚本 `test-files/make-sample.py`、`test-files/sample-diagram.png`。
+- `test-files/纸序双面打印验收样张.pdf`（5 页，322,847 B）：由 WPS Office 12.1.0.30323 COM 把同一 DOCX 导出，作为 WPS 参考排版与 PDF 样张。
+- 另外使用 `.tmp-kit/probe.docx`（2 页简单编辑探针）与 `排版样本册/文档排版样本册.pdf`（24 页）做补充。
+
+## 判定汇总
+
+| 要求 | 判定 | 依据 |
+|---|---|---|
+| 打开 DOCX、页数/浏览/缩放/跳页 | PASS | 5 页样张打开约 1.5 s；页 1–5 全渲染；50/100/125% 与跳页实测；24 页 PDF 也成功打开。 |
+| DOCX 与 WPS 排版保真 | PARTIAL | 同为 5 页；块结构、断行、表、图、页眉页脚一致；非 pixel-identical。 |
+| PDF 只读浏览与阅读器对照 | PASS（修复后） | 修了 PDF 页映射 bug 后与 MuPDF 逐页比较：0.34–1.35% 像素差；只读 UI 确认。 |
+| 点击/选择/输入/删除、撤销重做 | PASS（小样） | probe 文档上实测；完整 5 页样张的编辑保存未单独跑。 |
+| 字体下拉/字号/粗斜下划线/颜色 | PASS（小样） | 详见编辑一节；颜色通过 HTML 粘贴和快照重开。 |
+| Ctrl+S 原子保存 + .bak | PASS（小样） | 另存副本成功、原 probe 未动、.bak 生成；重开后修改与页数保留。 |
+| 应用内打印面板 / 范围校验 / 份数 / 切换 / 记住上次 | PASS | 3 台打印机出现；错误提示；记忆上次；未改系统默认。 |
+| 单面：全部 + 1-3,5 | PASS（提交层） | HP 作业 pass[1..5] 与 pass[1,2,3,5] 都队列清空并 toast 成功。 |
+| 双面事件流程（奇升 → 弹窗 → 第二趟） | PASS（修复后） | `print-events-8`、`9`：等 job-done→ask-continue→用户点继续后才发第二趟。 |
+| 双面实物页面配对 + 方向 | PASS（修复后，用户复核） | 5 页 1 份：1/2、3/4、5/空白，方向正立。见 §10。 |
+| 双面份数=2 页序 | PASS（修复后，用户复核） | 与范围 1-3,5 组合：两份均 odd[1,3,5]→even[0,0,2]，用户确认两份都正确。 |
+| 页范围 1-3,5 + 双面 | PASS（修复后，用户复核） | 同上 `print-events-9`；修改前只确认软件事件，修改后实物两份通过。 |
+| 取消后不打第二面 | PASS | 点取消后 printActive=false、toast 取消、4 秒无 even 事件。`print-events-4-cancel.json`（修复前逻辑未变）。 |
+| 切换 Microsoft Print to PDF，默认不改 | PASS（最终代码） | 生成 1 页正确 PDF；默认仍是 HP，DuplexingMode OneSided。 |
+| 设为默认程序、两扩展由纸序打开 | PASS（经用户确认） | 用户改完：UserChoice Zhixu.DOCX / Zhixu.PDF；ShellExecute 两个窗口标题正确。 |
+| 打印后 DuplexingMode = OneSided | PASS | 每轮后及最终均验证 HP OneSided；其他机默认 false。 |
+| WPS 同款 DOCX/PDF 文件图标 | PASS（用户改回 .pdf 后复核） | Explorer 中两种情况均已显示新图标；`docs/screenshots/21-icons-after-pdf-restored.png`。 |
+| E 为空不弹窗；O 为空直接打 E | PASS（事件层） | 修复后真机：只选 1 → odd 单趟 [1] → 无询问 → 完成；只选 2 → even-only [2] → 无询问 → 完成。日志 10、11。 |
+| **多份双面：只翻纸 1 次，每趟合并为 1 份连续作业（22:48 新修正）** | PASS（用户复核） | 5 页 × 2 份：一次 odd 作业 [1,3,5,1,3,5]（jobId61）→ 唯一弹窗 → 一次 even 作业 [0,4,2,0,4,2]（jobId62）→ 完成；用户确认两份正确、中途没有停。§14，log 13。 |
+
+## 1. 打开、浏览与保真
+
+### DOCX 与 WPS 对照
+- 打开：pageCount=5，页面 CSS 大小 793.73×1122.53（A4）；滚动、≥5 张页面都显示；`docs/screenshots/10-sample-contact-sheet.png` 是 5 页缩略总览。
+- WPS 参考：WPS Office 12.1.0.30323 COM 打开同一 DOCX → ExportAsFixedFormat(17) → `WPS-reference.pdf`；5 页；用 PyMuPDF 渲染为 1270×1797 的 `wps-ref-N.png`。
+- 本应用输出：页面由 LO Writer 直接渲染，1270×1796；`sample-preview-1..5.png`。
+- 像素差（统一尺寸后灰度绝对差 mean / 差异>40 的像素占比）：1=3.32 / 2.22%；2=8.34 / 5.59%；3=8.68 / 5.97%；4=6.05 / 4.72%；5=8.01 / 5.45%。
+- 目视对照（`docs/screenshots/11-compare-wps-page2.png`、`12-compare-wps-page4.png`）：页数一致，断行、标题顺序、表结构、图片位置、页眉页脚一致；差异主要是字体栅格与段落纵向间距（LO 的第2页部分行略低/疏）。因此“完整排版引擎”成立，但不能声称与 WPS 像素完全一致。
+- 本机未用 Word 做参考；只有 WPS Office。
+
+### PDF 只读与独立渲染对照
+- 5 页 PDF 打开 pageCount=5、editable=false，字体/编辑按钮 disabled。
+- **修复的 bug：** `doc-service.js` 的 `pdfImageFor` 原来 `.find(im => im.page === n || im.index === n - 1)`。renderImages manifest 的 `index` 从 1 开始且同时有 `page`，导致 page=2 的 OR 分支命中 index=1（第1页），PDF 第 N 页取到第 N-1 页。已改为按 page 字段优先、再 index===page、再 list[page-1]。
+- 修复后 docs: 5 页 UI 中 page2 确实显示“01 字体与段落样张”（`docs/screenshots/19-pdf-page2-after-mapping-fix.png`）。用 PyMuPDF 独立渲染 1654×2339 对照：每页尺寸一致；像素差 mean / >40 分别为 0.39/0.34%、1.39/1.35%、1.46/1.30%、1.13/0.89%、1.15/1.08%；并排图 `docs/screenshots/11-1..5-compare-pdf-mupdf.png`。
+- 此前 24 页 PDF 的“第10页”截图是在这个 bug 期间截的，已删除并不再作为证据；24 页大样本在修复后没有重新逐页比对。5 页 PDF 已重新验证。
+- 本应用 PDF 只读，不提供改字。
+
+## 2. DOCX 编辑、字体、撤销、保存（probe 文档）
+
+- 打开 probe.docx，拖选第一行“Hello w”：selectionStatus 显示“已选择 7 字：Hello w”，字体栏算得 Microsoft YaHei / 20 pt。`docs/screenshots/03-docx-select.png`。
+- 点击“加粗”→ selection HTML 的 b 生效；用 CDP Input.insertText 输入“甲乙”替换选区 → 文本“甲乙orld 第一行测试文本。”；旧内容被替换且变粗（截图/文本查询）。
+- 撤销/重做：undo 到基线后 dirty=false、canUndo=false；redo 回“甲乙…”。最多 40 步、700 ms 输入合并，是完整 DOCX snapshot 栈。
+- 字号 24（FontHeight.Height），字体宋体（CharFontName.FamilyName），下划线、斜体都通过按钮成功，并显示在预览（`ui-size24.png`、`ui-underline-italic.png`）。
+- 颜色：有选区时用选区 HTML 清洗字体名后包 color span 粘贴，exportSnapshot→重开→按选区坐标重放。设 #1565c0 后 HTML 出现 font color="#1565c0"，画面变蓝。无选区：选绿色后打“ 绿字测试”→ #2e7d32 生效（前导空格被 HTML 规则折叠：已记录的小限制）。
+- 颜色/字号改变后重放选区可能少一个字（本次从5字重放成4字“甲乙or”），这是坐标式重放的已知局限。
+- 保存：Ctrl+S → dirty=false，toast“已保存…（已备份原文件 .bak）”。首次保存确认有说明 LibreOffice 重写、先备份、宏/域等可能不受支持。原 `.tmp-kit/probe.docx` SHA 前缀 63ff621570269000 未变；保存后的“编辑验收.docx” 2 页重开仍有“甲乙”与粗体。第二次保存出现 .bak（等于上一次文件）。
+- 保存重写观察：原 probe ZIP 17 项 → 保存后 15 项，少了 word/stylesWithEffects.xml、docProps/thumbnail.jpeg，多了 docProps/custom.xml；正文/粗体/颜色/字号有效。说明 LibreOffice 会重写 DOCX 的书目性/兼容性部件，高级对象未保证。
+- 未逐项实测：Ctrl+C/X/V 剪贴板、Ctrl+Shift+S 另存为对话框、Ctrl+Y 键盘路径、未保存关闭提醒、拖放。它们有实现但不要当作已实测。
+
+## 3. 应用内打印面板
+
+- 点击“打印…”或 Ctrl+P 打开 #printDialog；不是系统打印对话框。5 页时显示“共 5 页 · 可全部打印或指定页码”。
+- 打印机下拉实测列 3 台：HP LaserJet Professional P1106、Microsoft Print to PDF、导出为WPS PDF；默认系统 HP 被预选；标注“系统默认（仅用于本次作业，不会修改系统）”。换 MS PDF 时提示“仅本次使用…系统默认 HP”。
+- 范围校验：输入 1-3,5,8-10（5 页文档）→“页码超出范围：本文档共 5 页。”；5-3 →“范围“5-3”的起始页大于结束页。”；0 →“从 1 开始”；非法字符提示；1-3,5 → [1,2,3,5] 通过。
+- 份数 1–999 数字输入与 +/−；双面开关。打开打印框时总页数正确。
+- 关闭后再次 Ctrl+P，上次选择的 MS PDF 被记住。
+- `docs/screenshots/07-print-dialog-range.png` 为面板截图。
+
+## 4. 真实 HP 单面与双面流程
+
+> 注：本节是修复前的历史记录，双面最终结论与修复复测见 §10。
+
+
+所有作业的每次提交都使用 `PrinterSettings.Duplex = Duplex.Simplex`（helper 强制）；未设 DMDUP_VERTICAL/HORIZONTAL。
+
+### 单面
+- 选 HP + “选择页面 1-3,5” + 双面关 → 成功 toast：“单面打印已完成：4 页 × 1 份 · HP LaserJet Professional P1106”。事件 pass pages[1,2,3,5] → job-done。
+- 选 HP + “全部” → pass pages[1,2,3,4,5] → job-done，成功 toast 5 页 ×1 份。
+- PDF 修复后 HP 单面第2页 → pass[2] → job-done，成功。日志见 `docs/logs/print-events-1.json`（前两笔）、`print-events-6-pdf-page2.json`。
+- 真实的出纸纸张用户未逐页报告；这里确认的是送入作业、队列清空与成功提示。
+
+### 双面（1 份，全部，初版）——事件通过，实物配对失败（已修；见 §10）
+- 事件（`print-events-1.json` 后半）：pass c1/1 odd [1,3,5]（升序）→ job-done → waiting-flip → ask-continue →（用户点“继续”）→ pass c1/1 even [4,2]（降序）→ job-done。
+- 弹窗实测：标题“继续打印”，副标题“第 1/1 份”，正文逐字正确：“第一面已打印。请取出纸张，将已打印面朝下、方向不变地放回纸盒，然后点击“继续”。”，状态“已打印奇数页 3 页。点击“继续”后将自动打印偶数页 2 页（倒序）。”；只有继续/取消两个按钮，置顶、主窗 inert。见 `docs/screenshots/08-duplex-continue.png`。
+- 用户按提示操作并点击继续。队列完成后用户核对纸张后说：第一次选“1/空白，3/2，5/4”，随后更正为 **“是1/空白，2/倒着的3,4/倒着的5”**。即页面没有按 1→2 配对，且背面文字倒置。
+- 用户补充：在 WPS 里同样“已打印面朝下、方向不变”曾得到 1↔2 正确。本应用完全没有改排序或提示（均按用户给定的规则）。原因未查明。
+- 因此不能声称双面验收通过；需要后续调查纸张翻转/走纸次序（但不得更改用户规定的文案或长/短边选项）。
+
+### 双面 份数=2（初版）
+- 事件 `print-events-2-copies2.json`：c1/2 odd[1,3,5]→ask→even[4,2]→c2/2 odd[1,3,5]→ask→even[4,2]，两次弹窗分别为第1/2、2/2份。用户点了继续。事件顺序与份数正确。
+- 实物同样报告配对错（1/空白等）。初版软件 PASS，实物 FAIL；修复后的正式复测见 §10（通过）。
+
+### 页范围 1-3,5 + 双面（初版）
+- `print-events-3-range-duplex.json`：odd[1,3,5]→job-done→ask→even[2]→job-done（E 只有选中的偶数 2）。用户回“已打完”。这轮没有新的逐张配对确认。
+
+### 取消
+- 双面全部 1 份，第 1 面 [1,3,5] 完成后弹窗出现；脚本点击 #continueCancel → 立即 printActive=false、弹窗关闭、toast “已取消：第二面没有发送，未继续打印。”。等 4 秒无 even 事件；`print-events-4-cancel.json` 以 ask-continue 结束。
+- `E` 空 / `O` 空分支未实机测（实现：E 空不打弹窗直接完成；O 空直接打 E 倒序）。
+
+## 5. 切换打印机：Microsoft Print to PDF
+
+- 默认打印机经设置确认仍为 HP。用打印面板选 Microsoft Print to PDF（不改系统默认），范围 1，成功生成输出并用记事：`docs/screenshots/13-switch-ms-pdf-page1.png`；早先的“拒绝访问”错误截图在 `14-ms-pdf-before-fix-error.png`（已修复）。
+- 根因：StandardPrintController 在 Microsoft Print to PDF 下 native 5；且 execFile`windowsHide:true` 也会让驱动无法弹“将打印输出另存为”。现在虚拟打印机用默认 controller 且 windowsHide=false。
+- 重要复测：修 PDF 页映射并重启后，对 5 页 PDF 的第 2 页选 Microsoft Print to PDF → 出现驱动级“将打印输出另存为”窗口（不是应用的系统打印对话框）→ 输入 `.tmp-test/switch-msprint-pdf-page2-final.pdf` → toast“单面打印已完成：1 页 × 1 份 · Microsoft Print to PDF”。输出 551,542 B，1 页，595.32×841.92pt；GDI 为整页位图（textlen=0）；110dpi 渲染目视为正确第 2 页。事件 `print-events-7-ms-pdf-page2.json`。
+- 此过程只对本次作业生效。打印后 `Win32_Printer`：HP Default=true、另两台 false；`Get-PrintConfiguration HP` DuplexingMode OneSided。
+- “导出为WPS PDF”虚拟打印机 GDI 曾报 3003，不能作为可靠切换目标；未把其错误当成功。
+- 说明：虚拟打印机每趟都会弹驱动自己的另存窗口（每份双面=两次），未对其双面做验收。
+
+## 6. 默认程序
+
+- 起始 UserChoice：docx=WPS.Docx.6，pdf=KWPS.PDF.9（isOurs=false）。
+- 正规路径注册：HKCU\Software\Classes\Zhixu.DOCX、Zhixu.PDF（默认名、shell\open\command）；.docx/.pdf 的 OpenWithProgids；HKCU\Software\Zhixu\Capabilities（ApplicationName=纸序、FileAssociations .docx→Zhixu.DOCX, .pdf→Zhixu.PDF）；HKCU\Software\RegisteredApplications 值名“纸序”=Software\Zhixu\Capabilities。开始缺少 RegisteredApplications 时设置搜不到；补上并重启设置后，搜索“纸序”出现并进入应用专属设定页（`docs/screenshots/18-settings-zhixu-page.png`）。
+- **重要限制/经过：** 在 DSH 宿主下 Electron 进程是 Low Mandatory Level；应用内注册按钮调用 reg import / PowerShell CreateSubKey 均报 Access Denied。最终用同一 `src/lib/registry.js` 在普通权限 Node 执行注册成功；再请用户在 Windows 设置里把 .docx 和 .pdf 的默认应用改为纸序。用户确认后 `association:status` 两种 isOurs=true（UserChoice 写入由 Windows 自己完成，程序从未伪造它）。
+- 再用 ShellExecute（等价双击）打开 `test-files\纸序双面打印验收样张.docx` 与 `.pdf`，出现“纸序双面打印验收样张.docx — 纸序”和“纸序双面打印验收样张.pdf — 纸序”窗口并显示 5 页文档（`docs/screenshots/16-shellopen-docx.png`、`17-shellopen-pdf.png`）。
+- 注册的 open 命令（本机）：`"...\node_modules\electron\dist\electron.exe" --no-sandbox "...\zhixu" "%1"`。
+
+## 7. 系统状态披露
+
+- **默认打印机事件：** 测试期间 Windows 的自动管理曾把系统默认从 HP 切到 Microsoft Print to PDF（疑似多次使用虚拟打印机触发）。发现后我们用 SetDefaultPrinter 恢复 HP；并将 HKCU\Software\Microsoft\Windows NT\CurrentVersion\Windows 的 LegacyDefaultPrinterMode 从 0 设为 1，关闭 Win11“让 Windows 管理我的默认打印机”。必须披露：这是测试期间的机器状态更改；最终 HP Default=true。
+- 最终（`docs/logs/final-printer-assoc-state.txt`，2026-12-31 21:31:01）：DUPLEX OneSided；三台打印机仅 HP Default=true；LEGACYMODE=1；UserChoice docx Zhixu.DOCX、pdf Zhixu.PDF。
+- 从未修改打印机队列、端口、驱动、USB；未修改各打印机默认双面（HP 始终 OneSided）。
+- 测试中写入的临时内容：`%LOCALAPPDATA%\ZhixuEngine`（LO engine副本）、zhixu\.runtime-temp、docs/logs/screens、test-files；可选清理。
+
+## 8. 已知限制与未验证项（请与 PASS 一起阅读）
+
+1. **双面初版失败已定位修复并复测通过**：旧版 1/空白、背面倒置；现按物理堆叠对齐并旋转 180°，见 §10。
+2. **与 WPS 非像素级一致**：完整 Writer 引擎，但行距/字体度量有差；本机没有 Word。没有证据表明“每页内容与 Word 完全一致”。
+3. **应用内默认程序注册在 DSH 低完整性宿主失败**：已经通过正常权限同模块注册 + 用户 Settings 确认走通；但不能说 app 按钮在此宿主直接成功。正常桌面启动（非 low IL）未复测。
+4. **保存是 LibreOffice 重写**：确认过丢失少量 docx 部件（stylesWithEffects、thumbnail）；宏、复杂域、ActiveX、修订等更高级对象可能无法完整保留。首次保存前有确认；高级对象未做逐一测试。
+5. **编辑/保存只在 2 页 probe 上验证**；5 页富样张（表格/图片/页眉页脚）没有编辑并保存后再比对。
+6. 以下功能有实现但未逐项实测：拖放、Ctrl+Shift+S 另存为对话框、剪贴板复制/剪切/粘贴的端到端、未保存关闭提示、Ctrl+Y 键盘路径。
+7. 双面 `E` 为空/O 为空边界已在修复后实测通过（事件层，见 §10.3）；离线/错误打印机的拒绝仅在代码里做了检查（但已实际看到 MS PDF Access Denied 错误确实会弹 toast，不假装成功）。
+8. 选区颜色/字号变化后的选区重放按坐标，可能少一两个字；无选区颜色输入的前导空格被 HTML 折叠。
+9. PDF 只读浏览 5 页样张已逐页 verified；24 页大样本的旧页图错位是已修复的映射 bug，修复后未重新逐页核对该 24 页文件。
+10. .docx 的 missingFonts 提示可能来自模板中未实际使用的 Courier（python-docx 默认样式），这是假阳性；有真缺字体时会警示。
+11. 虚拟打印机“导出为WPS PDF”报 3003（不支持 GDI）；Microsoft Print to PDF 会对每趟显示驱动另存窗口，文件名与退出需用户。
+12. 本机 Electron 必须带 --no-sandbox（不带时 exit -2147483645），本机注册命令与 start.cmd 带此参数；普通 Windows 环境不应依赖该参数。
+
+## 10. 双面修复记录（22:00–22:25；最终 PASS）
+
+### 10.1 初版现象（保留历史）
+5 页全选、duplex=true、copies=1：第一趟奇数升序 [1,3,5] 正常；等队列消失→弹窗→用户点继续后，第二趟偶数降序 [4,2]。用户第一次选“1/空白，3/2，5/4”，随后更正为“是1/空白，2/倒着的3,4/倒着的5”，等价于纸张：1 的背面空白，2 与 3 同一张，4 与 5 同一张，3、5 的文字倒置；用户补充 WPS 同样的固定翻纸曾 1↔2 正确。该轮判 FAIL，不能算通过。
+
+### 10.2 根因与修复
+- 翻纸后，出纸堆最上面的第 5 页先被送纸（奇数第一面升序打印后出纸堆自顶向下为 5,3,1）。第二趟若直接按 [4,2] 发，就配成 5←4、3←2、1←空白，并且背面内容上下倒置，完全符合用户报告。
+- `src/lib/duplex-plan.js` 导出 `buildDuplexBackPlan(oddAsc, evenDesc)`：逆序遍历已选奇数（堆叠从上到下）；若 o+1 在待打的 even 集合中就放 o+1，否则放 0 作为空白对齐页；剩余偶数按降序补尾。实测：5 页全选→[0,4,2]；6 页→[6,4,2]；范围 1-3,5→[0,0,2]；仅 1,3→[4,2]；仅 1,5→[0,2,4]；仅偶数→[4,2]。单元测试 `.tmp-test/test-duplex-plan.js`。
+- `src/main.js`：用 pngjs 生成全白 RGBA PNG 当作 0 页（与该作业首个 prepared 页面同尺寸），`doPass(..., rotate180=true)` 只在偶数第二趟设置 rotate180；`ask-continue` 带 `blankCount`；`src/lib/print-service.js` 将该标志写入 spec；`src/print/ZhixuPrint.cs` 的 PageSpec 加 `rotate180`，并在 `Image.FromFile` 后执行 `img.RotateFlip(RotateFlipType.Rotate180FlipNone)`。`build.cmd` 重新编译 `bin\ZhixuPrint.exe`（10240 B，22:12）。
+- 弹窗主文案仍逐字不变，状态行加“并自动补 N 张空白对齐页，使每张纸正面与背面的页码连续。”；打印面板双面提示也改述了“按物理出纸堆叠对齐”。截图 `docs/screenshots/22-duplex-fixed-continue.png`、`23-duplex-fixed-range-copies2-continue1.png`。
+- **对原“偶数降序 E”的偏离：** 5 页时第二趟实际发送 [空白,4,2] 而不是 [4,2]。第一面仍奇数升序，仍等第一趟 queue 消失再弹窗；修正是为了物理配对，已获用户实物确认。
+
+### 10.3 修复后实测（用户人工翻纸）
+- 全部页 · 双面 · 1 份：`docs/logs/print-events-8-duplex-fixed-all1.json`：pass odd [1,3,5] → job-done → ask（blankCount=1）→ pass even [0,4,2] → job-done。用户原话“已打完，顺序完全正确，顺序为第一面1/2,第二面3/4,第三面5/空白”；随后确认 2、4 背面文字“正立，方向和正面一致（通过）”。→ PASS。
+- 范围 1-3,5 · 双面 · 份数 2：`docs/logs/print-events-9-duplex-fixed-range-copies2.json`：c1 odd [1,3,5] → ask（blankCount=2）→ even [0,0,2] → done；c2 odd [1,3,5] → ask → even [0,0,2] → done。用户确认“是的，两份都正确（通过）”。→ PASS。
+- 修复后仍检查：`Get-PrintConfiguration HP` → DuplexingMode OneSided；HP 仍为默认，其余两台 false（见 §7 最终状态）。
+- **边界专项（修复后，22:27）**：双面=True 只选第1页 → pass `[1]`（side odd）→ job-done，全程 `continueDialog.open` 未出现，toast 完成；`docs/logs/print-events-10-duplex-odd-only.json`。双面=True 只选第2页 → pass `[2]`（side even-only）→ job-done，全程无弹窗，toast 完成；`docs/logs/print-events-11-duplex-even-only.json`。→ E 为空不弹窗、O 为空直接打 E 均通过（事件层；未逐张请用户目视）。
+
+## 11. WPS 同款文件图标（22:00 后）
+- 图标来源：本机 WPS Office 12.1.0.30323 的 `office6\wpsofficeicon.dll` 的原生资源，WPS.Docx.6 的图标索引 37，KWPS.PDF.9 的索引 13；用 user32!PrivateExtractIcons 提取 16/32/48/64/128/256 帧到 `.tmp-test\wps-docx-*.png` / `wps-pdf-*.png`。目视为蓝色 W 文档图标与红色 P 的 PDF 图标（`docs/screenshots/20-wps-icon-docx.png` / `20-wps-icon-pdf.png`）。
+- 打包为 `assets\docx.ico`（9589 B，sha256 943faec04e54f906562425369023b91a…）与 `assets\pdf.ico`（9052 B，sha256 84f50485a27a49915ddf5854b51da817…），由 `.tmp-test\make-wps-icons.py` 把各尺寸 PNG 帧装进 ICO。
+- `src/lib/registry.js` 将 Zhixu.DOCX / Zhixu.PDF 的 `DefaultIcon` 分别指向这两个文件（ApplicationIcon 仍为 electron 图标，未改）；用正常权限 Node 重跑同一 registry 模块并调用 SHChangeNotify(SHCNE_ASSOCCHANGED)、ie4uinit.exe -show。
+- 当时 .pdf 的 UserChoice 是 KWPS.PDF.9（WPS），所以 Explorer 里 PDF 仍显示 WPS 原图标；请用户在 Windows 设置把 .pdf 改回纸序后，再查 association:status：docx=Zhixu.DOCX，pdf=Zhixu.PDF，均 isOurs=true。Explorer 截图 `docs/screenshots/21-icons-after-pdf-restored.png` 中 .docx=蓝 W、.pdf=红 P，类型列“纸序 DOCX 文档”“纸序 PDF 文档”。→ 两种扩展的图标与关联均生效。
+- 从 Windows 设置重新选择 .pdf 时 UserChoice 由系统写入，应用不写哈希。当前最终 UserChoice 两种均为纸序。
+
+## 12. 证据文件索引
+
+- 事件日志 `docs/logs/`：print-events-1 至 4、6、7、8（修复后全选双面 1 份）、9（修复后范围+双面+2份）、10（仅奇数边界）、11（仅偶数边界）、12（多份双面单次翻面，旧中间版）、13（多份双面每趟合并为1个连续作业）；final-printer-assoc-state.txt、final-state-after-fix.txt。
+- 截图 `docs/screenshots/`：01–19 原始功能/对照，20 两枚 WPS同款图标源图，21 Explorer 中恢复 PDF 关联后的两枚图标，22–23 修复版继续弹窗，24 多份单次翻面继续弹窗（旧中间版），25 合并连续作业继续弹窗。
+- 原始 app 的打印/对照数据在 `.tmp-test/`（sample-preview-1..5.png, wps-ref-1..5.png, mupdf-ref-1..5.png, switch-msprint-pdf-page2-final.pdf, 等）；非关键临时文件。
+
+## 13. 后续修改：多份双面只翻纸 1 次（2026-12-31 22:31–22:40）
+
+- 用户要求（m02124）：“现在进行下一个修改：让软件在打印多份时连续打印，即user只进行一次手动翻面”。
+- 实现：src/main.js 在 duplex、O 和 E 都非空时，先把 1..N 份的所有 O 连续打完，再只发一次 waiting-flip / ask-continue（batch:true，copies，oddCount，evenCount，blankCount 总，blankPerCopy）。用户点“继续”后依次对 c=1..N 发 doPass(evenPlan,c,'even',true)，最后发 progress phase batch-done；renderer 改为在 batch-done 才关模态（之前 job-done 就关）。多份弹窗徽标“全部 N 份 · 仅需翻纸 1 次”，状态写明每份奇数页、每份偶数页、每份补空白数；index.html 的提示文字同步。仅奇/仅偶/单面分支未改。
+- 实测：HP LaserJet Professional P1106，5 页样张，全部页，双面，copies=2。事件 docs/logs/print-events-12-duplex-batch2-single-flip.json：
+  - pass odd c1 [1,3,5] → job-done → pass odd c2 [1,3,5] → job-done → waiting-flip → ask-continue（只此一次；batch=true，blankCount=2，blankPerCopy=1）
+  - 用户按提示一次性取 6 张翻回并点“继续”
+  - pass even c1 [0,4,2] → job-done → pass even c2 [0,4,2] → job-done → batch-done → printActive=false，continueDialog 关闭，无第二次弹窗。
+- 用户先回复“6张打印完毕顺序正确”，随后对两份实物选择“两份都正确（通过）”（每份 1/2、3/4、5/空白，背面方向正立）。
+- 截图 docs/screenshots/24-duplex-batch2-single-flip-continue.png；打印后 Get-PrintConfiguration HP 仍 OneSided，HP 仍系统默认，.docx/.pdf UserChoice 仍 Zhixu.DOCX/Zhixu.PDF（isOurs true）。
+- 未在修改后重跑 1 份路径、取消和仅偶/仅奇边界；这些路径的先前结果见 §10.3。1 份、单面、仅奇/仅偶分支代码与本次共用的 doPass 相同，但本次“只翻一次”的实物确认对象仅是 5 页×2份。旧的 §10.3 “范围1-3,5+2份”是每份一弹窗版本；新的单次翻面替代其流程，两份页序结论由本节新实测取代。
+
+## 14. 再改：多份双面每一趟合并为 1 份连续作业（2026-12-31 22:48–22:56）
+
+- 用户要求：“你这还是把他拆成了两个任务分步执行，请你把他弄成在后台变成一整份，让他打的时候不要停”。上一版虽只翻一次纸，但每一份仍是独立的 PrintDocument/队列作业（5 页 × 2 份为 4 个 job），同一趟内还按份断开。
+- 实现（src/main.js 的 doPass + repeatSeq）：duplex 且 odd/even 都有时，oddRun = odd 重复 copies 次，evenRun = evenPlan 重复 copies 次，各自只 await doPass 一次 ⇒ 每趟只有一次 PrintDocument / 一个队列作业（不是每份一个）。copies=1 序列不变；只奇/只偶时多份也各自合并为一份作业；单面多份同理。doPass 增加 merged 参数；进度/事件带 merged、pageCount、jobId、elapsedMs；documentName 带 ALL<n>。弹窗徽标仍“全部 N 份 · 仅需翻纸 1 次”，正文明确每趟是 1 份连续作业；index.html 提示和完成 toast 同步。
+- 实测：HP LaserJet Professional P1106，5 页样张，全部页，双面，copies=2。事件 docs/logs/print-events-13-duplex-merged-job-copies2.json：
+  - pass odd merged=true pageCount=6，pages [1,3,5,1,3,5] → job-done jobId=61 elapsedMs=25726 → waiting-flip → ask-continue token 759047d9168dcc4a（仅 1 次）。相比之下 §13 中间版此阶段有两个 pass / 两个 job-done。
+  - 用户翻纸并点击继续 → pass even merged=true pageCount=6，pages [0,4,2,0,4,2] → job-done jobId=62 elapsedMs=25087 → batch-done → printActive=false。
+  - 用户对实物确认：“两份都正确，而且中途没有停（通过）”——每份仍 1/2、3/4、5/空白，背面方向正立。
+- 证据：docs/logs/print-events-13-duplex-merged-job-copies2.json；docs/screenshots/25-duplex-merged-job-continue.png。打印后 Get-PrintConfiguration HP=OneSided，HP Default=true，UserChoice .docx=Zhixu.DOCX / .pdf=Zhixu.PDF。
+- 限制：本次只真机复测“全部页 × 2 份双面”；新改的多份单面合并、仅奇/仅偶多份合并没有重新实物测试；copies=1 双面仍沿用原序列未变。
+
+## 15. 界面文字清理、字体警告可关闭、页面工具栏移到底部（用户 2026-12-31 23:59 请求，2027-01-01 00:07 实测）
+
+- 用户原话：“把前三个的文字删掉，把第四个尾部加上一个叉使其可以被关掉并在每次新开一个文档时再显示出来，把第五个放到软件下方类似WPS，不要放在上方”。对应截图：①顶栏“本地文档 · 两趟双面”，②“全部 2 份合并为 1 份连续作业，”，③“仅需翻纸 1 次”，④字体警告条，⑤整条页码/文档名/缩放工具栏。
+- 文案：删除 index.html 的 .brand-sub“本地文档 · 两趟双面”（含 CSS 规则）；空文档标题改为“纸序 · 本地文档阅读与打印”，欢迎语去掉“固定两趟”。简化 main.js 打印进度“正在打印第一面（奇数页）（共 6 页）…”、“打印完成。”、“第一面已打印，等待放入纸张…”、“第二面已打印完成。”；app.js 的批处理弹窗徽标只显示“全部 2 份”，状态为“已打印全部 2 份第一面（每份奇数页 3 页）。点击“继续”后将自动打印第二面（每份偶数页 2 页，倒序），并自动补 2 张空白对齐页（每份 1 张），使每张纸正面与背面的页码连续。”；去掉弹窗/提示里的“合并为 1 份连续作业”“仅需翻纸 1 次”等句子（打印的页序、批处理及单面强制逻辑没有改）。
+- 字体警告：warningBar 内改为 span#warningText + button#warningClose（×，aria-label=关闭字体提示）。app.js 增加 warningDismissed；applyState 仅在 mf.length && !warningDismissed 时显示；点击 × 立即隐藏；openDocument 的 doc:open 成功后把 warningDismissed 复位 false，所以每次新开文档再次显示。实测：打开 5 页样张 warning hidden=false 且 X 可见；点击后 hidden=true / warningDismissed=true；同一文档再次 applyState 仍隐藏；重新 openDocument 同一文件后 hidden=false / warningDismissed=false（文案仍正确）。
+- 工具栏：把整个 .viewerbar（上一页/页码输入/总页数、docName/kindBadge/dirtyBadge、缩小/缩放下拉/放大/适合宽度）从 #viewer 上方移到最后，顺序为 viewer → viewerbar → statusbar。实测 #viewerWrap 子元素顺序 ["viewer","viewerbar","statusbar"]，viewer 顶部 138.67 / 高 426，viewerbar 564.67 高 42.67，statusbar 607.33 高 28（innerHeight 635）。截图显示页码/文档名/缩放全在底部，编辑格式栏仍在上方。
+- 验证方法：node --check src/main.js、src/renderer/app.js 通过；重启生产 main.js；openDocument(5 页样张) 正常，5 页就绪；打开打印设置确认新文案中无“合并”/“连续作业”/“翻纸 1 次”；用假 batch 事件调用 showContinueDialog 校对弹窗文本后关闭未发送打印。
+- 截图：docs/screenshots/26-ui-after-text-toolbar-change.png（新 layout+带 X 警告）、27-ui-warning-closed.png（关闭后）、28-ui-continue-wording-after-cleanup.png（简化后弹窗）、29-ui-print-dialog-wording-after-cleanup.png（打印面板）。本轮是纯 UI 文案/DOM/状态修改，未再跑真机打印；既有打印验收见 §10–§14，代码路径没改。
+
+
+
+## 16. 顶栏文件名居中、删除 DOCX/PDF 类型徽标（2027-01-01 00:25 请求，00:29 实测）
+
+- 用户截图：第一张是底部文件名旁的“DOCX 可编辑”小徽标（原 #kindBadge），第二张是顶栏；原话：“删掉第一个，并把文件名放到第二个的中间”。
+- 改动（仅 src/renderer/index.html、style.css、app.js）：
+  - index.html 删除 #kindBadge 节点（DOCX 的“可编辑”和 PDF 的“只读”小徽标均不再显示）；把原 viewerbar 中 .doc-meta 里的 #docName、#dirtyBadge 移到 .topbar 里新建的 #docTitle.top-doc-title。
+  - style.css：.topbar 加 position:relative；.top-doc-title 绝对水平垂直居中（left:50%; top:50%; translate(-50%,-50%)，浅色 15px 字体，max-width:36vw，pointer-events:none），dirtyBadge 改浅金色；删除 .doc-meta 与 .kind-badge 样式及 @media .doc-meta 规则；≤960px 时 .top-doc-title .doc-name 最大宽 170px。底部 viewerbar 只剩 page-nav 和靠右的 zoom-box。
+  - app.js：ui 绑定去掉 kindBadge、新增 docTitle；无文档状态 ui.docTitle.hidden=true（不显示“—/未保存”占位），有文档时 hidden=false；删除原 kind 变量及 kindBadge 赋值。docName/dirtyBadge 原有事件绑定不受影响。
+- 验证：node --check src/renderer/app.js 通过；Page.reload 等 renderer ready 后先在无文档界面确认 docTitle.hidden=true；再 openDocument(5 页样张) → docTitle.hidden=false，docName.textContent=“纸序双面打印验收样张.docx”，#kindBadge 不存在，docName.closest('#docTitle') 为真，viewerbar 不再包含它，document.body.innerText 不带“DOCX 可编辑”。window.innerWidth=1266，docName rect x=537.68..728.32、中心 633.00 与窗口中心 633 完全一致，高 22.5，top=16.75；与所有可见顶栏按钮的矩形无相交。无文档时欢迎页不出现顶部文件名占位。
+- 截图：docs/screenshots/30-topbar-filename-centered-no-badge.png、31-welcome-topbar-title-hidden.png。本轮只改 DOM/CSS/绑定，无打印或编辑逻辑改动，未重跑真机打印。
+
+
+## 17. 改名 HP printer fix、桌面快捷方式、简介（2027-01-01 00:44–00:51）
+
+- 用户原话：“改名“HP printer fix”，帮软件改了，在桌面生成一个快捷方式，然后再生成一个简介”。
+- 改名（只改显示名，不改内部标识）：对 src 的 6 个文件做 46 处“纸序”→“HP printer fix”替换，涵盖窗口标题、`document.title`、顶栏与欢迎页、默认程序文案、注册表显示名、日志前缀。`brand-mark` 从“纸”改为“HP”；`.brand-name` 改用 Segoe UI 21px，`.welcome-seal` 的字体也换为 Segoe UI（29px，字距 2px），并补齐中英文之间的空格。`package.json` 加 `productName: "HP printer fix"` 并更新 description。源码目录仍为 zhixu；ProgID 仍为 Zhixu.DOCX / Zhixu.PDF（保持现有 UserChoice 可用）。
+- 注册表显示名（由普通权限 Node 调同一个 src/lib/registry.js）：FriendlyTypeName 改为“HP printer fix DOCX 文档”/“HP printer fix PDF 文档”；Capabilities 的 ApplicationName / ApplicationDescription 更新；RegisteredApplications 写入“HP printer fix”→“Software\Zhixu\Capabilities”，删除旧的“纸序”值（reg query 验证只剩新值）。不改 UserChoice；重启后 association:status 仍为 docx=Zhixu.DOCX、pdf=Zhixu.PDF 且 isOurs=true。
+- 界面验证（Page.reload 后 + 重开 5 页样张）：document.title=“HP printer fix · 本地文档阅读与打印”，brand-name 文本=“HP printer fix”，brand-mark=“HP”；顶栏文件名保持居中（window=1266，中心 633.00），与顶栏按钮无相交；主窗口标题在重启后为“HP printer fix · 本地文档阅读与打印”。截图 32-hp-printer-fix-welcome.png、33-hp-printer-fix-doc-open.png。
+- 桌面快捷方式：`C:\Users\Shadow\Desktop\HP printer fix.lnk`（2764 B；2027-01-01 00:48:50）。WScript.Shell 创建并回读：Target=...\zhixu\node_modules\electron\dist\electron.exe；Arguments=`--no-sandbox "C:\Users\Shadow\Documents\deepseek-harness\default-workspace\zhixu"`；WorkingDirectory=zhixu；Icon=electron.exe,0。清掉 ELECTRON_RUN_AS_NODE 后通过快捷方式实际启动，出现新窗口 pid 2964，标题“HP printer fix · 本地文档阅读与打印”；测试后关闭该窗口。桌面 Explorer 截图 35-desktop-shortcut.png；窗口截图 34-hp-printer-fix-shortcut-window.png；属性日志 docs/logs/rename-2027-01-01.txt。
+- 新简介文件：`HP printer fix 简介.md`（一句话简介 + 为什么做它 + 实际效果）。README 首行与顶部加改名说明和快捷方式入口，历史验收正文仍保留旧名作为历史记录。
+- 本轮不改打印/编辑逻辑，没有重跑真机打印。
+
+## 18. 删除欢迎页标语（2027-01-01 00:54）
+
+- 用户指出欢迎页“双击打开，按序打印。”并要求“删掉这个”。
+- 已从 `src/renderer/index.html` 删除该 `<h1>`（含句号），并从 `style.css` 删除无用的 `.welcome h1` 规则。Page.reload 后 `#welcome h1` 数量为 0；`grep` 确认 src 内“双击打开/按序打印”为 0 处。
+- 截图：docs/screenshots/36-welcome-heading-removed.png（HP printer fix 印章、简介一行、按钮与下注仍在，原标语已不见）。
+
+
+## 19. 用户提供的应用图标（2027-01-01 01:24–01:45）
+
+- 用户给来 1536×1536 图片（含右下角“即梦AI”水印）。为去水印，采用**裁去水印所在的底部带状区域并重新定圆心/加圆角透明遮罩**的确定性办法：取 (137,137)–(1397,1397) 的 1260×1260 方形，再以半径 300 的圆角遮罩保留透明角；没有用生成式补画。主体文案“HP printer fix”、打印机、文件、对勾均完整保留，预览中已无即梦水印。
+- 产物：`assets/app-icon.png`（1024×1024 RGBA，sha256 前 16 位 91DF5134BDBF71F9）、`assets/app-icon-256.png`、`src/renderer/app-icon.png`（64，顶栏）、`assets/app-icon.ico`（43,006 B，sha256 前16位 1D926E3D8EC3CD9C）。
+- 实际可被 Windows 快捷方式加载的最终 ico 是 **7 个 DIB 帧（16/20/24/32/40/48/64，32 bpp）**，结构与本机能显示的 `C:\Windows\System32\OneDrive.ico` 相同。中间失败的 PNG 压缩帧版本（WPF 可解码、但 Explorer 快捷方式显示空白页）已淘汰；最终 `assets/app-icon.ico` 已替换为可用的 DIB 版。
+- 接入：`index.html` 顶栏 `.brand-mark` 改为 64px 新图标 `img`；`main.js` BrowserWindow `icon` 用 `assets/app-icon.ico`；`registry.js` 的 ApplicationIcon 用 app-icon.ico；**没有动** `.docx/.pdf` 文件类型图标（仍是 WPS 同款的 docx.ico / pdf.ico）。
+- 桌面快捷方式 `HP printer fix.lnk`：直接引用深层长路径的 ico 时 Explorer 显出空白页（多次重开/重启 Explorer 后仍如此）；同一字节复制到短路径 `C:\Users\Shadow\HPprinterfix.ico` 并把 IconLocation 指到它后，图标正常显示。现在快捷方式的 IconLocation = `C:\Users\Shadow\HPprinterfix.ico,0`；临时测试快捷方式已删除。
+- 验证截图：`docs/screenshots/37-app-icon-clean-preview.png`（去水印预览）、`38-app-icon-welcome-topbar.png`（欢迎页+新顶栏图标）、`39-app-icon-doc-open-topbar.png`（5页样张打开后顶栏）、`40-app-icon-desktop-shortcut.png`（桌面快捷方式显示新图标）。
+- 若换机后快捷方式仍为 generic，请把 `assets/app-icon.ico` 复制到短路径（如 `C:\Users\<你>\HPprinterfix.ico`）再把快捷方式的 IconLocation 指到该短路径。
+
+
+## 20. WPS 风格多文档标签栏（2027-01-01 01:55–02:10，用户新需求）
+
+- 用户原话（m02901）：“做一个和WPS一样的打开多个文件之后在应用上方有一个任务栏可以直接选择当前查看哪一个文件”。
+- 实现（未动原有打印/编辑逻辑）：
+  - 主进程改为多文档 docs[] + activeTabId（每标签独立 DocSession、snap/undo、needsReset）；stateObject() 返回 tabs[]（id/name/path/kind/dirty）与 activeTabId；doc:open 对已打开路径复用标签；新增 doc:switch-tab、doc:close-tab；dialog:open 用 multiSelections 返回 path+paths；app:force-close 关全部 session。
+  - 渲染器新增 #docTabs 横向标签栏（位于顶栏与格式栏之间、文件名保持顶栏正中）：标签名、DOCX/PDF 小标、未保存橙点、×、＋；每标签独立记住 zoom/currentPage/scrollTop、warning dismissed 与保存确认状态（tabViews）。
+  - 支持点击标签、Ctrl+Tab / Ctrl+Shift+Tab 循环、Ctrl+W 关闭当前标签、多选对话框/拖入多个文件；关闭有未保存修改的标签会先切到该标签并询问 取消/不保存并关闭/保存并关闭；关闭窗口会逐个处理 dirty 标签（本轮测到 dirty 提示的取消）。打印中（printActive）禁止切换。
+- 实测（生产 main 重启，CDP 9222；5 页中英文 docx + 5 页 pdf）：
+  - 空→打开 docx：1 个标签；再打开 pdf：标签栏出现两项、active 为 PDF、顶栏文件名同步为 PDF。截图 42/43。
+  - 切到 tab1 → setZoom(75) → goPage(3)；切到 tab2（此前 zoom125/page2）→ 再切回；分别恢复 75/3/scrollTop1752 与 125/2/scrollTop1444、pageInput 5 页与 5 页一致。截图 44。注：主进程 IPC 队列串行，刚切完标签后立即操作可能排在前一标签的页面渲染后面，需短暂等待（实测 polling 214/217ms）；这不是切换失败。
+  - 未保存：用 IPC doc:type-text 插入 X 并 applyState；标签出现橙点、顶栏“• 未保存”。点该标签 × 弹出“当前文档有未保存的修改”三按钮；取消后标签仍在，dirty=true；再点 × 选“不保存并关闭”→ 标签删除、回到另一标签（原文件未保存、未损坏）。点不活动且有未保存修改的标签 × 会先切到该标签再询问；取消/丢弃路径均实测。截图 45。
+  - 关闭最后一个标签 → 回到欢迎页、标签栏隐藏、顶栏文件名隐藏（截图46）。多路径 requestOpenPaths([docx,pdf]) 一次开两标签；Ctrl+Tab 从 pdf 切到 docx，Ctrl+W 关闭当前 docx；打开当前相同 pdf 时复用原标签并提示“已在当前标签页中打开”（未新增重复标签）。
+  - printActive=true 时点击另一标签被拒绝并提示“正在打印，暂不能切换标签页。”；设回 false 后切换成功。dirty 标签切走再切回 dirty/canUndo 保留，正文仍以 X 开头。窗口关闭：调用 handleRequestClose() 弹出 dirty 提示（截图47，closingPromptOpen=true），点取消后窗口留、closingPromptOpen 复位。
+  - 测试后已选中“不保存并关闭”丢弃测试编辑，原 test-files docx 未写入；当前只留一个 clean PDF 标签。
+- 未逐项实测/限制：系统文件选择对话框中的多选（代码设 multiSelections，未用真实点击）；多文件拖放（代码支持）；多个 dirty 标签连续保存的完整流程；未实现标签拖拽排序/右键菜单。以上仅在 ACCEPTANCE 记“代码/事件覆盖”，不称已实测。
+
+
+## 21. 白底黑字配色调整（2027-01-01 02:12 用户要求）
+
+- 用户要求：删去软件内应用图标；中间字由红改黑且不倾斜；上方背景改亮白、字黑色；下方背景改 WPS 类稍深白色。
+- 已改 src/renderer/index.html：删除顶栏 <span class="brand-mark"><img ...></span>（仅软件内顶栏；系统窗口图标与桌面快捷方式图标未动，.docx/.pdf 的文件图标也未动）。
+- 已改 style.css：.topbar 由深蓝渐变改为 #ffffff、文字 #111111、底边浅灰线；顶栏按钮文字 #111、hover/分隔线配色同步；顶栏文件名/未保存标记黑色；formatbar 白底、标签/提示文字改黑；welcome 背景改 #f0f2f4（去掉蓝灰装饰纹），.welcome-seal 黑字黑边、去掉 rotate(-3deg) 与红色内描边、正放；viewer 背景 #eef0f2，标签栏/底部 viewerbar/statusbar 改中性浅灰（WPS 风格略深白）；--bg 改 #f0f2f4。
+- 实测（重启生产 main 后 CDP）：document 无 .brand-mark；.welcome-seal computed color rgb(17,17,17)、transform none；.topbar background rgb(255,255,255)、color rgb(17,17,17)；body background rgb(240,242,244)。欢迎页与打开 5 页样张均截图复核；打开后 viewer bg rgb(238,240,242)、顶栏文件名颜色 rgb(17,17,17)、文件名仍严格居中（center 633 / 1266，与品牌/按钮无重叠）。截图 docs/screenshots/49-restyle-white-top-welcome.png、50-restyle-white-top-doc-open.png。
+- 本轮只改配色、欢迎页印章字样式与移除顶栏图标，没有改功能；未重跑打印。旧 §19 所述“顶栏图标”已被本节要求的移除替代。

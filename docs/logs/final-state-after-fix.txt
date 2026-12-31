@@ -1,0 +1,6 @@
+FINAL STATE after corrected duplex + WPS icons (2026-12-31 22:25 +08)
+DUPLEX OneSided
+[{"Name":"导出为WPS PDF","Default":false,"PrinterStatus":3,"WorkOffline":false},{"Name":"Microsoft Print to PDF","Default":false,"PrinterStatus":3,"WorkOffline":false},{"Name":"HP LaserJet Professional P1106","Default":true,"PrinterStatus":3,"WorkOffline":false}]
+Assoc: {"ok":true,"association":{"docx":{"current":"Zhixu.DOCX","isOurs":true},"pdf":{"current":"Zhixu.PDF","isOurs":true},"progids":["Zhixu.DOCX","Zhixu.PDF"]}}
+UserChoice .docx = Zhixu.DOCX; .pdf = Zhixu.PDF; isOurs both true
+DefaultIcon docx = ...\assets\docx.ico; pdf = ...\assets\pdf.ico

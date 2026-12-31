@@ -1,0 +1,25 @@
+CAPTURED 2026-12-31T17:45:06.457Z
+OK {"ok":true,"command":"\"C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\zhixu\\node_modules\\electron\\dist\\electron.exe\" --no-sandbox \"C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\zhixu\" \"%1\"","progids":["Zhixu.DOCX","Zhixu.PDF"]}
+DUPLEX OneSided
+[{"Name":"导出为WPS PDF","Default":false,"PrinterStatus":3,"WorkOffline":false},{"Name":"Microsoft Print to PDF","Default":false,"PrinterStatus":3,"WorkOffline":false},{"Name":"HP LaserJet Professional P1106","Default":true,"PrinterStatus":3,"WorkOffline":false}]
+
+HKEY_CURRENT_USER\Software\Classes\Zhixu.DOCX\DefaultIcon
+    (Default)    REG_SZ    C:\Users\Shadow\Documents\deepseek-harness\default-workspace\zhixu\assets\docx.ico
+
+
+HKEY_CURRENT_USER\Software\Classes\Zhixu.PDF\DefaultIcon
+    (Default)    REG_SZ    C:\Users\Shadow\Documents\deepseek-harness\default-workspace\zhixu\assets\pdf.ico
+
+
+HKEY_CURRENT_USER\Software\Zhixu\Capabilities
+    ApplicationIcon    REG_SZ    C:\Users\Shadow\Documents\deepseek-harness\default-workspace\zhixu\assets\app-icon.ico
+
+
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.docx\UserChoice
+    ProgId    REG_SZ    Zhixu.DOCX
+
+
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.pdf\UserChoice
+    ProgId    REG_SZ    Zhixu.PDF
+
+

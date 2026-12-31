@@ -1,0 +1,30 @@
+[
+  {
+    "type": "progress",
+    "phase": "preparing",
+    "message": "正在读取打印机并准备页面…"
+  },
+  {
+    "type": "progress",
+    "phase": "preparing",
+    "message": "正在生成打印页面（高分辨率）…"
+  },
+  {
+    "type": "progress",
+    "phase": "pass",
+    "copyIndex": 1,
+    "copies": 1,
+    "side": "all",
+    "pages": [
+      2
+    ],
+    "message": "第 1/1 份 · 正在打印所选页面…"
+  },
+  {
+    "type": "progress",
+    "phase": "job-done",
+    "copyIndex": 1,
+    "copies": 1,
+    "message": "第 1/1 份本趟作业已完成。"
+  }
+]

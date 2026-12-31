@@ -1,0 +1,34 @@
+[
+  {
+    "at": 1798727250114,
+    "type": "progress",
+    "phase": "preparing",
+    "message": "正在读取打印机并准备页面…"
+  },
+  {
+    "at": 1798727250617,
+    "type": "progress",
+    "phase": "preparing",
+    "message": "正在生成打印页面（高分辨率）…"
+  },
+  {
+    "at": 1798727250620,
+    "type": "progress",
+    "phase": "pass",
+    "copyIndex": 1,
+    "copies": 1,
+    "side": "odd",
+    "pages": [
+      1
+    ],
+    "message": "第 1/1 份 · 正在打印第一面（奇数页）…"
+  },
+  {
+    "at": 1798727259267,
+    "type": "progress",
+    "phase": "job-done",
+    "copyIndex": 1,
+    "copies": 1,
+    "message": "第 1/1 份本趟作业已完成。"
+  }
+]

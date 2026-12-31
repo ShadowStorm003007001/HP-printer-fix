@@ -1,0 +1,16 @@
+HP printer fix rename / desktop shortcut evidence
+time: 2027-01-01 00:44–00:51 (Asia/Shanghai)
+source replace: 46 occurrences of 纸序 in 6 src files -> HP printer fix
+progid: Zhixu.DOCX / Zhixu.PDF (unchanged)
+UserChoice after rename: .docx=Zhixu.DOCX; .pdf=Zhixu.PDF; association:status isOurs true for both
+Display names: ApplicationName=HP printer fix; FriendlyTypeName=HP printer fix DOCX 文档 / HP printer fix PDF 文档
+old RegisteredApplications value 纸序 removed; new value HP printer fix => Software\Zhixu\Capabilities
+desktop shortcut: C:\Users\Shadow\Desktop\HP printer fix.lnk (2764 bytes, LastWriteTime 2027-01-01 00:48:50)
+shortcut target: C:\Users\Shadow\Documents\deepseek-harness\default-workspace\zhixu\node_modules\electron\dist\electron.exe
+shortcut args: --no-sandbox "C:\Users\Shadow\Documents\deepseek-harness\default-workspace\zhixu"
+shortcut WorkDir: C:\Users\Shadow\Documents\deepseek-harness\default-workspace\zhixu
+shortcut icon: electron.exe,0
+shortcut test launch: new window pid 2964 title 'HP printer fix · 本地文档阅读与打印' (closed after check)
+main CDP instance pid 15896
+screenshots: 32-hp-printer-fix-welcome.png, 33-hp-printer-fix-doc-open.png, 34-hp-printer-fix-shortcut-window.png, 35-desktop-shortcut.png
+intro file: HP printer fix 简介.md

@@ -1,0 +1,6 @@
+DATE=2026-12-31T21:31:01.0147845+08:00
+DUPLEX OneSided
+[{"Name":"导出为WPS PDF","Default":false,"PrinterStatus":3,"WorkOffline":false},{"Name":"Microsoft Print to PDF","Default":false,"PrinterStatus":3,"WorkOffline":false},{"Name":"HP LaserJet Professional P1106","Default":true,"PrinterStatus":3,"WorkOffline":false}]
+LEGACYMODE=1
+Zhixu.DOCX
+Zhixu.PDF

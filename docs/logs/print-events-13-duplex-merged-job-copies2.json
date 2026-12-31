@@ -1,0 +1,104 @@
+[
+  {
+    "at": 1798728802890,
+    "type": "progress",
+    "phase": "preparing",
+    "message": "正在读取打印机并准备页面…"
+  },
+  {
+    "at": 1798728803552,
+    "type": "progress",
+    "phase": "preparing",
+    "message": "正在生成打印页面（高分辨率）…"
+  },
+  {
+    "at": 1798728849416,
+    "type": "progress",
+    "phase": "pass",
+    "copyIndex": 2,
+    "copies": 2,
+    "side": "odd",
+    "pages": [
+      1,
+      3,
+      5,
+      1,
+      3,
+      5
+    ],
+    "merged": true,
+    "pageCount": 6,
+    "message": "全部 2 份合并为 1 份连续作业，正在打印第一面（奇数页）（共 6 页）…"
+  },
+  {
+    "at": 1798728875159,
+    "type": "progress",
+    "phase": "job-done",
+    "copyIndex": 2,
+    "copies": 2,
+    "side": "odd",
+    "merged": true,
+    "jobId": 61,
+    "elapsedMs": 25726,
+    "message": "全部 2 份的连续作业已完成。"
+  },
+  {
+    "at": 1798728875160,
+    "type": "progress",
+    "phase": "waiting-flip",
+    "copyIndex": 2,
+    "copies": 2,
+    "message": "全部 2 份第一面已打印，等待放入纸张…"
+  },
+  {
+    "at": 1798728875227,
+    "type": "ask-continue",
+    "token": "759047d9168dcc4a",
+    "batch": true,
+    "copyIndex": 2,
+    "copies": 2,
+    "oddCount": 3,
+    "evenCount": 2,
+    "blankCount": 2,
+    "blankPerCopy": 1
+  },
+  {
+    "at": 1798728919396,
+    "type": "progress",
+    "phase": "pass",
+    "copyIndex": 2,
+    "copies": 2,
+    "side": "even",
+    "pages": [
+      0,
+      4,
+      2,
+      0,
+      4,
+      2
+    ],
+    "merged": true,
+    "pageCount": 6,
+    "message": "全部 2 份合并为 1 份连续作业，正在打印第二面（偶数页）（共 6 页）…"
+  },
+  {
+    "at": 1798728944492,
+    "type": "progress",
+    "phase": "job-done",
+    "copyIndex": 2,
+    "copies": 2,
+    "side": "even",
+    "merged": true,
+    "jobId": 62,
+    "elapsedMs": 25087,
+    "message": "全部 2 份的连续作业已完成。"
+  },
+  {
+    "at": 1798728944492,
+    "type": "progress",
+    "phase": "batch-done",
+    "copyIndex": 2,
+    "copies": 2,
+    "message": "全部 2 份第二面已作为 1 份连续作业打印完成。"
+  }
+]
