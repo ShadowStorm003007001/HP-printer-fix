@@ -22,13 +22,16 @@ function attach(child) {
   let stderrTail = '';
   let exited = false;
   let helloResolve;
-  const hello = new Promise((resolve) => { helloResolve = resolve; });
+  let helloReject;
+  let helloSettled = false;
+  const hello = new Promise((resolve, reject) => { helloResolve = resolve; helloReject = reject; });
+  const failHello = (err) => { if (!helloSettled) { helloSettled = true; helloReject(err); } };
 
   const rl = readline.createInterface({ input: child.stdout });
   rl.on('line', (line) => {
     let msg;
     try { msg = JSON.parse(line); } catch { return; }
-    if (msg && msg.hello) { helloResolve(msg); return; }
+    if (msg && msg.hello) { if (!helloSettled) { helloSettled = true; helloResolve(msg); } return; }
     const p = pending.get(msg && msg.id);
     if (!p) return;
     pending.delete(msg.id);
@@ -37,13 +40,17 @@ function attach(child) {
     else p.reject(new Error(String(msg.error || 'fitz sidecar error')));
   });
   child.stderr.on('data', (d) => { stderrTail = (stderrTail + d.toString()).slice(-4000); });
+  // A sidecar that exits right after spawn makes stdin writes emit EPIPE; surface it via exit instead.
+  child.stdin.on('error', () => {});
   child.on('error', (e) => {
+    failHello(e);
     for (const [, p] of pending) { clearTimeout(p.timer); p.reject(e); }
     pending.clear();
   });
   child.on('exit', (code) => {
     exited = true;
     const err = new Error('fitz sidecar exited (code ' + code + ')' + (stderrTail ? ': ' + stderrTail.slice(-500) : ''));
+    failHello(err);
     for (const [, p] of pending) { clearTimeout(p.timer); p.reject(err); }
     pending.clear();
   });
