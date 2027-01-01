@@ -98,10 +98,16 @@ Windows 11 中文桌面小应用：打开 `.docx` / `.pdf`，DOCX 可编辑，PD
 - 备注：全页加载按页串行，打开仍有等待时间；标签内“载入中…”指 doc:open 完成之后的全页渲染阶段，引擎初始化阶段由“打开中…”占位表示。未测打开期间编辑旧文档的并发组合。
 
 
-## 性能优化：可选 PyMuPDF 加速器（2027-01-01 13:40）
+## 性能优化与独立审计（2027-01-01，最终）
 
-- 新增可选加速器 `src/lib/fitz_sidecar.py`（由 `src/lib/fitz-accel.js` 启动；Python + PyMuPDF 渲染，最多 6 个 worker 子进程）。PDF 显示位图（200dpi，1654×2339）改由 MuPDF 从原 PDF 直接渲染；DOCX 先用原 libreoffice-kit 转换器导出临时 PDF 快照（仅供屏幕显示），屏幕位图由 MuPDF 按请求宽度渲染（默认 1270×1796）。DOCX 的 Writer 编辑器在后台延迟打开（转换不再与 editor.open 争 CPU）：`this.editor` 是延迟代理，编辑/选择/保存等调用自动等它就绪；就绪后会核对页数/revision，不符则丢弃 PDF 快照并回退 editor.render 位图。
-- 打印路径未改：PDF 仍用 kit 300dpi PDFium，DOCX 仍用 Writer editor.render 300dpi（editor 位图与屏幕 MuPDF 位图分两个缓存，互不串用）。
-- 回退：找不到 python/python3、PyMuPDF 导入失败或 sidecar 出错时自动退回原路径（libreoffice-kit 转换器 + editor.render），功能不受影响。`ZHIXU_DISABLE_FITZ=1` 可强制回退；`ZHIXU_FITZ_PYTHON` 指定解释器；`ZHIXU_FITZ_WORKERS` 指定 worker 数（1–8）。
-- 依赖声明：可选，不随仓库或 npm install 安装。需要 Python ≥ 3.11（实测 3.14.10）和 `pip install pymupdf`（实测 2.3 / MuPDF 1.28.7）。许可：AGPL-3.0 或 Artifex 商业许可，见 THIRD_PARTY_NOTICES.md；未安装时应用功能不受影响。
-- 实测（tests/perf/bench.mjs，Electron 内 window.openDocument → 全部页 .page-img 加载完成）：docx5 1937ms（原约 13791ms）、pdf24 631ms（原约 11958ms）、pdf5 147ms（原约 2816ms），三文档合计 2715ms vs 28565ms ≈ 10.5x；均为全页 loaded、0 placeholder。正式数字以 perf-audit 复核为准。
+- 实测环境：Windows 11 本机，Electron 39.8.10，3 次 fresh Electron/profile；口径 window.openDocument() 起至全部页 .page-img 加载完成（无 placeholder/opening/busy），不含启动。
+- 官方结果（n=3 中位数，完整数据见 docs/PERFORMANCE.md）：
+  - docx5：13791.1 → 1969.1 ms，7.00×（单项未达 10×）
+  - pdf24：11957.7 → 705.9 ms，16.94×
+  - pdf5：2816.3 → 163.1 ms，17.27×
+  - 等权聚合：28565.1 → 2838.1 ms，10.06×（门槛 ≤2856.5 ms，余量仅 18.4 ms）。9/9 run ok，console 0。
+- 用户随后表示可以优化到 8 倍就差不多（m04010）。按此放宽口径，聚合 10.06× 已超过 8×，但 DOCX5 单项 7.00× 未到 8×，也未逐项达 10×，离 100× 更远。不宣称“所有场景 ≥10×”。
+- 实现：可选 src/lib/fitz_sidecar.py（Python + PyMuPDF，6 worker）渲染屏幕位图；DOCX 先用原 libreoffice-kit 转临时 PDF 快照给屏幕，Writer editor 延迟后台打开（立即编辑/选区/保存会自动等），编辑后回落 editor.render；doc:render-page 带 stateVersion stale 防护与编辑优先队列；missingFonts 就绪后通过 doc:meta-updated 自动推送；deferred editor 失败回退 initDocxStandard；页面并行加载。打印路径未改（仍 kit 300dpi），屏幕缓存与编辑打印位图分开。
+- 回退/依赖：未装 Python/PyMuPDF 自动退回原路径；ZHIXU_DISABLE_FITZ=1 可强制回退；依赖与 AGPL-3.0/商业许可见 THIRD_PARTY_NOTICES.md。
+- 代价与限制：启动 readyMs 中位约 +0.5 s（1141→1615 等），totalMs 只 1.78–4.10×；最坏配对仅 9.75×（边缘通过，不稳健）；仅 3 个合成输入、3 次；全页像素/OCR 保真未逐页全跑（PDF5 第1页 PDFium vs MuPDF SSIM 0.9837）；>24 页 DOCX 未测；编辑/撤销/重做后回 editor.render 较慢（baseline 同样有约 10.9 s 尾耗时）；字体提示会比全页就绪晚约 0.8 s。详见 ACCEPTANCE §25。
+- 独立审计报告：docs/PERFORMANCE.md（原 perf-audit/REPORT.md）；原始数据在仓库外 perf-audit/results/optimized-final.json 等。

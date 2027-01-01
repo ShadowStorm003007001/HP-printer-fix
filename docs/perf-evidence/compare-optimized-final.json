@@ -1,0 +1,263 @@
+{
+  "before": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\results\\baseline.json",
+  "after": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\results\\optimized-final.json",
+  "generatedAt": "2027-01-01T06:23:39.503Z",
+  "beforeLabel": "baseline",
+  "afterLabel": "optimized-final",
+  "beforeGitHead": "7701f784c7247bc39006ef166bbb4d71656f8aac",
+  "afterGitHead": "5e7265f1640a8078466bff5a50c9806d391900f3",
+  "afterGitStatus": "",
+  "docs": {
+    "docx5": {
+      "baseline": {
+        "pageCount": 5,
+        "attempts": 3,
+        "ok": 3,
+        "failed": 0,
+        "valuesMs": [
+          13861.6,
+          13678.2,
+          13791.1
+        ],
+        "medianMs": 13791.1,
+        "minMs": 13678.2,
+        "maxMs": 13861.6
+      },
+      "after": {
+        "pageCount": 5,
+        "attempts": 3,
+        "ok": 3,
+        "failed": 0,
+        "valuesMs": [
+          1969.1,
+          1984.4,
+          1911.4
+        ],
+        "medianMs": 1969.1,
+        "minMs": 1911.4,
+        "maxMs": 1984.4
+      },
+      "speedup": 7,
+      "reductionPct": 85.7,
+      "threshold": 10,
+      "pass10x": false,
+      "goal100x": false,
+      "naturalBaseline": [
+        "1270x1796"
+      ],
+      "naturalAfter": [
+        "1270x1796"
+      ],
+      "naturalOk": true,
+      "pageCountsOk": true,
+      "allAfterOk": true,
+      "afterConsoleErrors": 0,
+      "medians": {
+        "elapsedMs": {
+          "before": 13791.1,
+          "after": 1969.1
+        },
+        "firstImageMs": {
+          "before": 3904.6,
+          "after": 1951.5
+        },
+        "allLoadedMs": {
+          "before": 13790.7,
+          "after": 1968.4
+        },
+        "busyClearedMs": {
+          "before": 13791.1,
+          "after": 1969.1
+        },
+        "readyMs": {
+          "before": 1141,
+          "after": 1615
+        },
+        "connectMs": {
+          "before": 540,
+          "after": 669
+        },
+        "totalMs": {
+          "before": 15751,
+          "after": 4673
+        },
+        "settledMs": {
+          "before": 13791.8,
+          "after": 1970.2
+        }
+      }
+    },
+    "pdf24": {
+      "baseline": {
+        "pageCount": 24,
+        "attempts": 3,
+        "ok": 3,
+        "failed": 0,
+        "valuesMs": [
+          13104.8,
+          11957.7,
+          11680.4
+        ],
+        "medianMs": 11957.7,
+        "minMs": 11680.4,
+        "maxMs": 13104.8
+      },
+      "after": {
+        "pageCount": 24,
+        "attempts": 3,
+        "ok": 3,
+        "failed": 0,
+        "valuesMs": [
+          733.2,
+          690.2,
+          705.9
+        ],
+        "medianMs": 705.9,
+        "minMs": 690.2,
+        "maxMs": 733.2
+      },
+      "speedup": 16.94,
+      "reductionPct": 94.1,
+      "threshold": 10,
+      "pass10x": true,
+      "goal100x": false,
+      "naturalBaseline": [
+        "1654x2339"
+      ],
+      "naturalAfter": [
+        "1654x2339"
+      ],
+      "naturalOk": true,
+      "pageCountsOk": true,
+      "allAfterOk": true,
+      "afterConsoleErrors": 0,
+      "medians": {
+        "elapsedMs": {
+          "before": 11957.7,
+          "after": 705.9
+        },
+        "firstImageMs": {
+          "before": 11742.9,
+          "after": 454.8
+        },
+        "allLoadedMs": {
+          "before": 11957.3,
+          "after": 705.5
+        },
+        "busyClearedMs": {
+          "before": 11957.7,
+          "after": 705.9
+        },
+        "readyMs": {
+          "before": 1090,
+          "after": 1569
+        },
+        "connectMs": {
+          "before": 505,
+          "after": 624
+        },
+        "totalMs": {
+          "before": 13767,
+          "after": 3358
+        },
+        "settledMs": {
+          "before": 11959.8,
+          "after": 707.4
+        }
+      }
+    },
+    "pdf5": {
+      "baseline": {
+        "pageCount": 5,
+        "attempts": 3,
+        "ok": 3,
+        "failed": 0,
+        "valuesMs": [
+          3225.6,
+          2816.3,
+          2810.3
+        ],
+        "medianMs": 2816.3,
+        "minMs": 2810.3,
+        "maxMs": 3225.6
+      },
+      "after": {
+        "pageCount": 5,
+        "attempts": 3,
+        "ok": 3,
+        "failed": 0,
+        "valuesMs": [
+          163.1,
+          154.1,
+          172.4
+        ],
+        "medianMs": 163.1,
+        "minMs": 154.1,
+        "maxMs": 172.4
+      },
+      "speedup": 17.27,
+      "reductionPct": 94.2,
+      "threshold": 10,
+      "pass10x": true,
+      "goal100x": false,
+      "naturalBaseline": [
+        "1654x2339"
+      ],
+      "naturalAfter": [
+        "1654x2339"
+      ],
+      "naturalOk": true,
+      "pageCountsOk": true,
+      "allAfterOk": true,
+      "afterConsoleErrors": 0,
+      "medians": {
+        "elapsedMs": {
+          "before": 2816.3,
+          "after": 163.1
+        },
+        "firstImageMs": {
+          "before": 2787.7,
+          "after": 124.1
+        },
+        "allLoadedMs": {
+          "before": 2816.1,
+          "after": 162.8
+        },
+        "busyClearedMs": {
+          "before": 2816.3,
+          "after": 163.1
+        },
+        "readyMs": {
+          "before": 1104,
+          "after": 1641
+        },
+        "connectMs": {
+          "before": 532,
+          "after": 730
+        },
+        "totalMs": {
+          "before": 4909,
+          "after": 2765
+        },
+        "settledMs": {
+          "before": 2816.9,
+          "after": 164
+        }
+      }
+    }
+  },
+  "allPass10x": false,
+  "aggregate": {
+    "definition": "sum of per-document median elapsedMs, equal weight per scenario; same 3-document matrix",
+    "baselineMedianSumMs": 28565.1,
+    "afterMedianSumMs": 2838.1,
+    "baselineMeanOfMediansMs": 9521.7,
+    "afterMeanOfMediansMs": 946,
+    "thresholdMs": 2856.5,
+    "speedup": 10.06,
+    "qualityGatesOk": true,
+    "pass10x": true,
+    "perDocumentAllPass10x": false,
+    "note": "Aggregate is a secondary view. Per-document docx5 is below 10x and reported separately."
+  }
+}

@@ -1,0 +1,530 @@
+{
+  "label": "final-warning",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\zhixu",
+  "startedAt": "2027-01-01T06:24:45.841Z",
+  "gitHead": "5e7265f1640a8078466bff5a50c9806d391900f3",
+  "gitStatus": "",
+  "electronVersion": "Chrome/142.0.7444.265",
+  "scenarios": [
+    {
+      "name": "warning-vs-deferred-readiness",
+      "notes": [],
+      "open": {
+        "value": true,
+        "dt": 1933.5
+      },
+      "afterOpen": {
+        "t": 3480,
+        "docName": "docx5.docx",
+        "pageTotal": "5",
+        "docState": "本地 DOCX · 可编辑 · 单面提交",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "docx5.docx",
+            "dirty": false
+          }
+        ],
+        "activeTabId": "tab-1",
+        "dirty": false,
+        "canUndo": false,
+        "canRedo": false,
+        "version": 1,
+        "editable": true,
+        "pageCount": 5,
+        "metaMissingFonts": [],
+        "appStateMissingFonts": [],
+        "warningHidden": true,
+        "warningText": "",
+        "warningHeight": 0,
+        "metaPageSizesPx": [
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          }
+        ],
+        "pageCss": [
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          },
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          }
+        ],
+        "selLen": 0,
+        "selHtmlLen": 0,
+        "toastText": "已打开 docx5.docx（共 5 页）",
+        "busyTabId": null,
+        "hasImageFlag": 5
+      },
+      "stateAtOpen": {
+        "dt": 0.699999988079071,
+        "ok": true,
+        "error": null,
+        "missingFonts": [],
+        "pageSizesPx": [
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          }
+        ],
+        "pages": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 11906,
+            "height": 16838
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "width": 11906,
+            "height": 16838
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "width": 11906,
+            "height": 16838
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "width": 11906,
+            "height": 16838
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "width": 11906,
+            "height": 16838
+          }
+        ],
+        "version": 1
+      },
+      "afterStateInvoke": {
+        "t": 3483,
+        "docName": "docx5.docx",
+        "pageTotal": "5",
+        "docState": "本地 DOCX · 可编辑 · 单面提交",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "docx5.docx",
+            "dirty": false
+          }
+        ],
+        "activeTabId": "tab-1",
+        "dirty": false,
+        "canUndo": false,
+        "canRedo": false,
+        "version": 1,
+        "editable": true,
+        "pageCount": 5,
+        "metaMissingFonts": [],
+        "appStateMissingFonts": [],
+        "warningHidden": true,
+        "warningText": "",
+        "warningHeight": 0,
+        "metaPageSizesPx": [
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          }
+        ],
+        "pageCss": [
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          },
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          }
+        ],
+        "selLen": 0,
+        "selHtmlLen": 0,
+        "toastText": "已打开 docx5.docx（共 5 页）",
+        "busyTabId": null,
+        "hasImageFlag": 5
+      },
+      "shotAfterOpen": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\screenshots\\deferred-final-warning-warning-after-open.png",
+      "readinessProbe": {
+        "dt": 801.3000000119209,
+        "ok": true,
+        "error": null,
+        "selLen": 0
+      },
+      "afterReadiness": {
+        "t": 4760,
+        "docName": "docx5.docx",
+        "pageTotal": "5",
+        "docState": "本地 DOCX · 可编辑 · 单面提交",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "docx5.docx",
+            "dirty": false
+          }
+        ],
+        "activeTabId": "tab-1",
+        "dirty": false,
+        "canUndo": false,
+        "canRedo": false,
+        "version": 1,
+        "editable": true,
+        "pageCount": 5,
+        "metaMissingFonts": [
+          "Courier"
+        ],
+        "appStateMissingFonts": [
+          "Courier"
+        ],
+        "warningHidden": false,
+        "warningText": "字体提示：本机未找到 Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+        "warningHeight": 35,
+        "metaPageSizesPx": [
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          }
+        ],
+        "pageCss": [
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          },
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          }
+        ],
+        "selLen": 0,
+        "selHtmlLen": 0,
+        "toastText": "已打开 docx5.docx（共 5 页）",
+        "busyTabId": null,
+        "hasImageFlag": 5
+      },
+      "shotAfterReadiness": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\screenshots\\deferred-final-warning-warning-after-editor-ready.png",
+      "afterWait": {
+        "t": 6408,
+        "docName": "docx5.docx",
+        "pageTotal": "5",
+        "docState": "本地 DOCX · 可编辑 · 单面提交",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "docx5.docx",
+            "dirty": false
+          }
+        ],
+        "activeTabId": "tab-1",
+        "dirty": false,
+        "canUndo": false,
+        "canRedo": false,
+        "version": 1,
+        "editable": true,
+        "pageCount": 5,
+        "metaMissingFonts": [
+          "Courier"
+        ],
+        "appStateMissingFonts": [
+          "Courier"
+        ],
+        "warningHidden": false,
+        "warningText": "字体提示：本机未找到 Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+        "warningHeight": 35,
+        "metaPageSizesPx": [
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          }
+        ],
+        "pageCss": [
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          },
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          }
+        ],
+        "selLen": 0,
+        "selHtmlLen": 0,
+        "toastText": "",
+        "busyTabId": null,
+        "hasImageFlag": 5
+      },
+      "stateAfterWait": {
+        "ok": true,
+        "missingFonts": [
+          "Courier"
+        ],
+        "pageSizesPx": [
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          }
+        ],
+        "version": 1
+      },
+      "afterStateAfterWait": {
+        "t": 6412,
+        "docName": "docx5.docx",
+        "pageTotal": "5",
+        "docState": "本地 DOCX · 可编辑 · 单面提交",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "docx5.docx",
+            "dirty": false
+          }
+        ],
+        "activeTabId": "tab-1",
+        "dirty": false,
+        "canUndo": false,
+        "canRedo": false,
+        "version": 1,
+        "editable": true,
+        "pageCount": 5,
+        "metaMissingFonts": [
+          "Courier"
+        ],
+        "appStateMissingFonts": [
+          "Courier"
+        ],
+        "warningHidden": false,
+        "warningText": "字体提示：本机未找到 Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+        "warningHeight": 35,
+        "metaPageSizesPx": [
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          }
+        ],
+        "pageCss": [
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          },
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          }
+        ],
+        "selLen": 0,
+        "selHtmlLen": 0,
+        "toastText": "",
+        "busyTabId": null,
+        "hasImageFlag": 5
+      },
+      "afterSelectAllAction": {
+        "t": 6800,
+        "docName": "docx5.docx",
+        "pageTotal": "5",
+        "docState": "本地 DOCX · 可编辑 · 单面提交",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "docx5.docx",
+            "dirty": false
+          }
+        ],
+        "activeTabId": "tab-1",
+        "dirty": false,
+        "canUndo": false,
+        "canRedo": false,
+        "version": 1,
+        "editable": true,
+        "pageCount": 5,
+        "metaMissingFonts": [
+          "Courier"
+        ],
+        "appStateMissingFonts": [
+          "Courier"
+        ],
+        "warningHidden": false,
+        "warningText": "字体提示：本机未找到 Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+        "warningHeight": 35,
+        "metaPageSizesPx": [
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          }
+        ],
+        "pageCss": [
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          },
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          }
+        ],
+        "selLen": 1855,
+        "selHtmlLen": 43356,
+        "toastText": "",
+        "busyTabId": null,
+        "hasImageFlag": 5
+      },
+      "shotAfterSelectAll": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\screenshots\\deferred-final-warning-warning-after-select-all.png",
+      "consoleSummary": {
+        "consoleCount": 0,
+        "errorCount": 0,
+        "exceptionCount": 0,
+        "logErrorCount": 0
+      },
+      "app": {
+        "electronVersion": "Chrome/142.0.7444.265",
+        "ready": {
+          "readyState": "complete",
+          "open": "function",
+          "fonts": 158
+        },
+        "exitInfo": {
+          "code": 1,
+          "signal": null
+        },
+        "stdoutLogBytes": 102,
+        "stdoutLog": "\r\n\r\nDevTools listening on ws://127.0.0.1:54677/devtools/browser/13acfeb2-943e-4fcf-a325-5f5a919389d3\r\n",
+        "console": [],
+        "exceptions": [],
+        "logs": []
+      }
+    }
+  ],
+  "notes": [],
+  "finishedAt": "2027-01-01T06:24:53.577Z"
+}

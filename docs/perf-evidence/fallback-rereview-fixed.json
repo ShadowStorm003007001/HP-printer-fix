@@ -1,0 +1,789 @@
+{
+  "label": "rereview-fallback-fixed",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f",
+  "startedAt": "2027-01-01T06:21:27.186Z",
+  "gitHead": "",
+  "gitStatus": "",
+  "electronVersion": "Chrome/142.0.7444.265",
+  "scenarios": [
+    {
+      "name": "fault-injected-open-failure-and-conversion-fallback",
+      "declaredSourceCommit": "5e7265f1640a8078466bff5a50c9806d391900f3",
+      "deferredOpen": {
+        "t0": 1396.1000000238419,
+        "open": true,
+        "openMs": 15214,
+        "atOpen": {
+          "t": 16611,
+          "docName": "fallback-deferred-open-rereview-fallback-fixed.docx",
+          "pageTotal": "5",
+          "docState": "本地 DOCX · 可编辑 · 单面提交",
+          "pages": 5,
+          "imgs": 5,
+          "loaded": 5,
+          "visible": 5,
+          "placeholdersShown": 0,
+          "opening": 0,
+          "progress": 0,
+          "loadingHidden": true,
+          "tabs": [
+            {
+              "id": "tab-1",
+              "name": "fallback-deferred-open-rereview-fallback-fixed.docx",
+              "dirty": false
+            }
+          ],
+          "activeTabId": "tab-1",
+          "dirty": false,
+          "canUndo": false,
+          "canRedo": false,
+          "version": 1,
+          "editable": true,
+          "pageCount": 5,
+          "metaMissingFonts": [
+            "Courier"
+          ],
+          "appStateMissingFonts": [
+            "Courier"
+          ],
+          "warningHidden": false,
+          "warningText": "字体提示：本机未找到 Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+          "warningHeight": 35,
+          "metaPageSizesPx": [
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            },
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            }
+          ],
+          "pageCss": [
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            },
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            }
+          ],
+          "selLen": 0,
+          "selHtmlLen": 0,
+          "toastText": "",
+          "busyTabId": null,
+          "hasImageFlag": 5
+        }
+      },
+      "afterDeferredOpen2s": {
+        "t": 18623,
+        "docName": "fallback-deferred-open-rereview-fallback-fixed.docx",
+        "pageTotal": "5",
+        "docState": "本地 DOCX · 可编辑 · 单面提交",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "fallback-deferred-open-rereview-fallback-fixed.docx",
+            "dirty": false
+          }
+        ],
+        "activeTabId": "tab-1",
+        "dirty": false,
+        "canUndo": false,
+        "canRedo": false,
+        "version": 1,
+        "editable": true,
+        "pageCount": 5,
+        "metaMissingFonts": [
+          "Courier"
+        ],
+        "appStateMissingFonts": [
+          "Courier"
+        ],
+        "warningHidden": false,
+        "warningText": "字体提示：本机未找到 Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+        "warningHeight": 35,
+        "metaPageSizesPx": [
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          }
+        ],
+        "pageCss": [
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          },
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          }
+        ],
+        "selLen": 0,
+        "selHtmlLen": 0,
+        "toastText": "",
+        "busyTabId": null,
+        "hasImageFlag": 5
+      },
+      "mainLogAt2s": "\r\n\r\nDevTools listening on ws://127.0.0.1:55077/devtools/browser/f5b54233-fec6-4fda-820c-cc8e1f85edd7\r\n[HP printer fix] 延迟打开编辑器失败，回退标准编辑器路径： Error: AUDIT_FAULT: injected deferred editor open rejection\n    at DocSession.startDeferredEditor (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\lib\\doc-service.js:246:24)\n    at DocSession.initDocxFast (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\lib\\doc-service.js:225:16)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async DocSession.initDocx (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\lib\\doc-service.js:158:9)\n    at async DocSession.init (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\lib\\doc-service.js:130:31)\n    at async openPath (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\main.js:239:3)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\main.js:672:19\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\main.js:89:80\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:112762)\n",
+      "afterDeferredOpenWait": {
+        "t": 38628,
+        "docName": "fallback-deferred-open-rereview-fallback-fixed.docx",
+        "pageTotal": "5",
+        "docState": "本地 DOCX · 可编辑 · 单面提交",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "fallback-deferred-open-rereview-fallback-fixed.docx",
+            "dirty": false
+          }
+        ],
+        "activeTabId": "tab-1",
+        "dirty": false,
+        "canUndo": false,
+        "canRedo": false,
+        "version": 1,
+        "editable": true,
+        "pageCount": 5,
+        "metaMissingFonts": [
+          "Courier"
+        ],
+        "appStateMissingFonts": [
+          "Courier"
+        ],
+        "warningHidden": false,
+        "warningText": "字体提示：本机未找到 Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+        "warningHeight": 35,
+        "metaPageSizesPx": [
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          }
+        ],
+        "pageCss": [
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          },
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          }
+        ],
+        "selLen": 0,
+        "selHtmlLen": 0,
+        "toastText": "",
+        "busyTabId": null,
+        "hasImageFlag": 5
+      },
+      "mainLogAtWait": "\r\n\r\nDevTools listening on ws://127.0.0.1:55077/devtools/browser/f5b54233-fec6-4fda-820c-cc8e1f85edd7\r\n[HP printer fix] 延迟打开编辑器失败，回退标准编辑器路径： Error: AUDIT_FAULT: injected deferred editor open rejection\n    at DocSession.startDeferredEditor (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\lib\\doc-service.js:246:24)\n    at DocSession.initDocxFast (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\lib\\doc-service.js:225:16)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async DocSession.initDocx (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\lib\\doc-service.js:158:9)\n    at async DocSession.init (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\lib\\doc-service.js:130:31)\n    at async openPath (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\main.js:239:3)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\main.js:672:19\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\main.js:89:80\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:112762)\n",
+      "shotAfterDeferredOpenWait": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\screenshots\\deferred-rereview-fallback-fixed-fallback-deferred-open-wait.png",
+      "stateAfterDeferredOpen": {
+        "ok": true,
+        "error": null,
+        "version": 1,
+        "editable": true,
+        "missingFonts": [
+          "Courier"
+        ],
+        "pageCount": 5
+      },
+      "selectAllAfterDeferredOpen": {
+        "ms": 66.59999999403954,
+        "after": {
+          "t": 38837,
+          "docName": "fallback-deferred-open-rereview-fallback-fixed.docx",
+          "pageTotal": "5",
+          "docState": "本地 DOCX · 可编辑 · 单面提交",
+          "pages": 5,
+          "imgs": 5,
+          "loaded": 5,
+          "visible": 5,
+          "placeholdersShown": 0,
+          "opening": 0,
+          "progress": 0,
+          "loadingHidden": true,
+          "tabs": [
+            {
+              "id": "tab-1",
+              "name": "fallback-deferred-open-rereview-fallback-fixed.docx",
+              "dirty": false
+            }
+          ],
+          "activeTabId": "tab-1",
+          "dirty": false,
+          "canUndo": false,
+          "canRedo": false,
+          "version": 1,
+          "editable": true,
+          "pageCount": 5,
+          "metaMissingFonts": [
+            "Courier"
+          ],
+          "appStateMissingFonts": [
+            "Courier"
+          ],
+          "warningHidden": false,
+          "warningText": "字体提示：本机未找到 Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+          "warningHeight": 35,
+          "metaPageSizesPx": [
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            },
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            }
+          ],
+          "pageCss": [
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            },
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            }
+          ],
+          "selLen": 1855,
+          "selHtmlLen": 43356,
+          "toastText": "",
+          "busyTabId": null,
+          "hasImageFlag": 5
+        },
+        "selectionLen": 1855
+      },
+      "selectAllConsole": [],
+      "selectAllExceptions": [],
+      "shotAfterFailedSelectAll": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\screenshots\\deferred-rereview-fallback-fixed-fallback-deferred-open-after-failed-selectall.png",
+      "directIpc": {
+        "selection": {
+          "ok": true,
+          "error": null,
+          "len": 1855
+        },
+        "selectAll": {
+          "ok": true,
+          "error": null
+        },
+        "bold": {
+          "ok": true,
+          "error": null
+        },
+        "save": {
+          "ok": true,
+          "error": null
+        }
+      },
+      "mainLogAfterFailures": "\r\n\r\nDevTools listening on ws://127.0.0.1:55077/devtools/browser/f5b54233-fec6-4fda-820c-cc8e1f85edd7\r\n[HP printer fix] 延迟打开编辑器失败，回退标准编辑器路径： Error: AUDIT_FAULT: injected deferred editor open rejection\n    at DocSession.startDeferredEditor (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\lib\\doc-service.js:246:24)\n    at DocSession.initDocxFast (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\lib\\doc-service.js:225:16)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async DocSession.initDocx (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\lib\\doc-service.js:158:9)\n    at async DocSession.init (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\lib\\doc-service.js:130:31)\n    at async openPath (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\main.js:239:3)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\main.js:672:19\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\main.js:89:80\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:112762)\n",
+      "closeAfterDeferredOpenFailure": {
+        "tabId": "tab-1",
+        "done": true,
+        "ms": 54.20000001788139,
+        "after": {
+          "t": 39543,
+          "docName": "—",
+          "pageTotal": "0",
+          "docState": "就绪",
+          "pages": 0,
+          "imgs": 0,
+          "loaded": 0,
+          "visible": 0,
+          "placeholdersShown": 0,
+          "opening": 0,
+          "progress": 0,
+          "loadingHidden": true,
+          "tabs": [],
+          "activeTabId": null,
+          "dirty": false,
+          "canUndo": false,
+          "canRedo": false,
+          "version": 4,
+          "editable": false,
+          "pageCount": null,
+          "metaMissingFonts": null,
+          "appStateMissingFonts": null,
+          "warningHidden": true,
+          "warningText": "字体提示：本机未找到 Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+          "warningHeight": 0,
+          "metaPageSizesPx": null,
+          "pageCss": [],
+          "selLen": 0,
+          "selHtmlLen": 0,
+          "toastText": "",
+          "busyTabId": null,
+          "hasImageFlag": 0
+        }
+      },
+      "afterClose": {
+        "t": 39850,
+        "docName": "—",
+        "pageTotal": "0",
+        "docState": "就绪",
+        "pages": 0,
+        "imgs": 0,
+        "loaded": 0,
+        "visible": 0,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "tabs": [],
+        "activeTabId": null,
+        "dirty": false,
+        "canUndo": false,
+        "canRedo": false,
+        "version": 4,
+        "editable": false,
+        "pageCount": null,
+        "metaMissingFonts": null,
+        "appStateMissingFonts": null,
+        "warningHidden": true,
+        "warningText": "字体提示：本机未找到 Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+        "warningHeight": 0,
+        "metaPageSizesPx": null,
+        "pageCss": [],
+        "selLen": 0,
+        "selHtmlLen": 0,
+        "toastText": "",
+        "busyTabId": null,
+        "hasImageFlag": 0
+      },
+      "shotAfterClose": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\screenshots\\deferred-rereview-fallback-fixed-fallback-deferred-open-after-close.png",
+      "reopenPdf5": {
+        "value": true,
+        "ms": 138.39999997615814,
+        "after": {
+          "t": 40112,
+          "docName": "pdf5.pdf",
+          "pageTotal": "5",
+          "docState": "本地 PDF · 只读 · 单面提交",
+          "pages": 5,
+          "imgs": 5,
+          "loaded": 5,
+          "visible": 5,
+          "placeholdersShown": 0,
+          "opening": 0,
+          "progress": 0,
+          "loadingHidden": true,
+          "tabs": [
+            {
+              "id": "tab-2",
+              "name": "pdf5.pdf",
+              "dirty": false
+            }
+          ],
+          "activeTabId": "tab-2",
+          "dirty": false,
+          "canUndo": false,
+          "canRedo": false,
+          "version": 5,
+          "editable": false,
+          "pageCount": 5,
+          "metaMissingFonts": [],
+          "appStateMissingFonts": [],
+          "warningHidden": true,
+          "warningText": "字体提示：本机未找到 Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+          "warningHeight": 0,
+          "metaPageSizesPx": [
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            },
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            }
+          ],
+          "pageCss": [
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            },
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            }
+          ],
+          "selLen": 0,
+          "selHtmlLen": 0,
+          "toastText": "已打开 pdf5.pdf（共 5 页）",
+          "busyTabId": null,
+          "hasImageFlag": 5
+        }
+      },
+      "consoleSummary": {
+        "consoleCount": 0,
+        "errorCount": 0,
+        "exceptionCount": 0,
+        "logErrorCount": 0
+      },
+      "app": {
+        "electronVersion": "Chrome/142.0.7444.265",
+        "ready": {
+          "readyState": "complete",
+          "open": "function",
+          "fonts": 158
+        },
+        "exitInfo": {
+          "code": 1,
+          "signal": null
+        },
+        "stdoutLogBytes": 1364,
+        "stdoutLog": "\r\n\r\nDevTools listening on ws://127.0.0.1:55077/devtools/browser/f5b54233-fec6-4fda-820c-cc8e1f85edd7\r\n[HP printer fix] 延迟打开编辑器失败，回退标准编辑器路径： Error: AUDIT_FAULT: injected deferred editor open rejection\n    at DocSession.startDeferredEditor (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\lib\\doc-service.js:246:24)\n    at DocSession.initDocxFast (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\lib\\doc-service.js:225:16)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async DocSession.initDocx (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\lib\\doc-service.js:158:9)\n    at async DocSession.init (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\lib\\doc-service.js:130:31)\n    at async openPath (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\main.js:239:3)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\main.js:672:19\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\fault-5e7265f\\src\\main.js:89:80\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:112762)\n",
+        "console": [],
+        "exceptions": [],
+        "logs": []
+      },
+      "convertFallbackOpen": {
+        "t0": 1401,
+        "open": true,
+        "openMs": 13860,
+        "atOpen": {
+          "t": 15261,
+          "docName": "fallback-convert-fail-rereview-fallback-fixed.docx",
+          "pageTotal": "5",
+          "docState": "本地 DOCX · 可编辑 · 单面提交",
+          "pages": 5,
+          "imgs": 5,
+          "loaded": 5,
+          "visible": 5,
+          "placeholdersShown": 0,
+          "opening": 0,
+          "progress": 0,
+          "loadingHidden": true,
+          "tabs": [
+            {
+              "id": "tab-1",
+              "name": "fallback-convert-fail-rereview-fallback-fixed.docx",
+              "dirty": false
+            }
+          ],
+          "activeTabId": "tab-1",
+          "dirty": false,
+          "canUndo": false,
+          "canRedo": false,
+          "version": 1,
+          "editable": true,
+          "pageCount": 5,
+          "metaMissingFonts": [
+            "Courier"
+          ],
+          "appStateMissingFonts": [
+            "Courier"
+          ],
+          "warningHidden": false,
+          "warningText": "字体提示：本机未找到 Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+          "warningHeight": 35,
+          "metaPageSizesPx": [
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            },
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            }
+          ],
+          "pageCss": [
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            },
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            }
+          ],
+          "selLen": 0,
+          "selHtmlLen": 0,
+          "toastText": "",
+          "busyTabId": null,
+          "hasImageFlag": 5
+        }
+      },
+      "afterConvertFallback": {
+        "t": 15575,
+        "docName": "fallback-convert-fail-rereview-fallback-fixed.docx",
+        "pageTotal": "5",
+        "docState": "本地 DOCX · 可编辑 · 单面提交",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "fallback-convert-fail-rereview-fallback-fixed.docx",
+            "dirty": false
+          }
+        ],
+        "activeTabId": "tab-1",
+        "dirty": false,
+        "canUndo": false,
+        "canRedo": false,
+        "version": 1,
+        "editable": true,
+        "pageCount": 5,
+        "metaMissingFonts": [
+          "Courier"
+        ],
+        "appStateMissingFonts": [
+          "Courier"
+        ],
+        "warningHidden": false,
+        "warningText": "字体提示：本机未找到 Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+        "warningHeight": 35,
+        "metaPageSizesPx": [
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          }
+        ],
+        "pageCss": [
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          },
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          }
+        ],
+        "selLen": 0,
+        "selHtmlLen": 0,
+        "toastText": "",
+        "busyTabId": null,
+        "hasImageFlag": 5
+      },
+      "convertMainLog": "\r\n\r\nDevTools listening on ws://127.0.0.1:60779/devtools/browser/e170a0bc-feba-4c63-8284-22d00d40b0c5\r\n[HP printer fix] DOCX→PDF 转换失败，本会话回退编辑器位图： AUDIT_FAULT: injected DOCX->PDF conversion failure\n",
+      "convertSelectAll": {
+        "ms": 66.40000000596046,
+        "after": {
+          "t": 15643,
+          "docName": "fallback-convert-fail-rereview-fallback-fixed.docx",
+          "pageTotal": "5",
+          "docState": "本地 DOCX · 可编辑 · 单面提交",
+          "pages": 5,
+          "imgs": 5,
+          "loaded": 5,
+          "visible": 5,
+          "placeholdersShown": 0,
+          "opening": 0,
+          "progress": 0,
+          "loadingHidden": true,
+          "tabs": [
+            {
+              "id": "tab-1",
+              "name": "fallback-convert-fail-rereview-fallback-fixed.docx",
+              "dirty": false
+            }
+          ],
+          "activeTabId": "tab-1",
+          "dirty": false,
+          "canUndo": false,
+          "canRedo": false,
+          "version": 1,
+          "editable": true,
+          "pageCount": 5,
+          "metaMissingFonts": [
+            "Courier"
+          ],
+          "appStateMissingFonts": [
+            "Courier"
+          ],
+          "warningHidden": false,
+          "warningText": "字体提示：本机未找到 Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+          "warningHeight": 35,
+          "metaPageSizesPx": [
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            },
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            }
+          ],
+          "pageCss": [
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            },
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            }
+          ],
+          "selLen": 1855,
+          "selHtmlLen": 43356,
+          "toastText": "",
+          "busyTabId": null,
+          "hasImageFlag": 5
+        },
+        "selectionLen": 1855
+      },
+      "convertBold": {
+        "ms": 375.09999999403954,
+        "after": {
+          "t": 16022,
+          "docName": "fallback-convert-fail-rereview-fallback-fixed.docx",
+          "pageTotal": "5",
+          "docState": "本地 DOCX · 可编辑 · 单面提交",
+          "pages": 5,
+          "imgs": 5,
+          "loaded": 5,
+          "visible": 5,
+          "placeholdersShown": 0,
+          "opening": 0,
+          "progress": 0,
+          "loadingHidden": true,
+          "tabs": [
+            {
+              "id": "tab-1",
+              "name": "fallback-convert-fail-rereview-fallback-fixed.docx",
+              "dirty": true
+            }
+          ],
+          "activeTabId": "tab-1",
+          "dirty": true,
+          "canUndo": true,
+          "canRedo": false,
+          "version": 2,
+          "editable": true,
+          "pageCount": 5,
+          "metaMissingFonts": [
+            "Courier"
+          ],
+          "appStateMissingFonts": [
+            "Courier"
+          ],
+          "warningHidden": false,
+          "warningText": "字体提示：本机未找到 Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+          "warningHeight": 35,
+          "metaPageSizesPx": [
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            },
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            }
+          ],
+          "pageCss": [
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            },
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            }
+          ],
+          "selLen": 1855,
+          "selHtmlLen": 38679,
+          "toastText": "",
+          "busyTabId": null,
+          "hasImageFlag": 5
+        },
+        "htmlHasBold": true
+      },
+      "convertConsoleSummary": {
+        "consoleCount": 0,
+        "errorCount": 0,
+        "exceptionCount": 0,
+        "logErrorCount": 0
+      },
+      "convertApp": {
+        "electronVersion": "Chrome/142.0.7444.265",
+        "ready": {
+          "readyState": "complete",
+          "open": "function",
+          "fonts": 158
+        },
+        "exitInfo": {
+          "code": 1,
+          "signal": null
+        },
+        "stdoutLogBytes": 230,
+        "stdoutLog": "\r\n\r\nDevTools listening on ws://127.0.0.1:60779/devtools/browser/e170a0bc-feba-4c63-8284-22d00d40b0c5\r\n[HP printer fix] DOCX→PDF 转换失败，本会话回退编辑器位图： AUDIT_FAULT: injected DOCX->PDF conversion failure\n",
+        "console": [],
+        "exceptions": [],
+        "logs": []
+      }
+    }
+  ],
+  "notes": [],
+  "finishedAt": "2027-01-01T06:22:24.963Z"
+}

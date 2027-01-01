@@ -1,0 +1,3940 @@
+{
+  "schema": 1,
+  "label": "optimized-final",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\zhixu",
+  "startedAt": "2027-01-01T06:22:59.614Z",
+  "finishedAt": "2027-01-01T06:23:32.128Z",
+  "host": {
+    "platform": "win32",
+    "node": "v26.15.1",
+    "osRelease": "10.0.26300",
+    "cpu": "Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz",
+    "logicalCpus": 8,
+    "totalMemBytes": 8328663040
+  },
+  "electronPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\zhixu\\node_modules\\electron\\dist\\electron.exe",
+  "electronVersion": "39.8.10",
+  "gitHead": "5e7265f1640a8078466bff5a50c9806d391900f3",
+  "gitStatusPorcelain": "",
+  "config": {
+    "reps": 3,
+    "docs": [
+      "docx5",
+      "pdf24",
+      "pdf5"
+    ],
+    "timeoutMs": 180000,
+    "isolation": "fresh Electron process + fresh ZHIXU_USER_DATA profile for every measurement; one document per process"
+  },
+  "definition": "elapsedMs = renderer performance.now() from just before the synchronous window.openDocument(path) call to the first DOM state meeting: #docName === expected file basename, #pages .page count === pageCount, #pages .page-img count === pageCount, every img complete && naturalWidth>0, no visible .page-placeholder, no .doc-tab-opening, no .doc-tab-progress, #loading hidden. Detection is driven by a MutationObserver on document.documentElement (childList/subtree, attributes style/hidden/class/src) with a 50 ms timer fallback; the timestamp is taken inside the observer callback. Promise settlement is reported separately and is not required for the stop condition.",
+  "runs": [
+    {
+      "doc": "docx5",
+      "rep": 1,
+      "runTag": "optimized-final-r1-docx5",
+      "expectedName": "docx5.docx",
+      "expectedPages": 5,
+      "inputPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\inputs\\docx5.docx",
+      "startedAt": "2027-01-01T06:22:59.754Z",
+      "targetUrl": "file:///C:/Users/Shadow/Documents/deepseek-harness/default-workspace/zhixu/src/renderer/index.html",
+      "connectMs": 669,
+      "readyMs": 1661,
+      "ready": {
+        "readyState": "complete",
+        "zhixu": "object",
+        "open": "function",
+        "fonts": 158,
+        "docName": "—",
+        "href": "file:///C:/Users/Shadow/Documents/deepseek-harness/default-workspace/zhixu/src/renderer/index.html"
+      },
+      "readyOk": true,
+      "elapsedMs": 1969.1,
+      "timedOut": false,
+      "timedOutBy": null,
+      "settled": true,
+      "settledMs": 1970.2,
+      "settledObservedMs": 2002.1,
+      "valueSeen": true,
+      "error": null,
+      "before": {
+        "docName": "—",
+        "pageTotal": "0",
+        "pages": 0,
+        "imgs": 0,
+        "loaded": 0,
+        "visible": 0,
+        "hasImageFlag": 0,
+        "placeholders": 0,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "就绪"
+      },
+      "after": {
+        "docName": "docx5.docx",
+        "pageTotal": "5",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "hasImageFlag": 5,
+        "placeholders": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "本地 DOCX · 可编辑 · 单面提交"
+      },
+      "doneSnap": {
+        "docName": "docx5.docx",
+        "pageTotal": "5",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "hasImageFlag": 5,
+        "placeholders": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "本地 DOCX · 可编辑 · 单面提交"
+      },
+      "timeline": [
+        {
+          "t": 3.8,
+          "s": {
+            "docName": "—",
+            "pageTotal": "0",
+            "pages": 0,
+            "imgs": 0,
+            "loaded": 0,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 0,
+            "placeholdersShown": 0,
+            "opening": 1,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "就绪"
+          }
+        },
+        {
+          "t": 1813.1,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 0,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 5,
+            "placeholdersShown": 5,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1951.5,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 1,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 5,
+            "placeholdersShown": 5,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1955.5,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 2,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 5,
+            "placeholdersShown": 5,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1957.3,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 3,
+            "visible": 1,
+            "hasImageFlag": 1,
+            "placeholders": 5,
+            "placeholdersShown": 4,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1966.5,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 4,
+            "visible": 1,
+            "hasImageFlag": 1,
+            "placeholders": 5,
+            "placeholdersShown": 4,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1968.4,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 2,
+            "hasImageFlag": 2,
+            "placeholders": 5,
+            "placeholdersShown": 3,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1968.6,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 3,
+            "hasImageFlag": 3,
+            "placeholders": 5,
+            "placeholdersShown": 2,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1968.7,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 4,
+            "hasImageFlag": 4,
+            "placeholders": 5,
+            "placeholdersShown": 1,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1968.8,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 5,
+            "hasImageFlag": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1969.1,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 5,
+            "hasImageFlag": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 2002.1,
+          "settled": true,
+          "settledAt": 1970.2,
+          "loaded": 5
+        }
+      ],
+      "firstImageMs": 1951.5,
+      "allLoadedMs": 1968.4,
+      "busyClearedMs": 1969.1,
+      "busySeen": true,
+      "visibilityLog": [
+        {
+          "t": 0,
+          "visibility": "visible"
+        }
+      ],
+      "internal": {
+        "pageEls": 5,
+        "hasImage": 5,
+        "busyTabId": null
+      },
+      "naturalWidths": [
+        "1270x1796",
+        "1270x1796",
+        "1270x1796",
+        "1270x1796",
+        "1270x1796"
+      ],
+      "title": "docx5.docx — HP printer fix",
+      "status": "ok",
+      "measureEndedAt": "2027-01-01T06:23:03.747Z",
+      "finalDom": {
+        "docName": "docx5.docx",
+        "pageTotal": "5",
+        "tabs": [
+          "doc-tab active|docx5.docxDOCX×"
+        ],
+        "imgs": 5,
+        "loaded": 5,
+        "visibilityHidden": 0,
+        "placeholdersShown": 0,
+        "loadingHidden": true,
+        "docState": "本地 DOCX · 可编辑 · 单面提交"
+      },
+      "screenshot": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\screenshots\\optimized-final-r1-docx5.png",
+      "consoleCounts": {},
+      "consoleErrors": [],
+      "exceptions": [],
+      "logErrors": [],
+      "consoleTotal": 0,
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "at": 1798784584527
+      },
+      "totalMs": 4773,
+      "logFile": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\logs\\optimized-final-r1-docx5.log"
+    },
+    {
+      "doc": "pdf24",
+      "rep": 1,
+      "runTag": "optimized-final-r1-pdf24",
+      "expectedName": "pdf24.pdf",
+      "expectedPages": 24,
+      "inputPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\inputs\\pdf24.pdf",
+      "startedAt": "2027-01-01T06:23:04.530Z",
+      "targetUrl": "file:///C:/Users/Shadow/Documents/deepseek-harness/default-workspace/zhixu/src/renderer/index.html",
+      "connectMs": 615,
+      "readyMs": 1552,
+      "ready": {
+        "readyState": "complete",
+        "zhixu": "object",
+        "open": "function",
+        "fonts": 158,
+        "docName": "—",
+        "href": "file:///C:/Users/Shadow/Documents/deepseek-harness/default-workspace/zhixu/src/renderer/index.html"
+      },
+      "readyOk": true,
+      "elapsedMs": 733.2,
+      "timedOut": false,
+      "timedOutBy": null,
+      "settled": true,
+      "settledMs": 735.5,
+      "settledObservedMs": 771.3,
+      "valueSeen": true,
+      "error": null,
+      "before": {
+        "docName": "—",
+        "pageTotal": "0",
+        "pages": 0,
+        "imgs": 0,
+        "loaded": 0,
+        "visible": 0,
+        "hasImageFlag": 0,
+        "placeholders": 0,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "就绪"
+      },
+      "after": {
+        "docName": "pdf24.pdf",
+        "pageTotal": "24",
+        "pages": 24,
+        "imgs": 24,
+        "loaded": 24,
+        "visible": 24,
+        "hasImageFlag": 24,
+        "placeholders": 24,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "本地 PDF · 只读 · 单面提交"
+      },
+      "doneSnap": {
+        "docName": "pdf24.pdf",
+        "pageTotal": "24",
+        "pages": 24,
+        "imgs": 24,
+        "loaded": 24,
+        "visible": 24,
+        "hasImageFlag": 24,
+        "placeholders": 24,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "本地 PDF · 只读 · 单面提交"
+      },
+      "timeline": [
+        {
+          "t": 0.9,
+          "s": {
+            "docName": "—",
+            "pageTotal": "0",
+            "pages": 0,
+            "imgs": 0,
+            "loaded": 0,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 0,
+            "placeholdersShown": 0,
+            "opening": 1,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "就绪"
+          }
+        },
+        {
+          "t": 429.2,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 0,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 24,
+            "placeholdersShown": 24,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 463.2,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 1,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 24,
+            "placeholdersShown": 24,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 466.8,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 2,
+            "visible": 1,
+            "hasImageFlag": 1,
+            "placeholders": 24,
+            "placeholdersShown": 23,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 467.4,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 2,
+            "visible": 2,
+            "hasImageFlag": 2,
+            "placeholders": 24,
+            "placeholdersShown": 22,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 484.9,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 3,
+            "visible": 3,
+            "hasImageFlag": 3,
+            "placeholders": 24,
+            "placeholdersShown": 21,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 494.3,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 4,
+            "visible": 4,
+            "hasImageFlag": 4,
+            "placeholders": 24,
+            "placeholdersShown": 20,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 504,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 5,
+            "visible": 5,
+            "hasImageFlag": 5,
+            "placeholders": 24,
+            "placeholdersShown": 19,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 521.1,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 6,
+            "visible": 6,
+            "hasImageFlag": 6,
+            "placeholders": 24,
+            "placeholdersShown": 18,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 538.6,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 7,
+            "visible": 7,
+            "hasImageFlag": 7,
+            "placeholders": 24,
+            "placeholdersShown": 17,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 549.3,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 8,
+            "visible": 8,
+            "hasImageFlag": 8,
+            "placeholders": 24,
+            "placeholdersShown": 16,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 562.8,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 9,
+            "visible": 9,
+            "hasImageFlag": 9,
+            "placeholders": 24,
+            "placeholdersShown": 15,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 572.6,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 10,
+            "visible": 10,
+            "hasImageFlag": 10,
+            "placeholders": 24,
+            "placeholdersShown": 14,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 580.9,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 11,
+            "visible": 11,
+            "hasImageFlag": 11,
+            "placeholders": 24,
+            "placeholdersShown": 13,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 591,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 12,
+            "visible": 12,
+            "hasImageFlag": 12,
+            "placeholders": 24,
+            "placeholdersShown": 12,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 601.8,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 13,
+            "visible": 13,
+            "hasImageFlag": 13,
+            "placeholders": 24,
+            "placeholdersShown": 11,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 612.1,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 14,
+            "visible": 14,
+            "hasImageFlag": 14,
+            "placeholders": 24,
+            "placeholdersShown": 10,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 623.7,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 15,
+            "visible": 15,
+            "hasImageFlag": 15,
+            "placeholders": 24,
+            "placeholdersShown": 9,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 635.5,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 16,
+            "visible": 16,
+            "hasImageFlag": 16,
+            "placeholders": 24,
+            "placeholdersShown": 8,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 647.2,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 17,
+            "visible": 17,
+            "hasImageFlag": 17,
+            "placeholders": 24,
+            "placeholdersShown": 7,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 657.5,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 18,
+            "visible": 18,
+            "hasImageFlag": 18,
+            "placeholders": 24,
+            "placeholdersShown": 6,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 668.1,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 19,
+            "visible": 19,
+            "hasImageFlag": 19,
+            "placeholders": 24,
+            "placeholdersShown": 5,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 683.1,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 20,
+            "visible": 20,
+            "hasImageFlag": 20,
+            "placeholders": 24,
+            "placeholdersShown": 4,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 696.3,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 21,
+            "visible": 21,
+            "hasImageFlag": 21,
+            "placeholders": 24,
+            "placeholdersShown": 3,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 709.4,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 22,
+            "visible": 21,
+            "hasImageFlag": 21,
+            "placeholders": 24,
+            "placeholdersShown": 3,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 709.7,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 22,
+            "visible": 22,
+            "hasImageFlag": 22,
+            "placeholders": 24,
+            "placeholdersShown": 2,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 720.9,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 23,
+            "visible": 23,
+            "hasImageFlag": 23,
+            "placeholders": 24,
+            "placeholdersShown": 1,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 732.5,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 24,
+            "visible": 24,
+            "hasImageFlag": 24,
+            "placeholders": 24,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 733.2,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 24,
+            "visible": 24,
+            "hasImageFlag": 24,
+            "placeholders": 24,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 771.3,
+          "settled": true,
+          "settledAt": 735.5,
+          "loaded": 24
+        }
+      ],
+      "firstImageMs": 463.2,
+      "allLoadedMs": 732.5,
+      "busyClearedMs": 733.2,
+      "busySeen": true,
+      "visibilityLog": [
+        {
+          "t": 0,
+          "visibility": "visible"
+        }
+      ],
+      "internal": {
+        "pageEls": 24,
+        "hasImage": 24,
+        "busyTabId": null
+      },
+      "naturalWidths": [
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339"
+      ],
+      "title": "pdf24.pdf — HP printer fix",
+      "status": "ok",
+      "measureEndedAt": "2027-01-01T06:23:07.170Z",
+      "finalDom": {
+        "docName": "pdf24.pdf",
+        "pageTotal": "24",
+        "tabs": [
+          "doc-tab active|pdf24.pdfPDF×"
+        ],
+        "imgs": 24,
+        "loaded": 24,
+        "visibilityHidden": 0,
+        "placeholdersShown": 0,
+        "loadingHidden": true,
+        "docState": "本地 PDF · 只读 · 单面提交"
+      },
+      "screenshot": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\screenshots\\optimized-final-r1-pdf24.png",
+      "consoleCounts": {},
+      "consoleErrors": [],
+      "exceptions": [],
+      "logErrors": [],
+      "consoleTotal": 0,
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "at": 1798784587986
+      },
+      "totalMs": 3456,
+      "logFile": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\logs\\optimized-final-r1-pdf24.log"
+    },
+    {
+      "doc": "pdf5",
+      "rep": 1,
+      "runTag": "optimized-final-r1-pdf5",
+      "expectedName": "pdf5.pdf",
+      "expectedPages": 5,
+      "inputPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\inputs\\pdf5.pdf",
+      "startedAt": "2027-01-01T06:23:07.992Z",
+      "targetUrl": "file:///C:/Users/Shadow/Documents/deepseek-harness/default-workspace/zhixu/src/renderer/index.html",
+      "connectMs": 730,
+      "readyMs": 1531,
+      "ready": {
+        "readyState": "complete",
+        "zhixu": "object",
+        "open": "function",
+        "fonts": 158,
+        "docName": "—",
+        "href": "file:///C:/Users/Shadow/Documents/deepseek-harness/default-workspace/zhixu/src/renderer/index.html"
+      },
+      "readyOk": true,
+      "elapsedMs": 163.1,
+      "timedOut": false,
+      "timedOutBy": null,
+      "settled": true,
+      "settledMs": 164,
+      "settledObservedMs": 188.1,
+      "valueSeen": true,
+      "error": null,
+      "before": {
+        "docName": "—",
+        "pageTotal": "0",
+        "pages": 0,
+        "imgs": 0,
+        "loaded": 0,
+        "visible": 0,
+        "hasImageFlag": 0,
+        "placeholders": 0,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "就绪"
+      },
+      "after": {
+        "docName": "pdf5.pdf",
+        "pageTotal": "5",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "hasImageFlag": 5,
+        "placeholders": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "本地 PDF · 只读 · 单面提交"
+      },
+      "doneSnap": {
+        "docName": "pdf5.pdf",
+        "pageTotal": "5",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "hasImageFlag": 5,
+        "placeholders": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "本地 PDF · 只读 · 单面提交"
+      },
+      "timeline": [
+        {
+          "t": 0.9,
+          "s": {
+            "docName": "—",
+            "pageTotal": "0",
+            "pages": 0,
+            "imgs": 0,
+            "loaded": 0,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 0,
+            "placeholdersShown": 0,
+            "opening": 1,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "就绪"
+          }
+        },
+        {
+          "t": 100.3,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 0,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 5,
+            "placeholdersShown": 5,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 124.1,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 1,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 5,
+            "placeholdersShown": 5,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 132.7,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 2,
+            "visible": 1,
+            "hasImageFlag": 1,
+            "placeholders": 5,
+            "placeholdersShown": 4,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 134.7,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 2,
+            "visible": 2,
+            "hasImageFlag": 2,
+            "placeholders": 5,
+            "placeholdersShown": 3,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 141.8,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 3,
+            "visible": 3,
+            "hasImageFlag": 3,
+            "placeholders": 5,
+            "placeholdersShown": 2,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 157.4,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 4,
+            "visible": 4,
+            "hasImageFlag": 4,
+            "placeholders": 5,
+            "placeholdersShown": 1,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 162.8,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 5,
+            "hasImageFlag": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 163.1,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 5,
+            "hasImageFlag": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 188.1,
+          "settled": true,
+          "settledAt": 164,
+          "loaded": 5
+        }
+      ],
+      "firstImageMs": 124.1,
+      "allLoadedMs": 162.8,
+      "busyClearedMs": 163.1,
+      "busySeen": true,
+      "visibilityLog": [
+        {
+          "t": 0,
+          "visibility": "visible"
+        }
+      ],
+      "internal": {
+        "pageEls": 5,
+        "hasImage": 5,
+        "busyTabId": null
+      },
+      "naturalWidths": [
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339"
+      ],
+      "title": "pdf5.pdf — HP printer fix",
+      "status": "ok",
+      "measureEndedAt": "2027-01-01T06:23:10.029Z",
+      "finalDom": {
+        "docName": "pdf5.pdf",
+        "pageTotal": "5",
+        "tabs": [
+          "doc-tab active|pdf5.pdfPDF×"
+        ],
+        "imgs": 5,
+        "loaded": 5,
+        "visibilityHidden": 0,
+        "placeholdersShown": 0,
+        "loadingHidden": true,
+        "docState": "本地 PDF · 只读 · 单面提交"
+      },
+      "screenshot": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\screenshots\\optimized-final-r1-pdf5.png",
+      "consoleCounts": {},
+      "consoleErrors": [],
+      "exceptions": [],
+      "logErrors": [],
+      "consoleTotal": 0,
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "at": 1798784590645
+      },
+      "totalMs": 2653,
+      "logFile": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\logs\\optimized-final-r1-pdf5.log"
+    },
+    {
+      "doc": "docx5",
+      "rep": 2,
+      "runTag": "optimized-final-r2-docx5",
+      "expectedName": "docx5.docx",
+      "expectedPages": 5,
+      "inputPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\inputs\\docx5.docx",
+      "startedAt": "2027-01-01T06:23:10.649Z",
+      "targetUrl": "file:///C:/Users/Shadow/Documents/deepseek-harness/default-workspace/zhixu/src/renderer/index.html",
+      "connectMs": 705,
+      "readyMs": 1615,
+      "ready": {
+        "readyState": "complete",
+        "zhixu": "object",
+        "open": "function",
+        "fonts": 158,
+        "docName": "—",
+        "href": "file:///C:/Users/Shadow/Documents/deepseek-harness/default-workspace/zhixu/src/renderer/index.html"
+      },
+      "readyOk": true,
+      "elapsedMs": 1984.4,
+      "timedOut": false,
+      "timedOutBy": null,
+      "settled": true,
+      "settledMs": 1985.7,
+      "settledObservedMs": 1985.9,
+      "valueSeen": true,
+      "error": null,
+      "before": {
+        "docName": "—",
+        "pageTotal": "0",
+        "pages": 0,
+        "imgs": 0,
+        "loaded": 0,
+        "visible": 0,
+        "hasImageFlag": 0,
+        "placeholders": 0,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "就绪"
+      },
+      "after": {
+        "docName": "docx5.docx",
+        "pageTotal": "5",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "hasImageFlag": 5,
+        "placeholders": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "本地 DOCX · 可编辑 · 单面提交"
+      },
+      "doneSnap": {
+        "docName": "docx5.docx",
+        "pageTotal": "5",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "hasImageFlag": 5,
+        "placeholders": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "本地 DOCX · 可编辑 · 单面提交"
+      },
+      "timeline": [
+        {
+          "t": 0.6,
+          "s": {
+            "docName": "—",
+            "pageTotal": "0",
+            "pages": 0,
+            "imgs": 0,
+            "loaded": 0,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 0,
+            "placeholdersShown": 0,
+            "opening": 1,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "就绪"
+          }
+        },
+        {
+          "t": 1806.7,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 0,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 5,
+            "placeholdersShown": 5,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1966.4,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 1,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 5,
+            "placeholdersShown": 5,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1971.3,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 2,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 5,
+            "placeholdersShown": 5,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1973.7,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 3,
+            "visible": 1,
+            "hasImageFlag": 1,
+            "placeholders": 5,
+            "placeholdersShown": 4,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1982.2,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 4,
+            "visible": 1,
+            "hasImageFlag": 1,
+            "placeholders": 5,
+            "placeholdersShown": 4,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1983.8,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 2,
+            "hasImageFlag": 2,
+            "placeholders": 5,
+            "placeholdersShown": 3,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1984,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 3,
+            "hasImageFlag": 3,
+            "placeholders": 5,
+            "placeholdersShown": 2,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1984.1,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 4,
+            "hasImageFlag": 4,
+            "placeholders": 5,
+            "placeholdersShown": 1,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1984.1,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 5,
+            "hasImageFlag": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1984.4,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 5,
+            "hasImageFlag": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1985.9,
+          "settled": true,
+          "settledAt": 1985.7,
+          "loaded": 5
+        }
+      ],
+      "firstImageMs": 1966.4,
+      "allLoadedMs": 1983.8,
+      "busyClearedMs": 1984.4,
+      "busySeen": true,
+      "visibilityLog": [
+        {
+          "t": 0,
+          "visibility": "visible"
+        }
+      ],
+      "internal": {
+        "pageEls": 5,
+        "hasImage": 5,
+        "busyTabId": null
+      },
+      "naturalWidths": [
+        "1270x1796",
+        "1270x1796",
+        "1270x1796",
+        "1270x1796",
+        "1270x1796"
+      ],
+      "title": "docx5.docx — HP printer fix",
+      "status": "ok",
+      "measureEndedAt": "2027-01-01T06:23:14.558Z",
+      "finalDom": {
+        "docName": "docx5.docx",
+        "pageTotal": "5",
+        "tabs": [
+          "doc-tab active|docx5.docxDOCX×"
+        ],
+        "imgs": 5,
+        "loaded": 5,
+        "visibilityHidden": 0,
+        "placeholdersShown": 0,
+        "loadingHidden": true,
+        "docState": "本地 DOCX · 可编辑 · 单面提交"
+      },
+      "screenshot": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\screenshots\\optimized-final-r2-docx5.png",
+      "consoleCounts": {},
+      "consoleErrors": [],
+      "exceptions": [],
+      "logErrors": [],
+      "consoleTotal": 0,
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "at": 1798784595298
+      },
+      "totalMs": 4649,
+      "logFile": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\logs\\optimized-final-r2-docx5.log"
+    },
+    {
+      "doc": "pdf24",
+      "rep": 2,
+      "runTag": "optimized-final-r2-pdf24",
+      "expectedName": "pdf24.pdf",
+      "expectedPages": 24,
+      "inputPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\inputs\\pdf24.pdf",
+      "startedAt": "2027-01-01T06:23:15.302Z",
+      "targetUrl": "file:///C:/Users/Shadow/Documents/deepseek-harness/default-workspace/zhixu/src/renderer/index.html",
+      "connectMs": 624,
+      "readyMs": 1569,
+      "ready": {
+        "readyState": "complete",
+        "zhixu": "object",
+        "open": "function",
+        "fonts": 158,
+        "docName": "—",
+        "href": "file:///C:/Users/Shadow/Documents/deepseek-harness/default-workspace/zhixu/src/renderer/index.html"
+      },
+      "readyOk": true,
+      "elapsedMs": 690.2,
+      "timedOut": false,
+      "timedOutBy": null,
+      "settled": true,
+      "settledMs": 691.7,
+      "settledObservedMs": 704.3,
+      "valueSeen": true,
+      "error": null,
+      "before": {
+        "docName": "—",
+        "pageTotal": "0",
+        "pages": 0,
+        "imgs": 0,
+        "loaded": 0,
+        "visible": 0,
+        "hasImageFlag": 0,
+        "placeholders": 0,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "就绪"
+      },
+      "after": {
+        "docName": "pdf24.pdf",
+        "pageTotal": "24",
+        "pages": 24,
+        "imgs": 24,
+        "loaded": 24,
+        "visible": 24,
+        "hasImageFlag": 24,
+        "placeholders": 24,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "本地 PDF · 只读 · 单面提交"
+      },
+      "doneSnap": {
+        "docName": "pdf24.pdf",
+        "pageTotal": "24",
+        "pages": 24,
+        "imgs": 24,
+        "loaded": 24,
+        "visible": 24,
+        "hasImageFlag": 24,
+        "placeholders": 24,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "本地 PDF · 只读 · 单面提交"
+      },
+      "timeline": [
+        {
+          "t": 0.8,
+          "s": {
+            "docName": "—",
+            "pageTotal": "0",
+            "pages": 0,
+            "imgs": 0,
+            "loaded": 0,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 0,
+            "placeholdersShown": 0,
+            "opening": 1,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "就绪"
+          }
+        },
+        {
+          "t": 415.3,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 0,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 24,
+            "placeholdersShown": 24,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 444.5,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 1,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 24,
+            "placeholdersShown": 24,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 449,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 2,
+            "visible": 1,
+            "hasImageFlag": 1,
+            "placeholders": 24,
+            "placeholdersShown": 23,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 460.1,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 3,
+            "visible": 2,
+            "hasImageFlag": 2,
+            "placeholders": 24,
+            "placeholdersShown": 22,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 469.7,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 4,
+            "visible": 3,
+            "hasImageFlag": 3,
+            "placeholders": 24,
+            "placeholdersShown": 21,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 477.8,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 5,
+            "visible": 4,
+            "hasImageFlag": 4,
+            "placeholders": 24,
+            "placeholdersShown": 20,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 477.9,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 5,
+            "visible": 5,
+            "hasImageFlag": 5,
+            "placeholders": 24,
+            "placeholdersShown": 19,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 490.6,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 6,
+            "visible": 6,
+            "hasImageFlag": 6,
+            "placeholders": 24,
+            "placeholdersShown": 18,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 501.8,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 7,
+            "visible": 7,
+            "hasImageFlag": 7,
+            "placeholders": 24,
+            "placeholdersShown": 17,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 514.2,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 8,
+            "visible": 8,
+            "hasImageFlag": 8,
+            "placeholders": 24,
+            "placeholdersShown": 16,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 527.3,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 9,
+            "visible": 9,
+            "hasImageFlag": 9,
+            "placeholders": 24,
+            "placeholdersShown": 15,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 537.5,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 10,
+            "visible": 10,
+            "hasImageFlag": 10,
+            "placeholders": 24,
+            "placeholdersShown": 14,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 545.9,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 11,
+            "visible": 11,
+            "hasImageFlag": 11,
+            "placeholders": 24,
+            "placeholdersShown": 13,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 557,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 12,
+            "visible": 12,
+            "hasImageFlag": 12,
+            "placeholders": 24,
+            "placeholdersShown": 12,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 566.8,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 13,
+            "visible": 13,
+            "hasImageFlag": 13,
+            "placeholders": 24,
+            "placeholdersShown": 11,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 586.8,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 14,
+            "visible": 14,
+            "hasImageFlag": 14,
+            "placeholders": 24,
+            "placeholdersShown": 10,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 596,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 15,
+            "visible": 15,
+            "hasImageFlag": 15,
+            "placeholders": 24,
+            "placeholdersShown": 9,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 607,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 16,
+            "visible": 16,
+            "hasImageFlag": 16,
+            "placeholders": 24,
+            "placeholdersShown": 8,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 616.9,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 17,
+            "visible": 17,
+            "hasImageFlag": 17,
+            "placeholders": 24,
+            "placeholdersShown": 7,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 625.1,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 18,
+            "visible": 18,
+            "hasImageFlag": 18,
+            "placeholders": 24,
+            "placeholdersShown": 6,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 633.5,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 19,
+            "visible": 19,
+            "hasImageFlag": 19,
+            "placeholders": 24,
+            "placeholdersShown": 5,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 643.7,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 20,
+            "visible": 20,
+            "hasImageFlag": 20,
+            "placeholders": 24,
+            "placeholdersShown": 4,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 653.8,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 21,
+            "visible": 21,
+            "hasImageFlag": 21,
+            "placeholders": 24,
+            "placeholdersShown": 3,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 663.4,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 22,
+            "visible": 22,
+            "hasImageFlag": 22,
+            "placeholders": 24,
+            "placeholdersShown": 2,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 680.7,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 23,
+            "visible": 23,
+            "hasImageFlag": 23,
+            "placeholders": 24,
+            "placeholdersShown": 1,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 690,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 24,
+            "visible": 24,
+            "hasImageFlag": 24,
+            "placeholders": 24,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 690.2,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 24,
+            "visible": 24,
+            "hasImageFlag": 24,
+            "placeholders": 24,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 704.3,
+          "settled": true,
+          "settledAt": 691.7,
+          "loaded": 24
+        }
+      ],
+      "firstImageMs": 444.5,
+      "allLoadedMs": 690,
+      "busyClearedMs": 690.2,
+      "busySeen": true,
+      "visibilityLog": [
+        {
+          "t": 0,
+          "visibility": "visible"
+        }
+      ],
+      "internal": {
+        "pageEls": 24,
+        "hasImage": 24,
+        "busyTabId": null
+      },
+      "naturalWidths": [
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339"
+      ],
+      "title": "pdf24.pdf — HP printer fix",
+      "status": "ok",
+      "measureEndedAt": "2027-01-01T06:23:17.893Z",
+      "finalDom": {
+        "docName": "pdf24.pdf",
+        "pageTotal": "24",
+        "tabs": [
+          "doc-tab active|pdf24.pdfPDF×"
+        ],
+        "imgs": 24,
+        "loaded": 24,
+        "visibilityHidden": 0,
+        "placeholdersShown": 0,
+        "loadingHidden": true,
+        "docState": "本地 PDF · 只读 · 单面提交"
+      },
+      "screenshot": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\screenshots\\optimized-final-r2-pdf24.png",
+      "consoleCounts": {},
+      "consoleErrors": [],
+      "exceptions": [],
+      "logErrors": [],
+      "consoleTotal": 0,
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "at": 1798784598473
+      },
+      "totalMs": 3171,
+      "logFile": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\logs\\optimized-final-r2-pdf24.log"
+    },
+    {
+      "doc": "pdf5",
+      "rep": 2,
+      "runTag": "optimized-final-r2-pdf5",
+      "expectedName": "pdf5.pdf",
+      "expectedPages": 5,
+      "inputPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\inputs\\pdf5.pdf",
+      "startedAt": "2027-01-01T06:23:18.478Z",
+      "targetUrl": "file:///C:/Users/Shadow/Documents/deepseek-harness/default-workspace/zhixu/src/renderer/index.html",
+      "connectMs": 727,
+      "readyMs": 1641,
+      "ready": {
+        "readyState": "complete",
+        "zhixu": "object",
+        "open": "function",
+        "fonts": 158,
+        "docName": "—",
+        "href": "file:///C:/Users/Shadow/Documents/deepseek-harness/default-workspace/zhixu/src/renderer/index.html"
+      },
+      "readyOk": true,
+      "elapsedMs": 154.1,
+      "timedOut": false,
+      "timedOutBy": null,
+      "settled": true,
+      "settledMs": 154.9,
+      "settledObservedMs": 171.9,
+      "valueSeen": true,
+      "error": null,
+      "before": {
+        "docName": "—",
+        "pageTotal": "0",
+        "pages": 0,
+        "imgs": 0,
+        "loaded": 0,
+        "visible": 0,
+        "hasImageFlag": 0,
+        "placeholders": 0,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "就绪"
+      },
+      "after": {
+        "docName": "pdf5.pdf",
+        "pageTotal": "5",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "hasImageFlag": 5,
+        "placeholders": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "本地 PDF · 只读 · 单面提交"
+      },
+      "doneSnap": {
+        "docName": "pdf5.pdf",
+        "pageTotal": "5",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "hasImageFlag": 5,
+        "placeholders": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "本地 PDF · 只读 · 单面提交"
+      },
+      "timeline": [
+        {
+          "t": 0.7,
+          "s": {
+            "docName": "—",
+            "pageTotal": "0",
+            "pages": 0,
+            "imgs": 0,
+            "loaded": 0,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 0,
+            "placeholdersShown": 0,
+            "opening": 1,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "就绪"
+          }
+        },
+        {
+          "t": 90,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 0,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 5,
+            "placeholdersShown": 5,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 117,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 1,
+            "visible": 1,
+            "hasImageFlag": 1,
+            "placeholders": 5,
+            "placeholdersShown": 4,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 125.6,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 2,
+            "visible": 2,
+            "hasImageFlag": 2,
+            "placeholders": 5,
+            "placeholdersShown": 3,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 133.4,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 3,
+            "visible": 3,
+            "hasImageFlag": 3,
+            "placeholders": 5,
+            "placeholdersShown": 2,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 147.6,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 4,
+            "visible": 4,
+            "hasImageFlag": 4,
+            "placeholders": 5,
+            "placeholdersShown": 1,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 153.9,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 5,
+            "hasImageFlag": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 154.1,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 5,
+            "hasImageFlag": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 171.9,
+          "settled": true,
+          "settledAt": 154.9,
+          "loaded": 5
+        }
+      ],
+      "firstImageMs": 117,
+      "allLoadedMs": 153.9,
+      "busyClearedMs": 154.1,
+      "busySeen": true,
+      "visibilityLog": [
+        {
+          "t": 0,
+          "visibility": "visible"
+        }
+      ],
+      "internal": {
+        "pageEls": 5,
+        "hasImage": 5,
+        "busyTabId": null
+      },
+      "naturalWidths": [
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339"
+      ],
+      "title": "pdf5.pdf — HP printer fix",
+      "status": "ok",
+      "measureEndedAt": "2027-01-01T06:23:20.597Z",
+      "finalDom": {
+        "docName": "pdf5.pdf",
+        "pageTotal": "5",
+        "tabs": [
+          "doc-tab active|pdf5.pdfPDF×"
+        ],
+        "imgs": 5,
+        "loaded": 5,
+        "visibilityHidden": 0,
+        "placeholdersShown": 0,
+        "loadingHidden": true,
+        "docState": "本地 PDF · 只读 · 单面提交"
+      },
+      "screenshot": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\screenshots\\optimized-final-r2-pdf5.png",
+      "consoleCounts": {},
+      "consoleErrors": [],
+      "exceptions": [],
+      "logErrors": [],
+      "consoleTotal": 0,
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "at": 1798784601243
+      },
+      "totalMs": 2765,
+      "logFile": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\logs\\optimized-final-r2-pdf5.log"
+    },
+    {
+      "doc": "docx5",
+      "rep": 3,
+      "runTag": "optimized-final-r3-docx5",
+      "expectedName": "docx5.docx",
+      "expectedPages": 5,
+      "inputPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\inputs\\docx5.docx",
+      "startedAt": "2027-01-01T06:23:21.246Z",
+      "targetUrl": "file:///C:/Users/Shadow/Documents/deepseek-harness/default-workspace/zhixu/src/renderer/index.html",
+      "connectMs": 641,
+      "readyMs": 1604,
+      "ready": {
+        "readyState": "complete",
+        "zhixu": "object",
+        "open": "function",
+        "fonts": 158,
+        "docName": "—",
+        "href": "file:///C:/Users/Shadow/Documents/deepseek-harness/default-workspace/zhixu/src/renderer/index.html"
+      },
+      "readyOk": true,
+      "elapsedMs": 1911.4,
+      "timedOut": false,
+      "timedOutBy": null,
+      "settled": true,
+      "settledMs": 1912.3,
+      "settledObservedMs": 1935.4,
+      "valueSeen": true,
+      "error": null,
+      "before": {
+        "docName": "—",
+        "pageTotal": "0",
+        "pages": 0,
+        "imgs": 0,
+        "loaded": 0,
+        "visible": 0,
+        "hasImageFlag": 0,
+        "placeholders": 0,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "就绪"
+      },
+      "after": {
+        "docName": "docx5.docx",
+        "pageTotal": "5",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "hasImageFlag": 5,
+        "placeholders": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "本地 DOCX · 可编辑 · 单面提交"
+      },
+      "doneSnap": {
+        "docName": "docx5.docx",
+        "pageTotal": "5",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "hasImageFlag": 5,
+        "placeholders": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "本地 DOCX · 可编辑 · 单面提交"
+      },
+      "timeline": [
+        {
+          "t": 0.8,
+          "s": {
+            "docName": "—",
+            "pageTotal": "0",
+            "pages": 0,
+            "imgs": 0,
+            "loaded": 0,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 0,
+            "placeholdersShown": 0,
+            "opening": 1,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "就绪"
+          }
+        },
+        {
+          "t": 1743.1,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 0,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 5,
+            "placeholdersShown": 5,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1894.2,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 1,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 5,
+            "placeholdersShown": 5,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1897.8,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 2,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 5,
+            "placeholdersShown": 5,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1904.4,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 3,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 5,
+            "placeholdersShown": 5,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1907.5,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 4,
+            "visible": 1,
+            "hasImageFlag": 1,
+            "placeholders": 5,
+            "placeholdersShown": 4,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1910.9,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 2,
+            "hasImageFlag": 2,
+            "placeholders": 5,
+            "placeholdersShown": 3,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1911,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 3,
+            "hasImageFlag": 3,
+            "placeholders": 5,
+            "placeholdersShown": 2,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1911,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 4,
+            "hasImageFlag": 4,
+            "placeholders": 5,
+            "placeholdersShown": 1,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1911.1,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 5,
+            "hasImageFlag": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1911.4,
+          "s": {
+            "docName": "docx5.docx",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 5,
+            "hasImageFlag": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "docState": "本地 DOCX · 可编辑 · 单面提交"
+          }
+        },
+        {
+          "t": 1935.4,
+          "settled": true,
+          "settledAt": 1912.3,
+          "loaded": 5
+        }
+      ],
+      "firstImageMs": 1894.2,
+      "allLoadedMs": 1910.9,
+      "busyClearedMs": 1911.4,
+      "busySeen": true,
+      "visibilityLog": [
+        {
+          "t": 0,
+          "visibility": "visible"
+        }
+      ],
+      "internal": {
+        "pageEls": 5,
+        "hasImage": 5,
+        "busyTabId": null
+      },
+      "naturalWidths": [
+        "1270x1796",
+        "1270x1796",
+        "1270x1796",
+        "1270x1796",
+        "1270x1796"
+      ],
+      "title": "docx5.docx — HP printer fix",
+      "status": "ok",
+      "measureEndedAt": "2027-01-01T06:23:25.101Z",
+      "finalDom": {
+        "docName": "docx5.docx",
+        "pageTotal": "5",
+        "tabs": [
+          "doc-tab active|docx5.docxDOCX×"
+        ],
+        "imgs": 5,
+        "loaded": 5,
+        "visibilityHidden": 0,
+        "placeholdersShown": 0,
+        "loadingHidden": true,
+        "docState": "本地 DOCX · 可编辑 · 单面提交"
+      },
+      "screenshot": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\screenshots\\optimized-final-r3-docx5.png",
+      "consoleCounts": {},
+      "consoleErrors": [],
+      "exceptions": [],
+      "logErrors": [],
+      "consoleTotal": 0,
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "at": 1798784605919
+      },
+      "totalMs": 4673,
+      "logFile": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\logs\\optimized-final-r3-docx5.log"
+    },
+    {
+      "doc": "pdf24",
+      "rep": 3,
+      "runTag": "optimized-final-r3-pdf24",
+      "expectedName": "pdf24.pdf",
+      "expectedPages": 24,
+      "inputPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\inputs\\pdf24.pdf",
+      "startedAt": "2027-01-01T06:23:25.925Z",
+      "targetUrl": "file:///C:/Users/Shadow/Documents/deepseek-harness/default-workspace/zhixu/src/renderer/index.html",
+      "connectMs": 733,
+      "readyMs": 1731,
+      "ready": {
+        "readyState": "complete",
+        "zhixu": "object",
+        "open": "function",
+        "fonts": 158,
+        "docName": "—",
+        "href": "file:///C:/Users/Shadow/Documents/deepseek-harness/default-workspace/zhixu/src/renderer/index.html"
+      },
+      "readyOk": true,
+      "elapsedMs": 705.9,
+      "timedOut": false,
+      "timedOutBy": null,
+      "settled": true,
+      "settledMs": 707.4,
+      "settledObservedMs": 728.1,
+      "valueSeen": true,
+      "error": null,
+      "before": {
+        "docName": "—",
+        "pageTotal": "0",
+        "pages": 0,
+        "imgs": 0,
+        "loaded": 0,
+        "visible": 0,
+        "hasImageFlag": 0,
+        "placeholders": 0,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "就绪"
+      },
+      "after": {
+        "docName": "pdf24.pdf",
+        "pageTotal": "24",
+        "pages": 24,
+        "imgs": 24,
+        "loaded": 24,
+        "visible": 24,
+        "hasImageFlag": 24,
+        "placeholders": 24,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "本地 PDF · 只读 · 单面提交"
+      },
+      "doneSnap": {
+        "docName": "pdf24.pdf",
+        "pageTotal": "24",
+        "pages": 24,
+        "imgs": 24,
+        "loaded": 24,
+        "visible": 24,
+        "hasImageFlag": 24,
+        "placeholders": 24,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "本地 PDF · 只读 · 单面提交"
+      },
+      "timeline": [
+        {
+          "t": 0.8,
+          "s": {
+            "docName": "—",
+            "pageTotal": "0",
+            "pages": 0,
+            "imgs": 0,
+            "loaded": 0,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 0,
+            "placeholdersShown": 0,
+            "opening": 1,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "就绪"
+          }
+        },
+        {
+          "t": 423,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 0,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 24,
+            "placeholdersShown": 24,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 454.8,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 1,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 24,
+            "placeholdersShown": 24,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 460.4,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 2,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 24,
+            "placeholdersShown": 24,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 461,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 2,
+            "visible": 1,
+            "hasImageFlag": 1,
+            "placeholders": 24,
+            "placeholdersShown": 23,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 461.2,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 2,
+            "visible": 2,
+            "hasImageFlag": 2,
+            "placeholders": 24,
+            "placeholdersShown": 22,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 476.4,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 3,
+            "visible": 3,
+            "hasImageFlag": 3,
+            "placeholders": 24,
+            "placeholdersShown": 21,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 486.2,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 4,
+            "visible": 4,
+            "hasImageFlag": 4,
+            "placeholders": 24,
+            "placeholdersShown": 20,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 494.2,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 5,
+            "visible": 5,
+            "hasImageFlag": 5,
+            "placeholders": 24,
+            "placeholdersShown": 19,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 512.7,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 6,
+            "visible": 6,
+            "hasImageFlag": 6,
+            "placeholders": 24,
+            "placeholdersShown": 18,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 521.6,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 7,
+            "visible": 7,
+            "hasImageFlag": 7,
+            "placeholders": 24,
+            "placeholdersShown": 17,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 532.9,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 8,
+            "visible": 8,
+            "hasImageFlag": 8,
+            "placeholders": 24,
+            "placeholdersShown": 16,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 545.4,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 9,
+            "visible": 9,
+            "hasImageFlag": 9,
+            "placeholders": 24,
+            "placeholdersShown": 15,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 556,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 10,
+            "visible": 10,
+            "hasImageFlag": 10,
+            "placeholders": 24,
+            "placeholdersShown": 14,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 564.3,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 11,
+            "visible": 11,
+            "hasImageFlag": 11,
+            "placeholders": 24,
+            "placeholdersShown": 13,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 574.8,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 12,
+            "visible": 12,
+            "hasImageFlag": 12,
+            "placeholders": 24,
+            "placeholdersShown": 12,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 587,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 13,
+            "visible": 13,
+            "hasImageFlag": 13,
+            "placeholders": 24,
+            "placeholdersShown": 11,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 595.2,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 14,
+            "visible": 14,
+            "hasImageFlag": 14,
+            "placeholders": 24,
+            "placeholdersShown": 10,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 607,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 15,
+            "visible": 15,
+            "hasImageFlag": 15,
+            "placeholders": 24,
+            "placeholdersShown": 9,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 617.1,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 16,
+            "visible": 16,
+            "hasImageFlag": 16,
+            "placeholders": 24,
+            "placeholdersShown": 8,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 627.8,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 17,
+            "visible": 17,
+            "hasImageFlag": 17,
+            "placeholders": 24,
+            "placeholdersShown": 7,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 638.6,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 18,
+            "visible": 18,
+            "hasImageFlag": 18,
+            "placeholders": 24,
+            "placeholdersShown": 6,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 646.8,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 19,
+            "visible": 19,
+            "hasImageFlag": 19,
+            "placeholders": 24,
+            "placeholdersShown": 5,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 659.4,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 20,
+            "visible": 20,
+            "hasImageFlag": 20,
+            "placeholders": 24,
+            "placeholdersShown": 4,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 671.2,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 21,
+            "visible": 21,
+            "hasImageFlag": 21,
+            "placeholders": 24,
+            "placeholdersShown": 3,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 683.9,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 22,
+            "visible": 22,
+            "hasImageFlag": 22,
+            "placeholders": 24,
+            "placeholdersShown": 2,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 691.7,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 23,
+            "visible": 23,
+            "hasImageFlag": 23,
+            "placeholders": 24,
+            "placeholdersShown": 1,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 705.5,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 24,
+            "visible": 24,
+            "hasImageFlag": 24,
+            "placeholders": 24,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 705.9,
+          "s": {
+            "docName": "pdf24.pdf",
+            "pageTotal": "24",
+            "pages": 24,
+            "imgs": 24,
+            "loaded": 24,
+            "visible": 24,
+            "hasImageFlag": 24,
+            "placeholders": 24,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 728.1,
+          "settled": true,
+          "settledAt": 707.4,
+          "loaded": 24
+        }
+      ],
+      "firstImageMs": 454.8,
+      "allLoadedMs": 705.5,
+      "busyClearedMs": 705.9,
+      "busySeen": true,
+      "visibilityLog": [
+        {
+          "t": 0,
+          "visibility": "visible"
+        }
+      ],
+      "internal": {
+        "pageEls": 24,
+        "hasImage": 24,
+        "busyTabId": null
+      },
+      "naturalWidths": [
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339"
+      ],
+      "title": "pdf24.pdf — HP printer fix",
+      "status": "ok",
+      "measureEndedAt": "2027-01-01T06:23:28.701Z",
+      "finalDom": {
+        "docName": "pdf24.pdf",
+        "pageTotal": "24",
+        "tabs": [
+          "doc-tab active|pdf24.pdfPDF×"
+        ],
+        "imgs": 24,
+        "loaded": 24,
+        "visibilityHidden": 0,
+        "placeholdersShown": 0,
+        "loadingHidden": true,
+        "docState": "本地 PDF · 只读 · 单面提交"
+      },
+      "screenshot": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\screenshots\\optimized-final-r3-pdf24.png",
+      "consoleCounts": {},
+      "consoleErrors": [],
+      "exceptions": [],
+      "logErrors": [],
+      "consoleTotal": 0,
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "at": 1798784609283
+      },
+      "totalMs": 3358,
+      "logFile": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\logs\\optimized-final-r3-pdf24.log"
+    },
+    {
+      "doc": "pdf5",
+      "rep": 3,
+      "runTag": "optimized-final-r3-pdf5",
+      "expectedName": "pdf5.pdf",
+      "expectedPages": 5,
+      "inputPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\inputs\\pdf5.pdf",
+      "startedAt": "2027-01-01T06:23:29.289Z",
+      "targetUrl": "file:///C:/Users/Shadow/Documents/deepseek-harness/default-workspace/zhixu/src/renderer/index.html",
+      "connectMs": 769,
+      "readyMs": 1665,
+      "ready": {
+        "readyState": "complete",
+        "zhixu": "object",
+        "open": "function",
+        "fonts": 158,
+        "docName": "—",
+        "href": "file:///C:/Users/Shadow/Documents/deepseek-harness/default-workspace/zhixu/src/renderer/index.html"
+      },
+      "readyOk": true,
+      "elapsedMs": 172.4,
+      "timedOut": false,
+      "timedOutBy": null,
+      "settled": true,
+      "settledMs": 173.5,
+      "settledObservedMs": 188.2,
+      "valueSeen": true,
+      "error": null,
+      "before": {
+        "docName": "—",
+        "pageTotal": "0",
+        "pages": 0,
+        "imgs": 0,
+        "loaded": 0,
+        "visible": 0,
+        "hasImageFlag": 0,
+        "placeholders": 0,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "就绪"
+      },
+      "after": {
+        "docName": "pdf5.pdf",
+        "pageTotal": "5",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "hasImageFlag": 5,
+        "placeholders": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "本地 PDF · 只读 · 单面提交"
+      },
+      "doneSnap": {
+        "docName": "pdf5.pdf",
+        "pageTotal": "5",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "hasImageFlag": 5,
+        "placeholders": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "docState": "本地 PDF · 只读 · 单面提交"
+      },
+      "timeline": [
+        {
+          "t": 1,
+          "s": {
+            "docName": "—",
+            "pageTotal": "0",
+            "pages": 0,
+            "imgs": 0,
+            "loaded": 0,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 0,
+            "placeholdersShown": 0,
+            "opening": 1,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "就绪"
+          }
+        },
+        {
+          "t": 101.6,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 0,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 5,
+            "placeholdersShown": 5,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 129.2,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 1,
+            "visible": 0,
+            "hasImageFlag": 0,
+            "placeholders": 5,
+            "placeholdersShown": 5,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 129.7,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 1,
+            "visible": 1,
+            "hasImageFlag": 1,
+            "placeholders": 5,
+            "placeholdersShown": 4,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 137.9,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 2,
+            "visible": 2,
+            "hasImageFlag": 2,
+            "placeholders": 5,
+            "placeholdersShown": 3,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 146.6,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 3,
+            "visible": 3,
+            "hasImageFlag": 3,
+            "placeholders": 5,
+            "placeholdersShown": 2,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 163.4,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 4,
+            "visible": 4,
+            "hasImageFlag": 4,
+            "placeholders": 5,
+            "placeholdersShown": 1,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 171.8,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 5,
+            "hasImageFlag": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 1,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 172.4,
+          "s": {
+            "docName": "pdf5.pdf",
+            "pageTotal": "5",
+            "pages": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "visible": 5,
+            "hasImageFlag": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "docState": "本地 PDF · 只读 · 单面提交"
+          }
+        },
+        {
+          "t": 188.2,
+          "settled": true,
+          "settledAt": 173.5,
+          "loaded": 5
+        }
+      ],
+      "firstImageMs": 129.2,
+      "allLoadedMs": 171.8,
+      "busyClearedMs": 172.4,
+      "busySeen": true,
+      "visibilityLog": [
+        {
+          "t": 0,
+          "visibility": "visible"
+        }
+      ],
+      "internal": {
+        "pageEls": 5,
+        "hasImage": 5,
+        "busyTabId": null
+      },
+      "naturalWidths": [
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339",
+        "1654x2339"
+      ],
+      "title": "pdf5.pdf — HP printer fix",
+      "status": "ok",
+      "measureEndedAt": "2027-01-01T06:23:31.461Z",
+      "finalDom": {
+        "docName": "pdf5.pdf",
+        "pageTotal": "5",
+        "tabs": [
+          "doc-tab active|pdf5.pdfPDF×"
+        ],
+        "imgs": 5,
+        "loaded": 5,
+        "visibilityHidden": 0,
+        "placeholdersShown": 0,
+        "loadingHidden": true,
+        "docState": "本地 PDF · 只读 · 单面提交"
+      },
+      "screenshot": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\screenshots\\optimized-final-r3-pdf5.png",
+      "consoleCounts": {},
+      "consoleErrors": [],
+      "exceptions": [],
+      "logErrors": [],
+      "consoleTotal": 0,
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "at": 1798784612127
+      },
+      "totalMs": 2838,
+      "logFile": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\logs\\optimized-final-r3-pdf5.log"
+    }
+  ],
+  "summary": {
+    "docx5": {
+      "pageCount": 5,
+      "attempts": 3,
+      "ok": 3,
+      "failed": 0,
+      "valuesMs": [
+        1969.1,
+        1984.4,
+        1911.4
+      ],
+      "medianMs": 1969.1,
+      "minMs": 1911.4,
+      "maxMs": 1984.4
+    },
+    "pdf24": {
+      "pageCount": 24,
+      "attempts": 3,
+      "ok": 3,
+      "failed": 0,
+      "valuesMs": [
+        733.2,
+        690.2,
+        705.9
+      ],
+      "medianMs": 705.9,
+      "minMs": 690.2,
+      "maxMs": 733.2
+    },
+    "pdf5": {
+      "pageCount": 5,
+      "attempts": 3,
+      "ok": 3,
+      "failed": 0,
+      "valuesMs": [
+        163.1,
+        154.1,
+        172.4
+      ],
+      "medianMs": 163.1,
+      "minMs": 154.1,
+      "maxMs": 172.4
+    }
+  }
+}

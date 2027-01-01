@@ -1,0 +1,525 @@
+{
+  "label": "final-imm3",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\zhixu",
+  "startedAt": "2027-01-01T06:26:04.216Z",
+  "gitHead": "5e7265f1640a8078466bff5a50c9806d391900f3",
+  "gitStatus": "",
+  "electronVersion": "Chrome/142.0.7444.265",
+  "scenarios": [
+    {
+      "name": "immediate-edit-after-open",
+      "notes": [],
+      "immediate": {
+        "openValue": true,
+        "openMs": 2352.5999999940395,
+        "selectMs": 1336.800000011921,
+        "boldMs": 373.59999999403954,
+        "undoMs": 1906,
+        "redoMs": 1532.9000000059605,
+        "atOpen": {
+          "t": 3806,
+          "docName": "deferred-immediate-final-imm3.docx",
+          "pageTotal": "5",
+          "docState": "本地 DOCX · 可编辑 · 单面提交",
+          "pages": 5,
+          "imgs": 5,
+          "loaded": 5,
+          "visible": 5,
+          "placeholdersShown": 0,
+          "opening": 0,
+          "progress": 0,
+          "loadingHidden": true,
+          "tabs": [
+            {
+              "id": "tab-1",
+              "name": "deferred-immediate-final-imm3.docx",
+              "dirty": false
+            }
+          ],
+          "activeTabId": "tab-1",
+          "dirty": false,
+          "canUndo": false,
+          "canRedo": false,
+          "version": 1,
+          "editable": true,
+          "pageCount": 5,
+          "metaMissingFonts": [],
+          "appStateMissingFonts": [],
+          "warningHidden": true,
+          "warningText": "",
+          "warningHeight": 0,
+          "metaPageSizesPx": [
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            },
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            }
+          ],
+          "pageCss": [
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            },
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            }
+          ],
+          "selLen": 0,
+          "selHtmlLen": 0,
+          "toastText": "已打开 deferred-immediate-final-imm3.docx（共 5 页）",
+          "busyTabId": null,
+          "hasImageFlag": 5
+        },
+        "atSelect": {
+          "t": 5148,
+          "docName": "deferred-immediate-final-imm3.docx",
+          "pageTotal": "5",
+          "docState": "本地 DOCX · 可编辑 · 单面提交",
+          "pages": 5,
+          "imgs": 5,
+          "loaded": 5,
+          "visible": 5,
+          "placeholdersShown": 0,
+          "opening": 0,
+          "progress": 0,
+          "loadingHidden": true,
+          "tabs": [
+            {
+              "id": "tab-1",
+              "name": "deferred-immediate-final-imm3.docx",
+              "dirty": false
+            }
+          ],
+          "activeTabId": "tab-1",
+          "dirty": false,
+          "canUndo": false,
+          "canRedo": false,
+          "version": 1,
+          "editable": true,
+          "pageCount": 5,
+          "metaMissingFonts": [
+            "Courier"
+          ],
+          "appStateMissingFonts": [
+            "Courier"
+          ],
+          "warningHidden": false,
+          "warningText": "字体提示：本机未找到 Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+          "warningHeight": 35,
+          "metaPageSizesPx": [
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            },
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            }
+          ],
+          "pageCss": [
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            },
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            }
+          ],
+          "selLen": 1855,
+          "selHtmlLen": 43356,
+          "toastText": "已打开 deferred-immediate-final-imm3.docx（共 5 页）",
+          "busyTabId": null,
+          "hasImageFlag": 5
+        },
+        "atBold": {
+          "t": 5518,
+          "docName": "deferred-immediate-final-imm3.docx",
+          "pageTotal": "5",
+          "docState": "本地 DOCX · 可编辑 · 单面提交",
+          "pages": 5,
+          "imgs": 5,
+          "loaded": 5,
+          "visible": 5,
+          "placeholdersShown": 0,
+          "opening": 0,
+          "progress": 0,
+          "loadingHidden": true,
+          "tabs": [
+            {
+              "id": "tab-1",
+              "name": "deferred-immediate-final-imm3.docx",
+              "dirty": true
+            }
+          ],
+          "activeTabId": "tab-1",
+          "dirty": true,
+          "canUndo": true,
+          "canRedo": false,
+          "version": 2,
+          "editable": true,
+          "pageCount": 5,
+          "metaMissingFonts": [
+            "Courier"
+          ],
+          "appStateMissingFonts": [
+            "Courier"
+          ],
+          "warningHidden": false,
+          "warningText": "字体提示：本机未找到 Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+          "warningHeight": 35,
+          "metaPageSizesPx": [
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            },
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            }
+          ],
+          "pageCss": [
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            },
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            }
+          ],
+          "selLen": 1855,
+          "selHtmlLen": 38679,
+          "toastText": "已打开 deferred-immediate-final-imm3.docx（共 5 页）",
+          "busyTabId": null,
+          "hasImageFlag": 5
+        },
+        "atUndo": {
+          "t": 7424,
+          "docName": "deferred-immediate-final-imm3.docx",
+          "pageTotal": "5",
+          "docState": "本地 DOCX · 可编辑 · 单面提交",
+          "pages": 5,
+          "imgs": 5,
+          "loaded": 5,
+          "visible": 5,
+          "placeholdersShown": 0,
+          "opening": 0,
+          "progress": 1,
+          "loadingHidden": true,
+          "tabs": [
+            {
+              "id": "tab-1",
+              "name": "deferred-immediate-final-imm3.docx",
+              "dirty": false
+            }
+          ],
+          "activeTabId": "tab-1",
+          "dirty": false,
+          "canUndo": false,
+          "canRedo": true,
+          "version": 3,
+          "editable": true,
+          "pageCount": 5,
+          "metaMissingFonts": [
+            "ＭＳ 明朝",
+            "Courier"
+          ],
+          "appStateMissingFonts": [
+            "ＭＳ 明朝",
+            "Courier"
+          ],
+          "warningHidden": false,
+          "warningText": "字体提示：本机未找到 ＭＳ 明朝、Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+          "warningHeight": 35,
+          "metaPageSizesPx": [
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            },
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            }
+          ],
+          "pageCss": [
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            },
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            }
+          ],
+          "selLen": 0,
+          "selHtmlLen": 0,
+          "toastText": "已打开 deferred-immediate-final-imm3.docx（共 5 页）",
+          "busyTabId": "tab-1",
+          "hasImageFlag": 5
+        },
+        "atRedo": {
+          "t": 8956,
+          "docName": "deferred-immediate-final-imm3.docx",
+          "pageTotal": "5",
+          "docState": "本地 DOCX · 可编辑 · 单面提交",
+          "pages": 5,
+          "imgs": 5,
+          "loaded": 5,
+          "visible": 5,
+          "placeholdersShown": 0,
+          "opening": 0,
+          "progress": 1,
+          "loadingHidden": true,
+          "tabs": [
+            {
+              "id": "tab-1",
+              "name": "deferred-immediate-final-imm3.docx",
+              "dirty": true
+            }
+          ],
+          "activeTabId": "tab-1",
+          "dirty": true,
+          "canUndo": true,
+          "canRedo": false,
+          "version": 4,
+          "editable": true,
+          "pageCount": 5,
+          "metaMissingFonts": [
+            "ＭＳ 明朝",
+            "Courier"
+          ],
+          "appStateMissingFonts": [
+            "ＭＳ 明朝",
+            "Courier"
+          ],
+          "warningHidden": false,
+          "warningText": "字体提示：本机未找到 ＭＳ 明朝、Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+          "warningHeight": 35,
+          "metaPageSizesPx": [
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            },
+            {
+              "width": 793.7333333333333,
+              "height": 1122.5333333333333
+            }
+          ],
+          "pageCss": [
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            },
+            {
+              "w": "793.73px",
+              "h": "1122.53px",
+              "rectW": 793.73,
+              "rectH": 1122.52
+            }
+          ],
+          "selLen": 0,
+          "selHtmlLen": 0,
+          "toastText": "",
+          "busyTabId": "tab-1",
+          "hasImageFlag": 5
+        },
+        "selTextLen": 1855,
+        "selHtmlLen": 43356,
+        "selHtmlHasBold": true,
+        "selAfterBoldTextLen": 1855,
+        "selAfterBoldHtmlLen": 38679,
+        "selAfterBoldHtmlHasBold": true,
+        "selAfterRedoHtmlLen": 0,
+        "selAfterRedoHtmlHasBold": false,
+        "selAfterBoldHead": "<!DOCTYPE html>\r\n<html>\r\n<head>\r\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\"/>\r\n\t<title></title>\r\n\t<meta name=\"generator\" content=\"%PRODUCTNAME %PRODUCTVERSION%PRODUCTEXTENSION (Windows)\"/>\r\n\t<style type=\"text/css\">\r\n\t\t@page { size: 8.5in 11in; margin: 0.79in }\r\n\t\tp { widows: 2; direction: ltr; line-height: 115%; text-align: start; orphans: 2; margin-bottom: 0.08in; background: transparent }\r\n\t\tp.western { font-family: \"宋体\", serif; font-size: 10pt }\r\n\t\tp.cjk { font-size: ",
+        "selAfterUndoHead": ""
+      },
+      "afterSettled": {
+        "t": 10169,
+        "docName": "deferred-immediate-final-imm3.docx",
+        "pageTotal": "5",
+        "docState": "本地 DOCX · 可编辑 · 单面提交",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 1,
+        "loadingHidden": true,
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "deferred-immediate-final-imm3.docx",
+            "dirty": true
+          }
+        ],
+        "activeTabId": "tab-1",
+        "dirty": true,
+        "canUndo": true,
+        "canRedo": false,
+        "version": 4,
+        "editable": true,
+        "pageCount": 5,
+        "metaMissingFonts": [
+          "ＭＳ 明朝",
+          "Courier"
+        ],
+        "appStateMissingFonts": [
+          "ＭＳ 明朝",
+          "Courier"
+        ],
+        "warningHidden": false,
+        "warningText": "字体提示：本机未找到 ＭＳ 明朝、Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+        "warningHeight": 35,
+        "metaPageSizesPx": [
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          }
+        ],
+        "pageCss": [
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          },
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          }
+        ],
+        "selLen": 0,
+        "selHtmlLen": 0,
+        "toastText": "",
+        "busyTabId": "tab-1",
+        "hasImageFlag": 5
+      },
+      "shotAfterRedo": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-audit\\screenshots\\deferred-final-imm3-immediate-after-redo.png",
+      "afterLoadWaitMs": 10787,
+      "afterLoadWait": {
+        "t": 21247,
+        "docName": "deferred-immediate-final-imm3.docx",
+        "pageTotal": "5",
+        "docState": "本地 DOCX · 可编辑 · 单面提交",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "deferred-immediate-final-imm3.docx",
+            "dirty": true
+          }
+        ],
+        "activeTabId": "tab-1",
+        "dirty": true,
+        "canUndo": true,
+        "canRedo": false,
+        "version": 4,
+        "editable": true,
+        "pageCount": 5,
+        "metaMissingFonts": [
+          "ＭＳ 明朝",
+          "Courier"
+        ],
+        "appStateMissingFonts": [
+          "ＭＳ 明朝",
+          "Courier"
+        ],
+        "warningHidden": false,
+        "warningText": "字体提示：本机未找到 ＭＳ 明朝、Courier。这些文字可能以替代字体显示和打印，请仔细核对。",
+        "warningHeight": 35,
+        "metaPageSizesPx": [
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          },
+          {
+            "width": 793.7333333333333,
+            "height": 1122.5333333333333
+          }
+        ],
+        "pageCss": [
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          },
+          {
+            "w": "793.73px",
+            "h": "1122.53px",
+            "rectW": 793.73,
+            "rectH": 1122.52
+          }
+        ],
+        "selLen": 0,
+        "selHtmlLen": 0,
+        "toastText": "",
+        "busyTabId": null,
+        "hasImageFlag": 5
+      },
+      "consoleSummary": {
+        "consoleCount": 0,
+        "errorCount": 0,
+        "exceptionCount": 0,
+        "logErrorCount": 0
+      },
+      "app": {
+        "electronVersion": "Chrome/142.0.7444.265",
+        "ready": {
+          "readyState": "complete",
+          "open": "function",
+          "fonts": 158
+        },
+        "exitInfo": {
+          "code": 1,
+          "signal": null
+        },
+        "stdoutLogBytes": 102,
+        "stdoutLog": "\r\n\r\nDevTools listening on ws://127.0.0.1:62730/devtools/browser/5e689b03-3aa4-4aa6-9212-9d7b7d0804ab\r\n",
+        "console": [],
+        "exceptions": [],
+        "logs": []
+      }
+    }
+  ],
+  "notes": [],
+  "finishedAt": "2027-01-01T06:26:26.277Z"
+}
