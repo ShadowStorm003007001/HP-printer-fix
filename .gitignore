@@ -1,6 +1,7 @@
 node_modules/
 .tmp-test/
 .runtime-temp/
+tests/perf/.runs/
 %SystemDrive%/
 *.log
 .DS_Store

@@ -1,0 +1,47 @@
+{
+  "label": "baseline-docx5",
+  "app": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\zhixu",
+  "time": "2027-01-01T04:20:39.033Z",
+  "runs": [
+    {
+      "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\zhixu\\test-files\\纸序双面打印验收样张.docx",
+      "runStartedAt": "2027-01-01T04:20:54.312Z",
+      "startupMs": 1120,
+      "ms": 13940.800000011921,
+      "err": null,
+      "pageCount": 5,
+      "pageEls": 5,
+      "allHasImage": true,
+      "allNatural": true,
+      "naturalWidths": [
+        1270,
+        1270,
+        1270,
+        1270,
+        1270
+      ],
+      "naturalHeights": [
+        1796,
+        1796,
+        1796,
+        1796,
+        1796
+      ],
+      "busy": null,
+      "visiblePlaceholders": 0,
+      "tabCount": 1,
+      "loadingHidden": true,
+      "inert": false
+    }
+  ],
+  "summary": {
+    "纸序双面打印验收样张.docx": {
+      "n": 1,
+      "median": 13941,
+      "min": 13940.800000011921,
+      "max": 13940.800000011921,
+      "mean": 13941,
+      "sd": 0
+    }
+  }
+}
