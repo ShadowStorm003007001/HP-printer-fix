@@ -169,10 +169,11 @@ async function runOnce({ app, file, waitFonts }) {
       "  inert: !!document.querySelector('#app').inert," +
       "};" +
       "})()";
+    let evalTimer;
     const res = await Promise.race([
       cdp.evalValue(expr),
-      new Promise((_, rej) => setTimeout(() => rej(new Error('openDocument evaluation timeout (180s)')), 180000)),
-    ]);
+      new Promise((_, rej) => { evalTimer = setTimeout(() => rej(new Error('openDocument evaluation timeout (180s)')), 180000); }),
+    ]).finally(() => clearTimeout(evalTimer));
     return Object.assign({ file, runStartedAt: new Date().toISOString(), startupMs: tReady - tSpawn }, res);
   } finally {
     try { cdp && cdp.close(); } catch {}

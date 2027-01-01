@@ -9,7 +9,8 @@ const os = require('node:os');
 const crypto = require('node:crypto');
 const { PNG } = require('pngjs');
 
-const { DocSession, buildColoredSelectionHtml, buildColoredTextHtml, makeTempName } = require('./lib/doc-service');
+const { DocSession, buildColoredSelectionHtml, buildColoredTextHtml, makeTempName, getKit } = require('./lib/doc-service');
+const { getFitzAccelerator, shutdownFitzAccelerator } = require('./lib/fitz-accel');
 const ps = require('./lib/print-service');
 const registry = require('./lib/registry');
 const { buildDuplexBackPlan } = require('./lib/duplex-plan');
@@ -637,11 +638,21 @@ function askContinue(info) {
   });
 }
 
+function perfTrace(...args) {
+  if (!process.env.ZHIXU_PERF_TRACE) return;
+  try { require('node:fs').appendFileSync(process.env.ZHIXU_PERF_TRACE, Date.now() + ' main ' + args.join(' ') + '\n'); } catch {}
+}
+
 function registerIpc() {
+perfTrace('registerIpc');
 ipcMain.handle('doc:state', wrap(async () => stateReply()));
 // doc:open 不进入全局 jobs 队列：初始化新文档只在后台进行，不阻塞已经在读的文档的切换、滚动或编辑。
 // 打开期间它的候选 DocSession 尚未加入 docs；真正切换时仍是普通同步的 activateTabRecord。
-ipcMain.handle('doc:open', wrap(async (e, filePath) => openPath(filePath), false));
+ipcMain.handle('doc:open', wrap(async (e, filePath) => {
+  perfTrace('doc:open enter', filePath);
+  try { const r = await openPath(filePath); perfTrace('doc:open done'); return r; }
+  catch (err) { perfTrace('doc:open error', String(err && err.message)); throw err; }
+}, false));
 ipcMain.handle('doc:switch-tab', wrap(async (e, tabId) => switchDocTab(String(tabId || ''))));
 ipcMain.handle('doc:close-tab', wrap(async (e, payload) => {
   const o = (payload && typeof payload === 'object') ? payload : { tabId: payload };
@@ -652,7 +663,9 @@ ipcMain.handle('doc:close-tab', wrap(async (e, payload) => {
     const n = Number(page);
     if (!Number.isInteger(n) || n < 1 || n > session.pages.length) throw new Error('页码超出范围。');
     const pw = Math.max(200, Math.min(4096, Math.round(Number(pixelWidth) || 1200)));
+    perfTrace('render-page enter', n, pw);
     const buf = await session.renderPagePng(n, pw);
+    perfTrace('render-page done', n, buf.length);
     return { dataUrl: 'data:image/png;base64,' + buf.toString('base64'), width: pw };
   }));
   ipcMain.handle('doc:mouse', wrap((e, payload) => handleMouse(payload)));
@@ -747,6 +760,10 @@ function createWindow() {
 if (!gotSingleInstanceLock) {
   app.quit();
 } else {
+  // 尽早预热（模块加载通常早于 app ready 约 0.5–1 秒）：提前加载 LibreOffice 模块并启动
+  // 可选的 PyMuPDF 进程池。两者失败都只影响加速，不影响正常打开。
+  getKit().catch(() => {});
+  getFitzAccelerator().catch(() => {});
   app.on('second-instance', (event, argv, workingDirectory) => {
     // 系统把双击文件/命令行参数交给已运行的实例；不创建第二个应用窗口。
     const incoming = findFileArg(argv, workingDirectory);
@@ -766,5 +783,6 @@ if (!gotSingleInstanceLock) {
   });
 }
 app.on('window-all-closed', () => { app.quit(); });
+app.on('will-quit', () => { shutdownFitzAccelerator(); });
 process.on('uncaughtException', (e) => { console.error('[HP printer fix] uncaughtException', e); });
 process.on('unhandledRejection', (e) => { console.error('[HP printer fix] unhandledRejection', e); });
