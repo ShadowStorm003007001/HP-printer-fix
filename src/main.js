@@ -243,6 +243,10 @@ async function openPath(filePath) {
   candidate.onMetaUpdated = () => {
     if (session === candidate && win && !win.isDestroyed()) win.webContents.send('doc:meta-updated');
   };
+  // 逐页就绪：渲染器正在等待该页时立即醒来取图，不再靠固定间隔轮询。
+  candidate.onPageReady = (pageNumber) => {
+    if (win && !win.isDestroyed()) win.webContents.send('doc:page-ready', { tabId: candidate.id || null, page: pageNumber });
+  };
   // 后台初始化保持队列外（不阻塞当前文档），真正的切换/入列必须进入队列内串行提交。
   try { await candidate.init(); }
   catch (e) { try { await candidate.close(); } catch {} throw e; }
@@ -258,6 +262,7 @@ async function openPath(filePath) {
       }
       // 多文档：新文件成为新标签页，已打开文档（包括未保存的）保持不动。
       const tab = { id: 'tab-' + (++tabSeq), session: candidate, snap: makeSnapState(), needsReset: false };
+      candidate.id = tab.id;
       docs.push(tab);
       activateTabRecord(tab);
       committed = true;

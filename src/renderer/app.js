@@ -79,10 +79,22 @@ let openingSeq = 0;
 let pageLoadToken = 0; // 全页加载代次：切换标签/重建页面会令旧代次自动停止
 let pageLoadBusyTabId = null; // 当前正在逐页载入的标签（该标签显示“载入中…”）
 let openChain = Promise.resolve(); // 打开文档的专用队列，不阻塞当前文档的阅读/切换
+let pageReadyWaiters = new Set(); // 等某页就绪的短暂等待者（doc:page-ready 事件到达即唤醒，不等退避计时）
 
 function errText(e) {
   if (!e) return '未知错误';
   return e.message ? e.message : String(e);
+}
+
+// 等某页就绪：主进程推送 doc:page-ready 时立即醒来；超时则回退到下一次轮询。
+function waitForPageReady(epoch, pageNumber, ms) {
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = () => { if (done) return; done = true; clearTimeout(timer); pageReadyWaiters.delete(entry); resolve(); };
+    const entry = { epoch, pageNumber, finish };
+    const timer = setTimeout(finish, ms);
+    pageReadyWaiters.add(entry);
+  });
 }
 
 function toast(message, type, ms) {
@@ -524,15 +536,15 @@ function ensurePage(i) {
       // 流式预览：目标页还在后台预取时主进程立即返回 { pending: true }（不占住 IPC 队列）。
       // 短暂让出后用同一 po/requestId/epoch 重试，期间切标签、滚动、输入可随时插队。
       const pendingDeadline = Date.now() + 120000;
-      let pendingDelay = 40; // 逐页就绪前轮询：从 40ms 渐退到 250ms，避免一次全页加载压满 IPC。
+      let pendingDelay = 80; // 逐页就绪前等待：doc:page-ready 立即唤醒，未收到事件才渐退轮询（上限 400ms）
       for (;;) {
         r = await api.invoke('doc:render-page', i + 1, pw, epoch);
         if (rid !== po.requestId || !appState || appState.version !== epoch) return false;
         if (r && r.stale) return false; // 主进程判定该 epoch 已过期（undo/redo 等），未做无谓渲染
         if (r && r.ok && r.pending) {
           if (Date.now() > pendingDeadline) throw new Error('页面载入超时');
-          await new Promise((res) => setTimeout(res, pendingDelay));
-          pendingDelay = Math.min(250, Math.round(pendingDelay * 1.4));
+          await waitForPageReady(epoch, i + 1, pendingDelay);
+          pendingDelay = Math.min(400, Math.round(pendingDelay * 1.6));
           if (rid !== po.requestId || !appState || appState.version !== epoch) return false;
           continue;
         }
@@ -1776,6 +1788,13 @@ function bindUi() {
       const r = await api.invoke('doc:state');
       if (r && r.ok && r.state) applyState(r.state);
     } catch (e) { console.warn('刷新文档元数据失败：', e); }
+  });
+  // 后台预取又落盘了一页：立即唤醒正在等这一页的 ensurePage（当前标签、当前 version 才有效）。
+  api.on('doc:page-ready', (msg) => {
+    if (!msg || !appState || msg.tabId !== appState.activeTabId) return;
+    for (const w of Array.from(pageReadyWaiters)) {
+      if (w.epoch === appState.version && w.pageNumber === Number(msg.page)) w.finish();
+    }
   });
 }
 

@@ -111,7 +111,10 @@ class DocSession {
     this.docxPageReady = null;   // 流式预取逐页就绪信号：key → { promise, resolve }（就绪即移除）
     this.pdfPageReady = null;    // PDF 流式预取逐页就绪信号：pageNumber → { promise, resolve }
     this.pdfRenderedPages = null; // PDF 流式预览已落盘的页号集合；null = 标准转换器路径（全部就绪）
-    this.pdfPrefetch = null;     // PDF 后台分块预取 Promise
+    this.pdfPrefetch = null;     // PDF 后台预取 Promise
+    this.pdfFallback = null;     // PDF 预取失败后回退标准转换器的 Promise（在飞期间新的页面请求都返回 pending）
+    this.pdfFallbackFailed = false; // 标准转换器回退也失败：后续单页重试不再反复触发整文档回退
+    this.onPageReady = null;     // 逐页就绪通知钩子（主进程转 doc:page-ready 事件，唤醒渲染器轮询）
     this.docxDisplayRebuild = null;   // 编辑后 snapshot→convert→fitz 重建快照的 Promise（防重入）
     this.docxDisplayFailedRev = null; // 该 revision 重建失败过：其余页直接走 editor.render，不反复重试
     this.onMetaUpdated = null;   // 延迟编辑器就绪后元数据（missingFonts 等）变化的通知钩子（主进程推 state）
@@ -121,6 +124,11 @@ class DocSession {
   notifyMetaUpdated() {
     try { if (typeof this.onMetaUpdated === 'function') this.onMetaUpdated(); }
     catch (e) { console.error('[HP printer fix] 推送文档元数据通知失败：', e && e.message ? e.message : e); }
+  }
+
+  notifyPageReady(pageNumber) {
+    try { if (typeof this.onPageReady === 'function') this.onPageReady(pageNumber); }
+    catch (e) { console.error('[HP printer fix] 推送页面就绪通知失败：', e && e.message ? e.message : e); }
   }
 
   // 延迟编辑器（this.editor 是代理）还在后台打开时为 true：调用它的任何方法都会等 openDocument。
@@ -372,6 +380,7 @@ class DocSession {
         try { if (this.pdfDir) await fsp.rm(this.pdfDir, { recursive: true, force: true }); } catch {}
         this.pdfDir = null; this.pdfDisplay = null; this.pdfDisplayImages = null;
         this.pdfRenderedPages = null; this.pdfPageReady = null; this.pdfPrefetch = null;
+        this.pdfFallback = null; this.pdfFallbackFailed = false;
         this.pages = [];
       }
     }
@@ -397,6 +406,7 @@ class DocSession {
     // 流式预览：逐页就绪信号。第 1 页在 init 内同步渲染——加速器渲染异常时仍和以前一样
     // 整体抛出，由 initPdf 回退标准转换器；其余页交给 startPdfPrefetch 在后台分块预取。
     this.pdfRenderedPages = new Set();
+    this.pdfFallbackFailed = false;
     const ready = new Map();
     for (let n = 1; n <= info.pageCount; n++) {
       let settle;
@@ -416,16 +426,16 @@ class DocSession {
     if (this.pdfRenderedPages) this.pdfRenderedPages.add(pageNumber);
     const w = this.pdfPageReady && this.pdfPageReady.get(pageNumber);
     if (w) { this.pdfPageReady.delete(pageNumber); w.resolve(true); }
+    this.notifyPageReady(pageNumber);
   }
 
-  // PDF 流式预览：第 1 页已在 initPdfFast 内就绪；其余页按 worker 数分批后台预取。
-  // 每完成一页只唤醒等待该页的调用方；整轮结束/失败都会唤醒剩余等待者再清空。
+  // PDF 流式预览：第 1 页已在 initPdfFast 内单独渲染（首屏快）；其余页一次交给
+  // fitz worker 池并行渲染（与 baseline 相同的单次 fitz.render），避免人为切成小批次
+  // 带来的多次往返和尾批空档。超大文档仍按 64 页一批，保持有界、可被 close 中断。
+  // 每完成一页只唤醒等待该页的调用方；预取失败则整文档回退标准转换器。
   startPdfPrefetch(fitz, info) {
     const total = info.pageCount;
-    const workers = Math.max(1, Math.min(8, Number(fitz.workers) || 2));
-    // 每轮只做约 4 个批次：同批多页让 sidecar 进程池连续工作，避免每 2 页一次
-    // 往返/轮转的开销；同时仍分批回报，已完成的批次可立即显示。
-    const chunk = Math.max(workers, Math.ceil(Math.max(0, total - 1) / 4));
+    const PREFETCH_BATCH = 64;
     const ready = this.pdfPageReady;
     const dir = this.pdfDir;
     const run = async () => {
@@ -433,19 +443,22 @@ class DocSession {
       while (next < total) {
         if (this.closed) return;
         const start = next;
-        next = Math.min(total, next + chunk);
+        next = Math.min(total, next + PREFETCH_BATCH);
         const jobs = [];
         for (let i = start; i < next; i++) {
           jobs.push({ path: this.path, page: i, out: path.join(dir, 'page-' + String(i + 1).padStart(4, '0') + '.png'), dpi: 200 });
         }
         let results;
         try { results = await fitz.render(jobs); }
-        catch (e) { trace('pdf prefetch failed ' + (e && e.message ? e.message : e)); return; }
+        catch (e) { await this.fallbackPdfFromPrefetch(e); return; }
         if (this.closed) return;
+        let bad = null;
         for (let k = 0; k < jobs.length; k++) {
-          const r = results[k];
-          if (r && r.ok) this.markPdfPageRendered(start + k + 1, r);
+          const r = results && results[k];
+          if (r && r.ok) { this.markPdfPageRendered(start + k + 1, r); continue; }
+          if (!bad) bad = { page: start + k + 1, error: (r && r.error) || 'unknown' };
         }
+        if (bad) { await this.fallbackPdfFromPrefetch(new Error('第 ' + bad.page + ' 页预取失败：' + bad.error)); return; }
       }
       trace('pdf prefetch done ' + total);
     };
@@ -456,9 +469,44 @@ class DocSession {
         for (const [, w] of ready) w.resolve(false);
         ready.clear();
         this.pdfPageReady = null;
+      } else {
+        // 标准转换器回退已接管（pdfPageReady 已置 null）：旧的等待者均视为已就绪。
+        for (const [, w] of ready) w.resolve(true);
+        ready.clear();
       }
       this.pdfPrefetch = null;
     });
+  }
+
+  // PDF 流式预取在首页成功后失败（fitz.render 抛错或某页 ok=false）：不能再让其余页
+  // 各自单页重试失败就永久报错。这里按 baseline 的语义整文档回退内置转换器：
+  // initPdfStandard 会重建 pdfDir/pdfDisplayImages/pdfRenderedPages（全部页就绪）。
+  // 期间新的页面请求直接返回 pending（见 renderPagePng 开头的 pdfFallback 守卫），
+  // 完成后逐页 notifyPageReady 唤醒等待者，渲染器自动补齐全部页。
+  async fallbackPdfFromPrefetch(reason) {
+    if (this.closed) return;
+    const msg = reason && reason.message ? reason.message : String(reason || 'unknown');
+    trace('pdf prefetch failed, fallback to standard converter: ' + msg);
+    console.error('[HP printer fix] PDF 流式预取失败，回退内置转换器：', reason && reason.stack ? reason.stack : msg);
+    const oldDir = this.pdfDir;
+    const fallback = (async () => {
+      await this.initPdfStandard();
+      if (this.closed) return;
+      trace('pdf standard fallback ready pages=' + this.pages.length);
+      // 标准转换器路径不再有 pending：逐页唤醒渲染器的轮询等待。
+      for (let n = 1; n <= this.pages.length; n++) this.notifyPageReady(n);
+    })();
+    this.pdfFallback = fallback.catch(() => {});
+    try {
+      await fallback;
+    } catch (e) {
+      this.pdfFallbackFailed = true;
+      trace('pdf standard fallback failed: ' + (e && e.message ? e.message : e));
+      console.error('[HP printer fix] PDF 流式预取失败后回退内置转换器也失败：', e && e.stack ? e.stack : e);
+    } finally {
+      this.pdfFallback = null;
+      if (oldDir) { try { await fsp.rm(oldDir, { recursive: true, force: true }); } catch {} }
+    }
   }
 
   async initPdfStandard() {
@@ -593,17 +641,18 @@ class DocSession {
       ready.set(j.key, { promise, resolve: (ok) => settle(!!ok) });
     }
     this.docxPageReady = ready;
-    const settleKey = (k, ok) => { const w = ready.get(k); if (w) { ready.delete(k); w.resolve(ok); } };
+    const settleKey = (k, ok, n) => { const w = ready.get(k); if (w) { ready.delete(k); w.resolve(ok); if (ok) this.notifyPageReady(n); } };
     const run = async () => {
       if (this.closed) return;
       if (!this.docxPngDir) { this.docxPngDir = makeTempName('zhixu-docx-display'); await fsp.mkdir(this.docxPngDir, { recursive: true }); }
-      const workers = Math.max(1, Math.min(8, Number(this.fitz.workers) || 2));
-      const chunk = Math.max(workers, Math.ceil(Math.max(0, jobs.length - 1) / 4));
+      // 第 1 页单独先渲染（首屏快）；其余页一次交给 worker 池（与 baseline 相同），
+      // 不再每轮只取 workers 页/4 批——那会多出多次往返与尾批空档。超大文档按 64 页一批。
+      const PREFETCH_BATCH = 64;
       let next = 0;
       let cached = 0;
       while (next < jobs.length) {
         if (this.closed || !this.editor || this.editor.revision !== rev || !this.docxPdf || this.docxPdf.path !== pdfPath) return;
-        const take = next === 0 ? 1 : Math.min(chunk, jobs.length - next);
+        const take = next === 0 ? 1 : Math.min(PREFETCH_BATCH, jobs.length - next);
         const batch = jobs.slice(next, next + take);
         next += take;
         let results;
@@ -623,7 +672,7 @@ class DocSession {
           try {
             const buf = await fsp.readFile(res.file);
             this.cacheScreenPage(batch[i].key, buf);
-            settleKey(batch[i].key, true);
+            settleKey(batch[i].key, true, batch[i].n);
             cached++;
           } catch (e) { trace('docx prefetch read failed ' + (e && e.message ? e.message : e)); }
         }
@@ -723,21 +772,38 @@ class DocSession {
   async renderPagePng(pageNumber, pixelWidth, options) {
     const wait = !options || options.wait !== false;
     if (this.kind === 'pdf') {
-      const img = this.pdfImageFor(pageNumber);
+      // 整文档回退标准转换器在飞时，任何页面请求都只能算 pending，不能读取半初始化状态。
+      if (this.pdfFallback) {
+        if (!wait) return null;
+        await this.pdfFallback;
+      }
+      let img = this.pdfImageFor(pageNumber);
       if (!img) throw new Error('页码超出范围。');
       if (this.pdfRenderedPages && !this.pdfRenderedPages.has(pageNumber)) {
         const pending = this.pdfPageReady && this.pdfPageReady.get(pageNumber);
         if (pending) {
           if (!wait) return null;
           await pending.promise;
+          // 等待期间可能发生了整文档回退（pdfDisplayImages/pdfDir 已换新），必须重新取图。
+          img = this.pdfImageFor(pageNumber);
+          if (!img) throw new Error('页码超出范围。');
         }
-        if (!this.pdfRenderedPages.has(pageNumber)) {
-          // 该页预取失败，或预取已结束但仍缺页：对这一页单独重试一次。
+        if (this.pdfRenderedPages && !this.pdfRenderedPages.has(pageNumber)) {
+          // 该页预取失败，或预取已结束但仍缺页：先单页重试一次。
           let res = null;
           try {
             res = (await this.fitz.render([{ path: this.path, page: pageNumber - 1, out: path.resolve(this.pdfDir, img.path), dpi: 200 }]))[0];
           } catch (e) { console.error('[HP printer fix] PDF 单页补渲染失败：', e && e.message ? e.message : e); }
-          if (!res || !res.ok) throw new Error('第 ' + pageNumber + ' 页渲染失败：' + ((res && res.error) || 'unknown'));
+          if (!res || !res.ok) {
+            // 单页重试也失败：必须整文档回退标准转换器，不能让其余页永久“无法显示此页”。
+            const errorText = '第 ' + pageNumber + ' 页渲染失败：' + ((res && res.error) || 'unknown');
+            if (this.pdfFallbackFailed) throw new Error(errorText);
+            await this.fallbackPdfFromPrefetch(new Error(errorText));
+            img = this.pdfImageFor(pageNumber);
+            if (!img) throw new Error('页码超出范围。');
+            if (this.pdfRenderedPages && !this.pdfRenderedPages.has(pageNumber)) throw new Error(errorText);
+            return fsp.readFile(path.resolve(this.pdfDir, img.path));
+          }
           this.markPdfPageRendered(pageNumber, res);
         }
       }
@@ -841,6 +907,8 @@ class DocSession {
     if (this.docxDisplayRebuild) { try { await Promise.race([this.docxDisplayRebuild, new Promise((r) => setTimeout(r, 2000))]); } catch {} }
     // PDF 预取也可能还在写 pdfDir：同样最多等 2 秒再删目录（不阻塞关闭）。
     if (this.pdfPrefetch) { try { await Promise.race([this.pdfPrefetch, new Promise((r) => setTimeout(r, 2000))]); } catch {} }
+    // 预取失败触发的标准转换器回退也可能还在飞：同样最多等 2 秒再删目录。
+    if (this.pdfFallback) { try { await Promise.race([this.pdfFallback, new Promise((r) => setTimeout(r, 2000))]); } catch {} }
     try { if (this.editor) await this.editor.close(); } catch (e) { console.error('[HP printer fix] 关闭编辑会话失败：', e.message); }
     this.editor = null;
     await this.dropDocxPdf();
