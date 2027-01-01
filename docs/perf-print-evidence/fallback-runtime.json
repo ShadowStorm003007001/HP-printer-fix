@@ -1,0 +1,159 @@
+{
+  "schema": "perf-print-audit/runtime-fallback/v1",
+  "finishedAt": "2027-01-01T08:48:57.371Z",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\zhixu",
+  "cases": {
+    "pdf5": {
+      "label": "pdf5",
+      "file": "pdf5.pdf",
+      "kind": "pdf",
+      "initMs": 1046.803,
+      "fitzWasPresent": true,
+      "ms": 4818.413,
+      "error": null,
+      "expectedFaultObserved": true,
+      "consoleErrorCount": 1,
+      "consoleErrors": [
+        "[HP printer fix] PyMuPDF PDF 打印位图失败，回退内置转换器： AUDIT_FAULT_INJECTED_FITZ_RENDER"
+      ],
+      "valid": true,
+      "files": [
+        {
+          "page": 1,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\tmp\\runtime-fault\\pdf5\\page-0001.png",
+          "width": 2481,
+          "height": 3508,
+          "pngWidth": 2481,
+          "pngHeight": 3508,
+          "bytes": 197125,
+          "sha256": "eac1b661e84a0476f7cc18dafbf6f3f3d7dd513a8140d663f95d0162a1c602e9"
+        },
+        {
+          "page": 2,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\tmp\\runtime-fault\\pdf5\\page-0002.png",
+          "width": 2481,
+          "height": 3508,
+          "pngWidth": 2481,
+          "pngHeight": 3508,
+          "bytes": 491580,
+          "sha256": "5cfe76ff9aa68a78b28d49432ba9007d15607912c6290df4d31e41d8609ce004"
+        },
+        {
+          "page": 3,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\tmp\\runtime-fault\\pdf5\\page-0003.png",
+          "width": 2481,
+          "height": 3508,
+          "pngWidth": 2481,
+          "pngHeight": 3508,
+          "bytes": 436257,
+          "sha256": "a914141adf53304d35e7f355dc2f0232a8f6620ad8d1a1ab86b0c197fffdf7b5"
+        },
+        {
+          "page": 4,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\tmp\\runtime-fault\\pdf5\\page-0004.png",
+          "width": 2481,
+          "height": 3508,
+          "pngWidth": 2481,
+          "pngHeight": 3508,
+          "bytes": 777872,
+          "sha256": "24c060d63a273048b42f56453f5703359e1f18906d2bcaefbd907c7b145dba89"
+        },
+        {
+          "page": 5,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\tmp\\runtime-fault\\pdf5\\page-0005.png",
+          "width": 2481,
+          "height": 3508,
+          "pngWidth": 2481,
+          "pngHeight": 3508,
+          "bytes": 334597,
+          "sha256": "32fdba77702a31494a607523f57b5aefd8db9b152db38fcd4786877cfc09a0d0"
+        }
+      ],
+      "outFiles": [
+        "manifest.json",
+        "page-0001.png",
+        "page-0002.png",
+        "page-0003.png",
+        "page-0004.png",
+        "page-0005.png"
+      ],
+      "pageCount": 5
+    },
+    "docx5": {
+      "label": "docx5",
+      "file": "docx5.docx",
+      "kind": "docx",
+      "initMs": 1829.236,
+      "fitzWasPresent": true,
+      "ms": 45854.522,
+      "error": null,
+      "expectedFaultObserved": true,
+      "consoleErrorCount": 1,
+      "consoleErrors": [
+        "[HP printer fix] PyMuPDF DOCX 打印位图失败，回退编辑器位图： AUDIT_FAULT_INJECTED_FITZ_RENDER"
+      ],
+      "valid": true,
+      "files": [
+        {
+          "page": 1,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\tmp\\runtime-fault\\docx5\\docx-page-1.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 188870,
+          "sha256": "6cee81e534904dc5157084c44f6a191c51b79dfce782eb005d4a00b9ca8eca1b"
+        },
+        {
+          "page": 2,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\tmp\\runtime-fault\\docx5\\docx-page-2.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 479900,
+          "sha256": "551496797e1617d420112dc3cbe6144876ae2a4cf43724ad76813efee763f1d3"
+        },
+        {
+          "page": 3,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\tmp\\runtime-fault\\docx5\\docx-page-3.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 390787,
+          "sha256": "100177e4bf6f7098bee1a25525c668c57de1e65e21232effc896b4061dd22982"
+        },
+        {
+          "page": 4,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\tmp\\runtime-fault\\docx5\\docx-page-4.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 462407,
+          "sha256": "39fcf06407183742c2fb4850f6b4022e6ec12e8c6c1022a58ea07fd4bd62c3da"
+        },
+        {
+          "page": 5,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\tmp\\runtime-fault\\docx5\\docx-page-5.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 325847,
+          "sha256": "9e952e66adeee72217c7d39c8ac654bc84bdb4c2d22e31b23cf7536e4b2df159"
+        }
+      ],
+      "outFiles": [
+        "docx-page-1.png",
+        "docx-page-2.png",
+        "docx-page-3.png",
+        "docx-page-4.png",
+        "docx-page-5.png"
+      ],
+      "pageCount": 5
+    }
+  },
+  "allValid": true
+}

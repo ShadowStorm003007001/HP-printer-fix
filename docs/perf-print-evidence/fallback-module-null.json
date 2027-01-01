@@ -1,0 +1,859 @@
+{
+  "schema": "perf-print-audit/print-bench/v1",
+  "label": "fallback-module-null",
+  "startedAt": "2027-01-01T08:46:23.293Z",
+  "finishedAt": "2027-01-01T08:47:28.111Z",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\zhixu",
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "arch": "x64",
+    "cpus": 8,
+    "cpuModel": "Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz",
+    "totalMemGB": 8.329,
+    "node": "v26.15.1",
+    "tempRoot": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\tmp"
+  },
+  "gitAtStart": {
+    "head": "27cc1c8692d30f62bf9c651b26432cdd1a841894",
+    "branch": "perf/print-speed-3x",
+    "statusPorcelain": "",
+    "diffStat": "",
+    "diffCachedStat": ""
+  },
+  "sourceFileSha256": {
+    "docService": "08d594697b0393b8b84a5b8b5646e8ab52efeef9595531a167963487b53d393e",
+    "end": "08d594697b0393b8b84a5b8b5646e8ab52efeef9595531a167963487b53d393e"
+  },
+  "config": {
+    "reps": 1,
+    "scenarios": {
+      "docx5-all": {
+        "file": "docx5.docx",
+        "spec": "all",
+        "kind": "docx",
+        "note": "5-page Chinese DOCX, all pages"
+      },
+      "pdf5-all": {
+        "file": "pdf5.pdf",
+        "spec": "all",
+        "kind": "pdf",
+        "note": "5-page PDF, all pages"
+      }
+    },
+    "timeoutMs": 300000,
+    "runOrder": "fresh Node child process per (scenario, rep), fresh DocSession, fresh absent outdir; scenarios and reps sequential",
+    "timing": "ms from just before await session.preparePrintImages(pages, outDir) to after promise resolves (files are written by that promise); document init/settle/validation/close excluded; cold=first call in fresh session after interactive-ready settle, warm=immediate second call same session"
+  },
+  "scenarios": {
+    "docx5-all": {
+      "file": "docx5.docx",
+      "spec": "all",
+      "kind": "docx",
+      "note": "5-page Chinese DOCX, all pages",
+      "runs": [
+        {
+          "scenario": "docx5-all",
+          "rep": 1,
+          "pid": 17872,
+          "input": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\inputs\\docx5.docx",
+          "pageCount": 5,
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "before": {
+            "editorRevision": 0,
+            "hasEditor": true,
+            "hasDocxPdf": false,
+            "hasFitz": false,
+            "hasConverter": false,
+            "pageCount": 5,
+            "pages": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "preReadyPages": [
+              {
+                "x": 284,
+                "y": 284,
+                "width": 11906,
+                "height": 16838
+              },
+              {
+                "x": 284,
+                "y": 17406,
+                "width": 11906,
+                "height": 16838
+              },
+              {
+                "x": 284,
+                "y": 34528,
+                "width": 11906,
+                "height": 16838
+              },
+              {
+                "x": 284,
+                "y": 51650,
+                "width": 11906,
+                "height": 16838
+              },
+              {
+                "x": 284,
+                "y": 68772,
+                "width": 11906,
+                "height": 16838
+              }
+            ],
+            "readyPages": [
+              {
+                "x": 284,
+                "y": 284,
+                "width": 11906,
+                "height": 16838
+              },
+              {
+                "x": 284,
+                "y": 17406,
+                "width": 11906,
+                "height": 16838
+              },
+              {
+                "x": 284,
+                "y": 34528,
+                "width": 11906,
+                "height": 16838
+              },
+              {
+                "x": 284,
+                "y": 51650,
+                "width": 11906,
+                "height": 16838
+              },
+              {
+                "x": 284,
+                "y": 68772,
+                "width": 11906,
+                "height": 16838
+              }
+            ],
+            "metaPageCount": 5,
+            "settled": 0.06959999999980937,
+            "editorReadyError": null
+          },
+          "after": {
+            "editorRevision": 0,
+            "hasDocxPdf": false,
+            "hasConverter": false
+          },
+          "initMs": 1716.084,
+          "settleMs": 0.07,
+          "coldMs": 45729.649,
+          "warmMs": 7.108,
+          "coldOk": true,
+          "warmOk": true,
+          "cold": [
+            {
+              "page": 1,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\docx5-all\\rep1\\cold\\docx-page-1.png",
+              "width": 2480,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 1,
+              "exists": true,
+              "bytes": 188870,
+              "sha256": "6cee81e534904dc5157084c44f6a191c51b79dfce782eb005d4a00b9ca8eca1b",
+              "pngWidth": 2480,
+              "pngHeight": 3507,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": false,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            },
+            {
+              "page": 2,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\docx5-all\\rep1\\cold\\docx-page-2.png",
+              "width": 2480,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 2,
+              "exists": true,
+              "bytes": 479900,
+              "sha256": "551496797e1617d420112dc3cbe6144876ae2a4cf43724ad76813efee763f1d3",
+              "pngWidth": 2480,
+              "pngHeight": 3507,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": false,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            },
+            {
+              "page": 3,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\docx5-all\\rep1\\cold\\docx-page-3.png",
+              "width": 2480,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 3,
+              "exists": true,
+              "bytes": 390787,
+              "sha256": "100177e4bf6f7098bee1a25525c668c57de1e65e21232effc896b4061dd22982",
+              "pngWidth": 2480,
+              "pngHeight": 3507,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": false,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            },
+            {
+              "page": 4,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\docx5-all\\rep1\\cold\\docx-page-4.png",
+              "width": 2480,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 4,
+              "exists": true,
+              "bytes": 462407,
+              "sha256": "39fcf06407183742c2fb4850f6b4022e6ec12e8c6c1022a58ea07fd4bd62c3da",
+              "pngWidth": 2480,
+              "pngHeight": 3507,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": false,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            },
+            {
+              "page": 5,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\docx5-all\\rep1\\cold\\docx-page-5.png",
+              "width": 2480,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 5,
+              "exists": true,
+              "bytes": 325847,
+              "sha256": "9e952e66adeee72217c7d39c8ac654bc84bdb4c2d22e31b23cf7536e4b2df159",
+              "pngWidth": 2480,
+              "pngHeight": 3507,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": false,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            }
+          ],
+          "warm": [
+            {
+              "page": 1,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\docx5-all\\rep1\\warm\\docx-page-1.png",
+              "width": 2480,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 1,
+              "exists": true,
+              "bytes": 188870,
+              "sha256": "6cee81e534904dc5157084c44f6a191c51b79dfce782eb005d4a00b9ca8eca1b",
+              "pngWidth": 2480,
+              "pngHeight": 3507,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": false,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            },
+            {
+              "page": 2,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\docx5-all\\rep1\\warm\\docx-page-2.png",
+              "width": 2480,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 2,
+              "exists": true,
+              "bytes": 479900,
+              "sha256": "551496797e1617d420112dc3cbe6144876ae2a4cf43724ad76813efee763f1d3",
+              "pngWidth": 2480,
+              "pngHeight": 3507,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": false,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            },
+            {
+              "page": 3,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\docx5-all\\rep1\\warm\\docx-page-3.png",
+              "width": 2480,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 3,
+              "exists": true,
+              "bytes": 390787,
+              "sha256": "100177e4bf6f7098bee1a25525c668c57de1e65e21232effc896b4061dd22982",
+              "pngWidth": 2480,
+              "pngHeight": 3507,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": false,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            },
+            {
+              "page": 4,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\docx5-all\\rep1\\warm\\docx-page-4.png",
+              "width": 2480,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 4,
+              "exists": true,
+              "bytes": 462407,
+              "sha256": "39fcf06407183742c2fb4850f6b4022e6ec12e8c6c1022a58ea07fd4bd62c3da",
+              "pngWidth": 2480,
+              "pngHeight": 3507,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": false,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            },
+            {
+              "page": 5,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\docx5-all\\rep1\\warm\\docx-page-5.png",
+              "width": 2480,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 5,
+              "exists": true,
+              "bytes": 325847,
+              "sha256": "9e952e66adeee72217c7d39c8ac654bc84bdb4c2d22e31b23cf7536e4b2df159",
+              "pngWidth": 2480,
+              "pngHeight": 3507,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": false,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            }
+          ]
+        }
+      ],
+      "cold": {
+        "n": 1,
+        "values": [
+          45729.649
+        ],
+        "sorted": [
+          45729.649
+        ],
+        "median": 45729.649,
+        "min": 45729.649,
+        "max": 45729.649,
+        "mean": 45729.649,
+        "variance": 0,
+        "sd": 0,
+        "cvPct": 0
+      },
+      "warm": {
+        "n": 1,
+        "values": [
+          7.108
+        ],
+        "sorted": [
+          7.108
+        ],
+        "median": 7.108,
+        "min": 7.108,
+        "max": 7.108,
+        "mean": 7.108,
+        "variance": 0,
+        "sd": 0,
+        "cvPct": 0
+      },
+      "coldAllValid": true,
+      "warmAllValid": true
+    },
+    "pdf5-all": {
+      "file": "pdf5.pdf",
+      "spec": "all",
+      "kind": "pdf",
+      "note": "5-page PDF, all pages",
+      "runs": [
+        {
+          "scenario": "pdf5-all",
+          "rep": 1,
+          "pid": 12852,
+          "input": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\inputs\\pdf5.pdf",
+          "pageCount": 5,
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "before": {
+            "editorRevision": null,
+            "hasEditor": false,
+            "hasDocxPdf": false,
+            "hasFitz": false,
+            "hasConverter": true,
+            "pageCount": 5,
+            "pages": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "preReadyPages": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 11906,
+                "height": 16838
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "width": 11906,
+                "height": 16838
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "width": 11906,
+                "height": 16838
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "width": 11906,
+                "height": 16838
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "width": 11906,
+                "height": 16838
+              }
+            ],
+            "readyPages": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 11906,
+                "height": 16838
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "width": 11906,
+                "height": 16838
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "width": 11906,
+                "height": 16838
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "width": 11906,
+                "height": 16838
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "width": 11906,
+                "height": 16838
+              }
+            ],
+            "metaPageCount": 5,
+            "settled": 0.0864000000001397,
+            "editorReadyError": null
+          },
+          "after": {
+            "editorRevision": null,
+            "hasDocxPdf": false,
+            "hasConverter": true
+          },
+          "initMs": 2509.739,
+          "settleMs": 0.086,
+          "coldMs": 4181.56,
+          "warmMs": 4153.544,
+          "coldOk": true,
+          "warmOk": true,
+          "cold": [
+            {
+              "page": 1,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\pdf5-all\\rep1\\cold\\page-0001.png",
+              "width": 2481,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 1,
+              "exists": true,
+              "bytes": 197125,
+              "sha256": "eac1b661e84a0476f7cc18dafbf6f3f3d7dd513a8140d663f95d0162a1c602e9",
+              "pngWidth": 2481,
+              "pngHeight": 3508,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": true,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            },
+            {
+              "page": 2,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\pdf5-all\\rep1\\cold\\page-0002.png",
+              "width": 2481,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 2,
+              "exists": true,
+              "bytes": 491580,
+              "sha256": "5cfe76ff9aa68a78b28d49432ba9007d15607912c6290df4d31e41d8609ce004",
+              "pngWidth": 2481,
+              "pngHeight": 3508,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": true,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            },
+            {
+              "page": 3,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\pdf5-all\\rep1\\cold\\page-0003.png",
+              "width": 2481,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 3,
+              "exists": true,
+              "bytes": 436257,
+              "sha256": "a914141adf53304d35e7f355dc2f0232a8f6620ad8d1a1ab86b0c197fffdf7b5",
+              "pngWidth": 2481,
+              "pngHeight": 3508,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": true,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            },
+            {
+              "page": 4,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\pdf5-all\\rep1\\cold\\page-0004.png",
+              "width": 2481,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 4,
+              "exists": true,
+              "bytes": 777872,
+              "sha256": "24c060d63a273048b42f56453f5703359e1f18906d2bcaefbd907c7b145dba89",
+              "pngWidth": 2481,
+              "pngHeight": 3508,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": true,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            },
+            {
+              "page": 5,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\pdf5-all\\rep1\\cold\\page-0005.png",
+              "width": 2481,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 5,
+              "exists": true,
+              "bytes": 334597,
+              "sha256": "32fdba77702a31494a607523f57b5aefd8db9b152db38fcd4786877cfc09a0d0",
+              "pngWidth": 2481,
+              "pngHeight": 3508,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": true,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            }
+          ],
+          "warm": [
+            {
+              "page": 1,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\pdf5-all\\rep1\\warm\\page-0001.png",
+              "width": 2481,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 1,
+              "exists": true,
+              "bytes": 197125,
+              "sha256": "eac1b661e84a0476f7cc18dafbf6f3f3d7dd513a8140d663f95d0162a1c602e9",
+              "pngWidth": 2481,
+              "pngHeight": 3508,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": true,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            },
+            {
+              "page": 2,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\pdf5-all\\rep1\\warm\\page-0002.png",
+              "width": 2481,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 2,
+              "exists": true,
+              "bytes": 491580,
+              "sha256": "5cfe76ff9aa68a78b28d49432ba9007d15607912c6290df4d31e41d8609ce004",
+              "pngWidth": 2481,
+              "pngHeight": 3508,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": true,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            },
+            {
+              "page": 3,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\pdf5-all\\rep1\\warm\\page-0003.png",
+              "width": 2481,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 3,
+              "exists": true,
+              "bytes": 436257,
+              "sha256": "a914141adf53304d35e7f355dc2f0232a8f6620ad8d1a1ab86b0c197fffdf7b5",
+              "pngWidth": 2481,
+              "pngHeight": 3508,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": true,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            },
+            {
+              "page": 4,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\pdf5-all\\rep1\\warm\\page-0004.png",
+              "width": 2481,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 4,
+              "exists": true,
+              "bytes": 777872,
+              "sha256": "24c060d63a273048b42f56453f5703359e1f18906d2bcaefbd907c7b145dba89",
+              "pngWidth": 2481,
+              "pngHeight": 3508,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": true,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            },
+            {
+              "page": 5,
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fallback-module-null\\pdf5-all\\rep1\\warm\\page-0005.png",
+              "width": 2481,
+              "height": 3508,
+              "widthTwip": 11906,
+              "heightTwip": 16838,
+              "pageExpected": 5,
+              "exists": true,
+              "bytes": 334597,
+              "sha256": "32fdba77702a31494a607523f57b5aefd8db9b152db38fcd4786877cfc09a0d0",
+              "pngWidth": 2481,
+              "pngHeight": 3508,
+              "expected300dpi": {
+                "width": 2480,
+                "height": 3508
+              },
+              "pageOrderOk": true,
+              "reportedDimsOk": true,
+              "dpiWidthOk": true,
+              "dpiHeightWithin1": true,
+              "error": null,
+              "ok": true
+            }
+          ]
+        }
+      ],
+      "cold": {
+        "n": 1,
+        "values": [
+          4181.56
+        ],
+        "sorted": [
+          4181.56
+        ],
+        "median": 4181.56,
+        "min": 4181.56,
+        "max": 4181.56,
+        "mean": 4181.56,
+        "variance": 0,
+        "sd": 0,
+        "cvPct": 0
+      },
+      "warm": {
+        "n": 1,
+        "values": [
+          4153.544
+        ],
+        "sorted": [
+          4153.544
+        ],
+        "median": 4153.544,
+        "min": 4153.544,
+        "max": 4153.544,
+        "mean": 4153.544,
+        "variance": 0,
+        "sd": 0,
+        "cvPct": 0
+      },
+      "coldAllValid": true,
+      "warmAllValid": true
+    }
+  },
+  "summary": {
+    "docx5-all": {
+      "coldMedianMs": 45729.649,
+      "warmMedianMs": 7.108,
+      "allValid": true
+    },
+    "pdf5-all": {
+      "coldMedianMs": 4181.56,
+      "warmMedianMs": 4153.544,
+      "allValid": true
+    }
+  },
+  "gitAtEnd": {
+    "head": "27cc1c8692d30f62bf9c651b26432cdd1a841894",
+    "branch": "perf/print-speed-3x",
+    "statusPorcelain": "",
+    "diffStat": "",
+    "diffCachedStat": ""
+  },
+  "grandSummary": {
+    "aggregateColdMedianSumMs": 49911.209,
+    "aggregateWarmMedianSumMs": 4160.652
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "method": "DOCX: compare old[:,2:-1] with new shifted-right-by-1 [:,1:-2] (old x aligns to new x-1); PDF unchanged; grayscale SSIM sigma1.5 standard constants",
+  "rows": {
+    "docx5-all": [
+      {
+        "page": 1,
+        "ssimShifted": 0.99799
+      },
+      {
+        "page": 2,
+        "ssimShifted": 0.987934
+      },
+      {
+        "page": 3,
+        "ssimShifted": 0.989602
+      },
+      {
+        "page": 4,
+        "ssimShifted": 0.984595
+      },
+      {
+        "page": 5,
+        "ssimShifted": 0.988579
+      }
+    ],
+    "pdf5-all": [
+      {
+        "page": 1,
+        "ssimShifted": 0.997497
+      },
+      {
+        "page": 2,
+        "ssimShifted": 0.993106
+      },
+      {
+        "page": 3,
+        "ssimShifted": 0.994868
+      },
+      {
+        "page": 4,
+        "ssimShifted": 0.985056
+      },
+      {
+        "page": 5,
+        "ssimShifted": 0.99558
+      }
+    ],
+    "pdf24-all": [
+      {
+        "page": 1,
+        "ssimShifted": 0.994511
+      },
+      {
+        "page": 2,
+        "ssimShifted": 0.993545
+      },
+      {
+        "page": 3,
+        "ssimShifted": 0.981101
+      },
+      {
+        "page": 4,
+        "ssimShifted": 0.98768
+      },
+      {
+        "page": 5,
+        "ssimShifted": 0.99
+      },
+      {
+        "page": 6,
+        "ssimShifted": 0.991888
+      },
+      {
+        "page": 7,
+        "ssimShifted": 0.991044
+      },
+      {
+        "page": 8,
+        "ssimShifted": 0.988354
+      },
+      {
+        "page": 9,
+        "ssimShifted": 0.988124
+      },
+      {
+        "page": 10,
+        "ssimShifted": 0.987659
+      },
+      {
+        "page": 11,
+        "ssimShifted": 0.99105
+      },
+      {
+        "page": 12,
+        "ssimShifted": 0.988738
+      },
+      {
+        "page": 13,
+        "ssimShifted": 0.988521
+      },
+      {
+        "page": 14,
+        "ssimShifted": 0.989832
+      },
+      {
+        "page": 15,
+        "ssimShifted": 0.990481
+      },
+      {
+        "page": 16,
+        "ssimShifted": 0.991848
+      },
+      {
+        "page": 17,
+        "ssimShifted": 0.992682
+      },
+      {
+        "page": 18,
+        "ssimShifted": 0.987381
+      },
+      {
+        "page": 19,
+        "ssimShifted": 0.992929
+      },
+      {
+        "page": 20,
+        "ssimShifted": 0.990778
+      },
+      {
+        "page": 21,
+        "ssimShifted": 0.987235
+      },
+      {
+        "page": 22,
+        "ssimShifted": 0.988015
+      },
+      {
+        "page": 23,
+        "ssimShifted": 0.988686
+      },
+      {
+        "page": 24,
+        "ssimShifted": 0.989152
+      }
+    ]
+  }
+}

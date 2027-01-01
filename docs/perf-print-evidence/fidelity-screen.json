@@ -1,0 +1,339 @@
+{
+  "schema": "perf-print-audit/screen-fidelity/v1",
+  "generatedAt": "2027-01-01T08:38:28.939Z",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\zhixu",
+  "rows": [
+    {
+      "name": "docx5",
+      "page": 1,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\docx5-page-1.png",
+      "width": 1270,
+      "height": 1796,
+      "ms": 36.896,
+      "source": "DocSession.renderPagePng current MuPDF docxPdf preview"
+    },
+    {
+      "name": "docx5",
+      "page": 2,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\docx5-page-2.png",
+      "width": 1270,
+      "height": 1796,
+      "ms": 38.546,
+      "source": "DocSession.renderPagePng current MuPDF docxPdf preview"
+    },
+    {
+      "name": "docx5",
+      "page": 3,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\docx5-page-3.png",
+      "width": 1270,
+      "height": 1796,
+      "ms": 45.797,
+      "source": "DocSession.renderPagePng current MuPDF docxPdf preview"
+    },
+    {
+      "name": "docx5",
+      "page": 4,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\docx5-page-4.png",
+      "width": 1270,
+      "height": 1796,
+      "ms": 31.875,
+      "source": "DocSession.renderPagePng current MuPDF docxPdf preview"
+    },
+    {
+      "name": "docx5",
+      "page": 5,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\docx5-page-5.png",
+      "width": 1270,
+      "height": 1796,
+      "ms": 34.184,
+      "source": "DocSession.renderPagePng current MuPDF docxPdf preview"
+    },
+    {
+      "name": "pdf5",
+      "page": 1,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf5-page-1.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 3.144,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf5",
+      "page": 2,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf5-page-2.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 1.799,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf5",
+      "page": 3,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf5-page-3.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 1.799,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf5",
+      "page": 4,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf5-page-4.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 2.305,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf5",
+      "page": 5,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf5-page-5.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 2.649,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 1,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-1.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 2.14,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 2,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-2.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 1.889,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 3,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-3.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 5.419,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 4,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-4.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 2.272,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 5,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-5.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 2.101,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 6,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-6.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 2.877,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 7,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-7.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 2.141,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 8,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-8.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 2.989,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 9,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-9.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 4.426,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 10,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-10.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 3.846,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 11,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-11.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 2.161,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 12,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-12.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 1.803,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 13,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-13.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 1.744,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 14,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-14.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 2.721,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 15,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-15.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 2.054,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 16,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-16.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 1.597,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 17,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-17.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 1.719,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 18,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-18.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 2.205,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 19,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-19.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 1.966,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 20,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-20.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 1.694,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 21,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-21.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 1.626,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 22,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-22.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 3.165,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 23,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-23.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 4.345,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    },
+    {
+      "name": "pdf24",
+      "page": 24,
+      "out": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\fidelity-screen\\optimized\\pdf24-page-24.png",
+      "width": 1654,
+      "height": 2339,
+      "ms": 2.919,
+      "source": "DocSession.getPdfImageData current fitz screen preview"
+    }
+  ],
+  "docx5": {
+    "initMs": 3848.61,
+    "readyMs": 1335.691,
+    "pageCount": 5,
+    "missingFonts": [
+      "Courier"
+    ],
+    "hasDocxPdf": true,
+    "sourceDocxPdf": "C:\\Users\\Shadow\\AppData\\Local\\Temp\\zhixu-docx-pdf-1798792710182-4f194036.pdf"
+  },
+  "pdf5": {
+    "initMs": 77.959,
+    "readyMs": 0,
+    "pageCount": 5,
+    "missingFonts": [],
+    "hasDocxPdf": false,
+    "sourceDocxPdf": null
+  },
+  "pdf24": {
+    "initMs": 406.772,
+    "readyMs": 0,
+    "pageCount": 24,
+    "missingFonts": [],
+    "hasDocxPdf": false,
+    "sourceDocxPdf": null
+  }
+}

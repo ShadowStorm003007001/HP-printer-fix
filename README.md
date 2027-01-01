@@ -124,3 +124,9 @@ Windows 11 中文桌面小应用：打开 `.docx` / `.pdf`，DOCX 可编辑，PD
 - 去掉 BrowserWindow 的 minWidth:900 / minHeight:600（现为1×1），应用窗口不再有最小宽高限制；没有锁定宽高比。系统自身的最小窗口轨道和显示器工作区仍是硬边界。
 - 窄窗（≤880px）顶栏/工具栏/状态栏自动换行，分隔线隐藏，居中文件名隐藏（标签上仍有文件名），按钮不再被裁切。500×400、300×200 窗口均实测无横向溢出；300×200 时固定栏会占满高度，需要拉大窗口才能阅读。
 - 之前的页面横竖独立缩放（上一节）保留不变。实测与截图见 ACCEPTANCE §27、docs/screenshots/60–62。
+
+## 打印准备提速（2027-01-01）
+
+- 用 fitz（PyMuPDF）300dpi 快路径替换旧 Writer canvas 打印位图：PDF 直接多线程渲染；DOCX 走当前版本 PDF 快照（编辑后 exportSnapshot→convert）；任何异常自动回退旧 preparePrintImagesLegacy。
+- 审计独立 n=3 冷启动中位：5/5 场景均 ≥3×（35.74×–406.84×；等权合计 107.23×）；300dpi 尺寸/页数/页序正确；未降 DPI，新打印图反而更贴近当前 MuPDF 屏幕预览。注意 warm DOCX 0.79–0.84×（不快）；差异非逐像素相同（字缘 AA、DOCX 左移 1px）。
+- 审计报告 docs/PRINT-PERFORMANCE.md，证据 docs/perf-print-evidence/；详细与限制见 ACCEPTANCE §28。

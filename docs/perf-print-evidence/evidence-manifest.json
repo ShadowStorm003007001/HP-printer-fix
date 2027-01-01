@@ -1,0 +1,67 @@
+{
+  "createdAt": "2027-01-01T08:57:23.138Z",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit",
+  "note": "SHA-256 and byte size for the evidence files used in REPORT.md; initial baseline JSON was overwritten and is not listed; see BASELINE.md section 9.",
+  "files": {
+    "results/baseline.json": {
+      "bytes": 299150,
+      "sha256": "6615666386d15296440be44f6bc1165f5c88bfcf95f5b511fec76453e088051c"
+    },
+    "results/optimized.json": {
+      "bytes": 299757,
+      "sha256": "d5f7978ac1a0e9fbe3e500b8af35f5cbbe382be7cac2e1523e9eed36fb3c773e"
+    },
+    "results/speedup-summary.json": {
+      "bytes": 6840,
+      "sha256": "8efc6b6ffe5ca9446faea713399bef40213d3f91a2608e6fe52f5f2997f6a608"
+    },
+    "results/fidelity-metrics.json": {
+      "bytes": 127510,
+      "sha256": "48339e4dffdee6d9eeb8087a460867cb5b6fd739b95dbc7393d82a77d55e5433"
+    },
+    "results/fidelity-alignment.json": {
+      "bytes": 2720,
+      "sha256": "9a29d63b1c590b2da0bb9d1a5335687e74cc4e80e24c1505855699b50b01abef"
+    },
+    "results/fidelity-screen.json": {
+      "bytes": 12624,
+      "sha256": "aff4415462b79081a903aa59aad8f5b9e3ff808abb0dde4791a4dc63d3b73fce"
+    },
+    "results/edit-audit.json": {
+      "bytes": 11728,
+      "sha256": "4ffb787e94ec867ce18812c181abceb5ebe310c009f60e22d16ada32b8d3482b"
+    },
+    "results/print-order-audit.json": {
+      "bytes": 4258,
+      "sha256": "d3d73b8e42d4570738ee4cab52e7967f549a21f239a9424d6541f1022bcaf4f8"
+    },
+    "results/fallback-disabled.json": {
+      "bytes": 105102,
+      "sha256": "bddac7c7ca1b3ccb474bda5ca4f6a65e76978bb411a516f8939c9d1f448f7a5d"
+    },
+    "results/fallback-module-null.json": {
+      "bytes": 28090,
+      "sha256": "9d0f40e5e551ce5433e8b32f1e3bf373fce4a046b4d9d91b7c9bb3745c74ffd0"
+    },
+    "results/fallback-runtime.json": {
+      "bytes": 5636,
+      "sha256": "570e5d159fa845a2ee6295e7878c30ecabe7816ea8e024454e816868bd349947"
+    },
+    "results/functional-print-zoom-final.json": {
+      "bytes": 35067,
+      "sha256": "c73da92ee8b45f3a5e2ef96806e1fac8eb31c11fdd27b6d9acf38217cdce350f"
+    },
+    "results/functional-print-zoom-baseline.json": {
+      "bytes": 35143,
+      "sha256": "48ea1167e7d0623111e59b3cceb4a1c0f7e7e5d26ae149478e2ce1b698fcd922"
+    },
+    "results/functional-print-final.json": {
+      "bytes": 31362,
+      "sha256": "e34ec17b423e9c125a1de3746553c3690ab56db5bf4292aea4528e07f01d25b4"
+    },
+    "results/functional-print-baseline-e1c.json": {
+      "bytes": 31574,
+      "sha256": "a5b914c201259ce7f4c9c094de64efdfd46d671141f75ab2f285a95d9a614fda"
+    }
+  }
+}

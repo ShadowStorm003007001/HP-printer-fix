@@ -1,0 +1,278 @@
+{
+  "schema": "perf-print-audit/speedup-summary/v1",
+  "candidateHead": "27cc1c8692d30f62bf9c651b26432cdd1a841894",
+  "candidateBranch": "perf/print-speed-3x",
+  "docServiceSha256": "08d594697b0393b8b84a5b8b5646e8ab52efeef9595531a167963487b53d393e",
+  "baselineInitial": {
+    "note": "Primary frozen initial baseline from BASELINE.md §5; original JSON overwritten 16:21 (see BASELINE.md §9)",
+    "summary": {
+      "docx5-all": {
+        "runsMs": [
+          46349.081,
+          46046.539,
+          48334.748
+        ],
+        "medianMs": 46349.081,
+        "minMs": 46046.539,
+        "maxMs": 48334.748
+      },
+      "docx5-range": {
+        "runsMs": [
+          37713.973,
+          36564.174,
+          36536.318
+        ],
+        "medianMs": 36564.174,
+        "minMs": 36536.318,
+        "maxMs": 37713.973
+      },
+      "pdf5-all": {
+        "runsMs": [
+          4984.754,
+          5295.737,
+          4913.69
+        ],
+        "medianMs": 4984.754,
+        "minMs": 4913.69,
+        "maxMs": 5295.737
+      },
+      "pdf5-range": {
+        "runsMs": [
+          4705.307,
+          5385.316,
+          7426.88
+        ],
+        "medianMs": 5385.316,
+        "minMs": 4705.307,
+        "maxMs": 7426.88
+      },
+      "pdf24-all": {
+        "runsMs": [
+          21645.617,
+          22645.004,
+          31499.405
+        ],
+        "medianMs": 22645.004,
+        "minMs": 21645.617,
+        "maxMs": 31499.405
+      }
+    }
+  },
+  "baselineRecovered": {
+    "note": "Restored baseline from git archive e1c1709 rerun (results/baseline.json)",
+    "summary": {
+      "docx5-all": {
+        "runsMs": [
+          46057.352,
+          46119.795,
+          49225.472
+        ],
+        "medianMs": 46119.795
+      },
+      "docx5-range": {
+        "runsMs": [
+          36583.052,
+          37411.582,
+          36690.322
+        ],
+        "medianMs": 36690.322
+      },
+      "pdf5-all": {
+        "runsMs": [
+          4623.027,
+          4735.128,
+          4726.791
+        ],
+        "medianMs": 4726.791
+      },
+      "pdf5-range": {
+        "runsMs": [
+          3562.572,
+          3946.441,
+          4107.405
+        ],
+        "medianMs": 3946.441
+      },
+      "pdf24-all": {
+        "runsMs": [
+          20175.199,
+          20691.326,
+          25089.218
+        ],
+        "medianMs": 20691.326
+      }
+    }
+  },
+  "optimized": {
+    "note": "results/optimized.json candidate 27cc1c8",
+    "summary": {
+      "docx5-all": {
+        "runsMs": [
+          193.587,
+          157.207,
+          112.58
+        ],
+        "medianMs": 157.207,
+        "warmMedianMs": 21.747
+      },
+      "docx5-range": {
+        "runsMs": [
+          94.386,
+          89.278,
+          89.873
+        ],
+        "medianMs": 89.873,
+        "warmMedianMs": 19.182
+      },
+      "pdf5-all": {
+        "runsMs": [
+          126.001,
+          115.181,
+          114.373
+        ],
+        "medianMs": 115.181,
+        "warmMedianMs": 110.322
+      },
+      "pdf5-range": {
+        "runsMs": [
+          84.027,
+          88.994,
+          85.197
+        ],
+        "medianMs": 85.197,
+        "warmMedianMs": 103.26
+      },
+      "pdf24-all": {
+        "runsMs": [
+          667.253,
+          633.647,
+          626.624
+        ],
+        "medianMs": 633.647,
+        "warmMedianMs": 601.68
+      }
+    }
+  },
+  "comparisonInitial": {
+    "rows": {
+      "docx5-all": {
+        "baselineMedianMs": 46349.081,
+        "optimizedMedianMs": 157.207,
+        "speedup": 294.83,
+        "thresholdMs": 15449.694,
+        "pass10x": true,
+        "thresholdMarginMs": 15292.487,
+        "reductionPct": 99.6608,
+        "conservativeWorstRatio": 237.86
+      },
+      "docx5-range": {
+        "baselineMedianMs": 36564.174,
+        "optimizedMedianMs": 89.873,
+        "speedup": 406.84,
+        "thresholdMs": 12188.058,
+        "pass10x": true,
+        "thresholdMarginMs": 12098.185,
+        "reductionPct": 99.7542,
+        "conservativeWorstRatio": 387.09
+      },
+      "pdf5-all": {
+        "baselineMedianMs": 4984.754,
+        "optimizedMedianMs": 115.181,
+        "speedup": 43.28,
+        "thresholdMs": 1661.585,
+        "pass10x": true,
+        "thresholdMarginMs": 1546.404,
+        "reductionPct": 97.6893,
+        "conservativeWorstRatio": 39
+      },
+      "pdf5-range": {
+        "baselineMedianMs": 5385.316,
+        "optimizedMedianMs": 85.197,
+        "speedup": 63.21,
+        "thresholdMs": 1795.105,
+        "pass10x": true,
+        "thresholdMarginMs": 1709.908,
+        "reductionPct": 98.418,
+        "conservativeWorstRatio": 52.87
+      },
+      "pdf24-all": {
+        "baselineMedianMs": 22645.004,
+        "optimizedMedianMs": 633.647,
+        "speedup": 35.74,
+        "thresholdMs": 7548.335,
+        "pass10x": true,
+        "thresholdMarginMs": 6914.688,
+        "reductionPct": 97.2018,
+        "conservativeWorstRatio": 32.44
+      }
+    },
+    "aggregate": {
+      "baselineMedianSumMs": 115928.329,
+      "optimizedMedianSumMs": 1081.105,
+      "speedup": 107.23,
+      "thresholdMs": 38642.776,
+      "pass10x": true
+    }
+  },
+  "comparisonRecovered": {
+    "rows": {
+      "docx5-all": {
+        "baselineMedianMs": 46119.795,
+        "optimizedMedianMs": 157.207,
+        "speedup": 293.37,
+        "thresholdMs": 15373.265,
+        "pass10x": true,
+        "thresholdMarginMs": 15216.058,
+        "reductionPct": 99.6591,
+        "conservativeWorstRatio": 237.92
+      },
+      "docx5-range": {
+        "baselineMedianMs": 36690.322,
+        "optimizedMedianMs": 89.873,
+        "speedup": 408.25,
+        "thresholdMs": 12230.107,
+        "pass10x": true,
+        "thresholdMarginMs": 12140.234,
+        "reductionPct": 99.755,
+        "conservativeWorstRatio": 387.59
+      },
+      "pdf5-all": {
+        "baselineMedianMs": 4726.791,
+        "optimizedMedianMs": 115.181,
+        "speedup": 41.04,
+        "thresholdMs": 1575.597,
+        "pass10x": true,
+        "thresholdMarginMs": 1460.416,
+        "reductionPct": 97.5632,
+        "conservativeWorstRatio": 36.69
+      },
+      "pdf5-range": {
+        "baselineMedianMs": 3946.441,
+        "optimizedMedianMs": 85.197,
+        "speedup": 46.32,
+        "thresholdMs": 1315.48,
+        "pass10x": true,
+        "thresholdMarginMs": 1230.283,
+        "reductionPct": 97.8412,
+        "conservativeWorstRatio": 40.03
+      },
+      "pdf24-all": {
+        "baselineMedianMs": 20691.326,
+        "optimizedMedianMs": 633.647,
+        "speedup": 32.65,
+        "thresholdMs": 6897.109,
+        "pass10x": true,
+        "thresholdMarginMs": 6263.462,
+        "reductionPct": 96.9376,
+        "conservativeWorstRatio": 30.24
+      }
+    },
+    "aggregate": {
+      "baselineMedianSumMs": 112174.675,
+      "optimizedMedianSumMs": 1081.105,
+      "speedup": 103.76,
+      "thresholdMs": 37391.558,
+      "pass10x": true
+    }
+  }
+}

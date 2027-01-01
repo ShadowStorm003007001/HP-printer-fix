@@ -1,0 +1,4827 @@
+{
+  "determinism": {
+    "docx5-all": {
+      "baselineRepsIdentical": true,
+      "optimizedRepsIdentical": true,
+      "pagesPerRun": 5
+    },
+    "docx5-range": {
+      "baselineRepsIdentical": true,
+      "optimizedRepsIdentical": true,
+      "pagesPerRun": 4
+    },
+    "pdf5-all": {
+      "baselineRepsIdentical": true,
+      "optimizedRepsIdentical": true,
+      "pagesPerRun": 5
+    },
+    "pdf5-range": {
+      "baselineRepsIdentical": true,
+      "optimizedRepsIdentical": true,
+      "pagesPerRun": 4
+    },
+    "pdf24-all": {
+      "baselineRepsIdentical": true,
+      "optimizedRepsIdentical": true,
+      "pagesPerRun": 24
+    }
+  },
+  "dims": {
+    "docx5-all": {
+      "baseline": [
+        [
+          2480,
+          3507
+        ],
+        [
+          2480,
+          3507
+        ],
+        [
+          2480,
+          3507
+        ],
+        [
+          2480,
+          3507
+        ],
+        [
+          2480,
+          3507
+        ]
+      ],
+      "optimized": [
+        [
+          2480,
+          3507
+        ],
+        [
+          2480,
+          3507
+        ],
+        [
+          2480,
+          3507
+        ],
+        [
+          2480,
+          3507
+        ],
+        [
+          2480,
+          3507
+        ]
+      ]
+    },
+    "docx5-range": {
+      "baseline": [
+        [
+          2480,
+          3507
+        ],
+        [
+          2480,
+          3507
+        ],
+        [
+          2480,
+          3507
+        ],
+        [
+          2480,
+          3507
+        ]
+      ],
+      "optimized": [
+        [
+          2480,
+          3507
+        ],
+        [
+          2480,
+          3507
+        ],
+        [
+          2480,
+          3507
+        ],
+        [
+          2480,
+          3507
+        ]
+      ]
+    },
+    "pdf5-all": {
+      "baseline": [
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ]
+      ],
+      "optimized": [
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ]
+      ]
+    },
+    "pdf5-range": {
+      "baseline": [
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ]
+      ],
+      "optimized": [
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ]
+      ]
+    },
+    "pdf24-all": {
+      "baseline": [
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ]
+      ],
+      "optimized": [
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ],
+        [
+          2481,
+          3508
+        ]
+      ]
+    }
+  },
+  "oldVsNew": {
+    "docx5-all": [
+      {
+        "ssim": 0.992278,
+        "mae": 0.4756,
+        "psnr": 30.971,
+        "changedPct": 0.7704,
+        "changedGt16Pct": 0.6466,
+        "oldDarkPct": 1.3588,
+        "newDarkPct": 1.3723,
+        "darkRatio": 1.01,
+        "meanLumaOld": 252.202,
+        "meanLumaNew": 252.175,
+        "bestShiftMoveNew": {
+          "dx": -1,
+          "dy": 0,
+          "sampledMae": 0.2107
+        },
+        "page": 1
+      },
+      {
+        "ssim": 0.970532,
+        "mae": 2.2792,
+        "psnr": 22.814,
+        "changedPct": 2.6751,
+        "changedGt16Pct": 2.3653,
+        "oldDarkPct": 1.9384,
+        "newDarkPct": 2.0407,
+        "darkRatio": 1.0528,
+        "meanLumaOld": 250.293,
+        "meanLumaNew": 250.028,
+        "bestShiftMoveNew": {
+          "dx": -1,
+          "dy": 0,
+          "sampledMae": 1.1376
+        },
+        "page": 2
+      },
+      {
+        "ssim": 0.97644,
+        "mae": 1.9046,
+        "psnr": 24.309,
+        "changedPct": 2.6103,
+        "changedGt16Pct": 2.3205,
+        "oldDarkPct": 4.6431,
+        "newDarkPct": 4.5567,
+        "darkRatio": 0.9814,
+        "meanLumaOld": 245.531,
+        "meanLumaNew": 245.384,
+        "bestShiftMoveNew": {
+          "dx": -1,
+          "dy": 0,
+          "sampledMae": 1.1114
+        },
+        "page": 3
+      },
+      {
+        "ssim": 0.97499,
+        "mae": 1.8147,
+        "psnr": 25.196,
+        "changedPct": 7.4913,
+        "changedGt16Pct": 2.6043,
+        "oldDarkPct": 2.0333,
+        "newDarkPct": 2.1327,
+        "darkRatio": 1.0489,
+        "meanLumaOld": 248.269,
+        "meanLumaNew": 248.13,
+        "bestShiftMoveNew": {
+          "dx": -1,
+          "dy": 0,
+          "sampledMae": 1.1164
+        },
+        "page": 4
+      },
+      {
+        "ssim": 0.980414,
+        "mae": 1.6286,
+        "psnr": 25.063,
+        "changedPct": 2.1814,
+        "changedGt16Pct": 1.8531,
+        "oldDarkPct": 4.4503,
+        "newDarkPct": 4.3218,
+        "darkRatio": 0.9711,
+        "meanLumaOld": 246.6,
+        "meanLumaNew": 246.452,
+        "bestShiftMoveNew": {
+          "dx": -1,
+          "dy": 0,
+          "sampledMae": 1.1837
+        },
+        "page": 5
+      }
+    ],
+    "docx5-range": [
+      {
+        "ssim": 0.992278,
+        "mae": 0.4756,
+        "psnr": 30.971,
+        "changedPct": 0.7704,
+        "changedGt16Pct": 0.6466,
+        "oldDarkPct": 1.3588,
+        "newDarkPct": 1.3723,
+        "darkRatio": 1.01,
+        "meanLumaOld": 252.202,
+        "meanLumaNew": 252.175,
+        "bestShiftMoveNew": {
+          "dx": -1,
+          "dy": 0,
+          "sampledMae": 0.2107
+        },
+        "page": 1
+      },
+      {
+        "ssim": 0.970532,
+        "mae": 2.2792,
+        "psnr": 22.814,
+        "changedPct": 2.6751,
+        "changedGt16Pct": 2.3653,
+        "oldDarkPct": 1.9384,
+        "newDarkPct": 2.0407,
+        "darkRatio": 1.0528,
+        "meanLumaOld": 250.293,
+        "meanLumaNew": 250.028,
+        "bestShiftMoveNew": {
+          "dx": -1,
+          "dy": 0,
+          "sampledMae": 1.1376
+        },
+        "page": 2
+      },
+      {
+        "ssim": 0.97644,
+        "mae": 1.9046,
+        "psnr": 24.309,
+        "changedPct": 2.6103,
+        "changedGt16Pct": 2.3205,
+        "oldDarkPct": 4.6431,
+        "newDarkPct": 4.5567,
+        "darkRatio": 0.9814,
+        "meanLumaOld": 245.531,
+        "meanLumaNew": 245.384,
+        "bestShiftMoveNew": {
+          "dx": -1,
+          "dy": 0,
+          "sampledMae": 1.1114
+        },
+        "page": 3
+      },
+      {
+        "ssim": 0.980414,
+        "mae": 1.6286,
+        "psnr": 25.063,
+        "changedPct": 2.1814,
+        "changedGt16Pct": 1.8531,
+        "oldDarkPct": 4.4503,
+        "newDarkPct": 4.3218,
+        "darkRatio": 0.9711,
+        "meanLumaOld": 246.6,
+        "meanLumaNew": 246.452,
+        "bestShiftMoveNew": {
+          "dx": -1,
+          "dy": 0,
+          "sampledMae": 1.1837
+        },
+        "page": 5
+      }
+    ],
+    "pdf5-all": [
+      {
+        "ssim": 0.997497,
+        "mae": 0.23,
+        "psnr": 36.823,
+        "changedPct": 1.816,
+        "changedGt16Pct": 0.4504,
+        "oldDarkPct": 1.3664,
+        "newDarkPct": 1.3664,
+        "darkRatio": 1.0,
+        "meanLumaOld": 252.17,
+        "meanLumaNew": 252.183,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 0.2162
+        },
+        "page": 1
+      },
+      {
+        "ssim": 0.993106,
+        "mae": 0.8588,
+        "psnr": 30.452,
+        "changedPct": 2.9977,
+        "changedGt16Pct": 1.5103,
+        "oldDarkPct": 2.1019,
+        "newDarkPct": 2.0357,
+        "darkRatio": 0.9685,
+        "meanLumaOld": 249.938,
+        "meanLumaNew": 250.072,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 0.9568
+        },
+        "page": 2
+      },
+      {
+        "ssim": 0.994868,
+        "mae": 0.7213,
+        "psnr": 32.035,
+        "changedPct": 9.3245,
+        "changedGt16Pct": 1.2643,
+        "oldDarkPct": 4.3339,
+        "newDarkPct": 4.2769,
+        "darkRatio": 0.9868,
+        "meanLumaOld": 245.868,
+        "meanLumaNew": 245.908,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 0.9225
+        },
+        "page": 3
+      },
+      {
+        "ssim": 0.985056,
+        "mae": 1.1512,
+        "psnr": 29.376,
+        "changedPct": 6.5622,
+        "changedGt16Pct": 1.935,
+        "oldDarkPct": 2.113,
+        "newDarkPct": 2.0717,
+        "darkRatio": 0.9805,
+        "meanLumaOld": 248.045,
+        "meanLumaNew": 248.147,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.1725
+        },
+        "page": 4
+      },
+      {
+        "ssim": 0.99558,
+        "mae": 0.5987,
+        "psnr": 32.388,
+        "changedPct": 3.9742,
+        "changedGt16Pct": 1.0386,
+        "oldDarkPct": 3.6503,
+        "newDarkPct": 3.6143,
+        "darkRatio": 0.9901,
+        "meanLumaOld": 247.651,
+        "meanLumaNew": 247.7,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 0.7523
+        },
+        "page": 5
+      }
+    ],
+    "pdf5-range": [
+      {
+        "ssim": 0.997497,
+        "mae": 0.23,
+        "psnr": 36.823,
+        "changedPct": 1.816,
+        "changedGt16Pct": 0.4504,
+        "oldDarkPct": 1.3664,
+        "newDarkPct": 1.3664,
+        "darkRatio": 1.0,
+        "meanLumaOld": 252.17,
+        "meanLumaNew": 252.183,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 0.2162
+        },
+        "page": 1
+      },
+      {
+        "ssim": 0.993106,
+        "mae": 0.8588,
+        "psnr": 30.452,
+        "changedPct": 2.9977,
+        "changedGt16Pct": 1.5103,
+        "oldDarkPct": 2.1019,
+        "newDarkPct": 2.0357,
+        "darkRatio": 0.9685,
+        "meanLumaOld": 249.938,
+        "meanLumaNew": 250.072,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 0.9568
+        },
+        "page": 2
+      },
+      {
+        "ssim": 0.994868,
+        "mae": 0.7213,
+        "psnr": 32.035,
+        "changedPct": 9.3245,
+        "changedGt16Pct": 1.2643,
+        "oldDarkPct": 4.3339,
+        "newDarkPct": 4.2769,
+        "darkRatio": 0.9868,
+        "meanLumaOld": 245.868,
+        "meanLumaNew": 245.908,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 0.9225
+        },
+        "page": 3
+      },
+      {
+        "ssim": 0.99558,
+        "mae": 0.5987,
+        "psnr": 32.388,
+        "changedPct": 3.9742,
+        "changedGt16Pct": 1.0386,
+        "oldDarkPct": 3.6503,
+        "newDarkPct": 3.6143,
+        "darkRatio": 0.9901,
+        "meanLumaOld": 247.651,
+        "meanLumaNew": 247.7,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 0.7523
+        },
+        "page": 5
+      }
+    ],
+    "pdf24-all": [
+      {
+        "ssim": 0.994511,
+        "mae": 0.6212,
+        "psnr": 30.599,
+        "changedPct": 1.2294,
+        "changedGt16Pct": 0.858,
+        "oldDarkPct": 1.4464,
+        "newDarkPct": 1.439,
+        "darkRatio": 0.9949,
+        "meanLumaOld": 251.282,
+        "meanLumaNew": 251.298,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 0.6592
+        },
+        "page": 1
+      },
+      {
+        "ssim": 0.993545,
+        "mae": 0.942,
+        "psnr": 30.257,
+        "changedPct": 3.1769,
+        "changedGt16Pct": 1.6966,
+        "oldDarkPct": 2.0903,
+        "newDarkPct": 2.0255,
+        "darkRatio": 0.969,
+        "meanLumaOld": 249.623,
+        "meanLumaNew": 249.851,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 0.9051
+        },
+        "page": 2
+      },
+      {
+        "ssim": 0.981101,
+        "mae": 2.2068,
+        "psnr": 25.217,
+        "changedPct": 5.502,
+        "changedGt16Pct": 3.2712,
+        "oldDarkPct": 3.53,
+        "newDarkPct": 3.4046,
+        "darkRatio": 0.9645,
+        "meanLumaOld": 246.018,
+        "meanLumaNew": 246.271,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 2.216
+        },
+        "page": 3
+      },
+      {
+        "ssim": 0.98768,
+        "mae": 1.5204,
+        "psnr": 27.428,
+        "changedPct": 4.448,
+        "changedGt16Pct": 2.4885,
+        "oldDarkPct": 2.8832,
+        "newDarkPct": 2.7783,
+        "darkRatio": 0.9636,
+        "meanLumaOld": 247.298,
+        "meanLumaNew": 247.517,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.46
+        },
+        "page": 4
+      },
+      {
+        "ssim": 0.99,
+        "mae": 1.136,
+        "psnr": 28.693,
+        "changedPct": 3.3755,
+        "changedGt16Pct": 1.863,
+        "oldDarkPct": 1.8368,
+        "newDarkPct": 1.7612,
+        "darkRatio": 0.9588,
+        "meanLumaOld": 248.771,
+        "meanLumaNew": 248.93,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.1457
+        },
+        "page": 5
+      },
+      {
+        "ssim": 0.991888,
+        "mae": 1.3451,
+        "psnr": 28.928,
+        "changedPct": 4.563,
+        "changedGt16Pct": 2.4215,
+        "oldDarkPct": 3.1061,
+        "newDarkPct": 3.0246,
+        "darkRatio": 0.9738,
+        "meanLumaOld": 247.152,
+        "meanLumaNew": 247.347,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.371
+        },
+        "page": 6
+      },
+      {
+        "ssim": 0.991044,
+        "mae": 1.3487,
+        "psnr": 28.515,
+        "changedPct": 4.047,
+        "changedGt16Pct": 2.3009,
+        "oldDarkPct": 2.8264,
+        "newDarkPct": 2.7405,
+        "darkRatio": 0.9696,
+        "meanLumaOld": 247.78,
+        "meanLumaNew": 247.966,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.3319
+        },
+        "page": 7
+      },
+      {
+        "ssim": 0.988354,
+        "mae": 1.4832,
+        "psnr": 27.322,
+        "changedPct": 4.0391,
+        "changedGt16Pct": 2.3883,
+        "oldDarkPct": 2.5941,
+        "newDarkPct": 2.5162,
+        "darkRatio": 0.97,
+        "meanLumaOld": 248.334,
+        "meanLumaNew": 248.497,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.4593
+        },
+        "page": 8
+      },
+      {
+        "ssim": 0.988124,
+        "mae": 1.8139,
+        "psnr": 27.332,
+        "changedPct": 5.561,
+        "changedGt16Pct": 3.1551,
+        "oldDarkPct": 3.3741,
+        "newDarkPct": 3.2332,
+        "darkRatio": 0.9582,
+        "meanLumaOld": 246.429,
+        "meanLumaNew": 246.687,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.7862
+        },
+        "page": 9
+      },
+      {
+        "ssim": 0.987659,
+        "mae": 1.6392,
+        "psnr": 27.264,
+        "changedPct": 4.6524,
+        "changedGt16Pct": 2.7007,
+        "oldDarkPct": 2.9424,
+        "newDarkPct": 2.8061,
+        "darkRatio": 0.9537,
+        "meanLumaOld": 247.508,
+        "meanLumaNew": 247.8,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.6075
+        },
+        "page": 10
+      },
+      {
+        "ssim": 0.99105,
+        "mae": 1.164,
+        "psnr": 28.616,
+        "changedPct": 3.3563,
+        "changedGt16Pct": 1.8251,
+        "oldDarkPct": 3.0871,
+        "newDarkPct": 3.0025,
+        "darkRatio": 0.9726,
+        "meanLumaOld": 247.087,
+        "meanLumaNew": 247.297,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.1616
+        },
+        "page": 11
+      },
+      {
+        "ssim": 0.988738,
+        "mae": 1.3461,
+        "psnr": 27.64,
+        "changedPct": 3.7217,
+        "changedGt16Pct": 2.0319,
+        "oldDarkPct": 2.9218,
+        "newDarkPct": 2.8339,
+        "darkRatio": 0.9699,
+        "meanLumaOld": 247.467,
+        "meanLumaNew": 247.654,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.3022
+        },
+        "page": 12
+      },
+      {
+        "ssim": 0.988521,
+        "mae": 1.3153,
+        "psnr": 27.824,
+        "changedPct": 4.0401,
+        "changedGt16Pct": 1.9701,
+        "oldDarkPct": 2.5831,
+        "newDarkPct": 2.4885,
+        "darkRatio": 0.9634,
+        "meanLumaOld": 247.492,
+        "meanLumaNew": 247.72,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.2849
+        },
+        "page": 13
+      },
+      {
+        "ssim": 0.989832,
+        "mae": 1.1792,
+        "psnr": 28.524,
+        "changedPct": 3.8828,
+        "changedGt16Pct": 1.7976,
+        "oldDarkPct": 2.3364,
+        "newDarkPct": 2.2267,
+        "darkRatio": 0.9531,
+        "meanLumaOld": 247.717,
+        "meanLumaNew": 247.934,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.1604
+        },
+        "page": 14
+      },
+      {
+        "ssim": 0.990481,
+        "mae": 1.1699,
+        "psnr": 28.899,
+        "changedPct": 4.0669,
+        "changedGt16Pct": 1.8827,
+        "oldDarkPct": 2.462,
+        "newDarkPct": 2.3561,
+        "darkRatio": 0.957,
+        "meanLumaOld": 247.426,
+        "meanLumaNew": 247.661,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.1279
+        },
+        "page": 15
+      },
+      {
+        "ssim": 0.991848,
+        "mae": 1.1553,
+        "psnr": 29.387,
+        "changedPct": 4.0698,
+        "changedGt16Pct": 1.9609,
+        "oldDarkPct": 2.6458,
+        "newDarkPct": 2.525,
+        "darkRatio": 0.9543,
+        "meanLumaOld": 247.453,
+        "meanLumaNew": 247.703,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.1898
+        },
+        "page": 16
+      },
+      {
+        "ssim": 0.992682,
+        "mae": 1.0466,
+        "psnr": 30.1,
+        "changedPct": 4.7002,
+        "changedGt16Pct": 1.7669,
+        "oldDarkPct": 2.5164,
+        "newDarkPct": 2.4172,
+        "darkRatio": 0.9606,
+        "meanLumaOld": 246.678,
+        "meanLumaNew": 246.912,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.0473
+        },
+        "page": 17
+      },
+      {
+        "ssim": 0.987381,
+        "mae": 1.2266,
+        "psnr": 27.945,
+        "changedPct": 3.2973,
+        "changedGt16Pct": 1.9195,
+        "oldDarkPct": 2.1763,
+        "newDarkPct": 2.0862,
+        "darkRatio": 0.9586,
+        "meanLumaOld": 249.164,
+        "meanLumaNew": 249.349,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.2061
+        },
+        "page": 18
+      },
+      {
+        "ssim": 0.992929,
+        "mae": 1.0592,
+        "psnr": 29.849,
+        "changedPct": 10.2305,
+        "changedGt16Pct": 1.7061,
+        "oldDarkPct": 3.0904,
+        "newDarkPct": 3.008,
+        "darkRatio": 0.9734,
+        "meanLumaOld": 246.167,
+        "meanLumaNew": 246.314,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.0506
+        },
+        "page": 19
+      },
+      {
+        "ssim": 0.990778,
+        "mae": 1.225,
+        "psnr": 28.718,
+        "changedPct": 3.6805,
+        "changedGt16Pct": 2.0677,
+        "oldDarkPct": 2.2636,
+        "newDarkPct": 2.1796,
+        "darkRatio": 0.9629,
+        "meanLumaOld": 248.893,
+        "meanLumaNew": 249.086,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.2294
+        },
+        "page": 20
+      },
+      {
+        "ssim": 0.987235,
+        "mae": 1.4869,
+        "psnr": 27.083,
+        "changedPct": 4.018,
+        "changedGt16Pct": 2.2651,
+        "oldDarkPct": 2.4827,
+        "newDarkPct": 2.3922,
+        "darkRatio": 0.9635,
+        "meanLumaOld": 247.975,
+        "meanLumaNew": 248.183,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.4938
+        },
+        "page": 21
+      },
+      {
+        "ssim": 0.988015,
+        "mae": 1.5761,
+        "psnr": 27.447,
+        "changedPct": 4.7529,
+        "changedGt16Pct": 2.5873,
+        "oldDarkPct": 2.8949,
+        "newDarkPct": 2.7859,
+        "darkRatio": 0.9624,
+        "meanLumaOld": 246.585,
+        "meanLumaNew": 246.841,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.579
+        },
+        "page": 22
+      },
+      {
+        "ssim": 0.988686,
+        "mae": 1.2974,
+        "psnr": 27.807,
+        "changedPct": 3.5026,
+        "changedGt16Pct": 2.0607,
+        "oldDarkPct": 2.223,
+        "newDarkPct": 2.1623,
+        "darkRatio": 0.9727,
+        "meanLumaOld": 248.834,
+        "meanLumaNew": 248.989,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.2865
+        },
+        "page": 23
+      },
+      {
+        "ssim": 0.989152,
+        "mae": 1.4793,
+        "psnr": 27.846,
+        "changedPct": 4.4514,
+        "changedGt16Pct": 2.524,
+        "oldDarkPct": 2.7149,
+        "newDarkPct": 2.6179,
+        "darkRatio": 0.9643,
+        "meanLumaOld": 247.247,
+        "meanLumaNew": 247.472,
+        "bestShiftMoveNew": {
+          "dx": 0,
+          "dy": 0,
+          "sampledMae": 1.4617
+        },
+        "page": 24
+      }
+    ]
+  },
+  "newVsScreen": {
+    "docx5-all": [
+      {
+        "ssim": 0.997329,
+        "mae": 0.3128,
+        "psnr": 36.416,
+        "changedPct": 1.3053,
+        "changedGt16Pct": 0.6919,
+        "oldDarkPct": 1.2966,
+        "newDarkPct": 1.2588,
+        "darkRatio": 0.9708,
+        "meanLumaOld": 252.175,
+        "meanLumaNew": 252.176,
+        "page": 1,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.990242,
+        "mae": 1.1756,
+        "psnr": 29.919,
+        "changedPct": 4.2702,
+        "changedGt16Pct": 2.2992,
+        "oldDarkPct": 1.9902,
+        "newDarkPct": 1.8895,
+        "darkRatio": 0.9494,
+        "meanLumaOld": 250.021,
+        "meanLumaNew": 250.028,
+        "page": 2,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.991841,
+        "mae": 1.1827,
+        "psnr": 30.108,
+        "changedPct": 4.6072,
+        "changedGt16Pct": 2.2707,
+        "oldDarkPct": 4.4906,
+        "newDarkPct": 4.4408,
+        "darkRatio": 0.9889,
+        "meanLumaOld": 245.378,
+        "meanLumaNew": 245.383,
+        "page": 3,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.988462,
+        "mae": 1.0704,
+        "psnr": 30.572,
+        "changedPct": 8.5395,
+        "changedGt16Pct": 2.0949,
+        "oldDarkPct": 1.8767,
+        "newDarkPct": 1.8337,
+        "darkRatio": 0.9771,
+        "meanLumaOld": 248.049,
+        "meanLumaNew": 248.129,
+        "page": 4,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.993225,
+        "mae": 0.9374,
+        "psnr": 30.512,
+        "changedPct": 3.7658,
+        "changedGt16Pct": 1.6131,
+        "oldDarkPct": 4.2353,
+        "newDarkPct": 4.2117,
+        "darkRatio": 0.9944,
+        "meanLumaOld": 246.447,
+        "meanLumaNew": 246.452,
+        "page": 5,
+        "mode": "print downscaled INTER_AREA to screen size"
+      }
+    ],
+    "docx5-range": [
+      {
+        "ssim": 0.997329,
+        "mae": 0.3128,
+        "psnr": 36.416,
+        "changedPct": 1.3053,
+        "changedGt16Pct": 0.6919,
+        "oldDarkPct": 1.2966,
+        "newDarkPct": 1.2588,
+        "darkRatio": 0.9708,
+        "meanLumaOld": 252.175,
+        "meanLumaNew": 252.176,
+        "page": 1,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.990242,
+        "mae": 1.1756,
+        "psnr": 29.919,
+        "changedPct": 4.2702,
+        "changedGt16Pct": 2.2992,
+        "oldDarkPct": 1.9902,
+        "newDarkPct": 1.8895,
+        "darkRatio": 0.9494,
+        "meanLumaOld": 250.021,
+        "meanLumaNew": 250.028,
+        "page": 2,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.991841,
+        "mae": 1.1827,
+        "psnr": 30.108,
+        "changedPct": 4.6072,
+        "changedGt16Pct": 2.2707,
+        "oldDarkPct": 4.4906,
+        "newDarkPct": 4.4408,
+        "darkRatio": 0.9889,
+        "meanLumaOld": 245.378,
+        "meanLumaNew": 245.383,
+        "page": 3,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.993225,
+        "mae": 0.9374,
+        "psnr": 30.512,
+        "changedPct": 3.7658,
+        "changedGt16Pct": 1.6131,
+        "oldDarkPct": 4.2353,
+        "newDarkPct": 4.2117,
+        "darkRatio": 0.9944,
+        "meanLumaOld": 246.447,
+        "meanLumaNew": 246.452,
+        "page": 5,
+        "mode": "print downscaled INTER_AREA to screen size"
+      }
+    ],
+    "pdf5-all": [
+      {
+        "ssim": 0.997219,
+        "mae": 0.2879,
+        "psnr": 36.523,
+        "changedPct": 1.0509,
+        "changedGt16Pct": 0.6425,
+        "oldDarkPct": 1.3302,
+        "newDarkPct": 1.292,
+        "darkRatio": 0.9713,
+        "meanLumaOld": 252.183,
+        "meanLumaNew": 252.183,
+        "page": 1,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.98638,
+        "mae": 1.3446,
+        "psnr": 28.294,
+        "changedPct": 3.6044,
+        "changedGt16Pct": 2.2818,
+        "oldDarkPct": 2.0008,
+        "newDarkPct": 1.9509,
+        "darkRatio": 0.9751,
+        "meanLumaOld": 250.066,
+        "meanLumaNew": 250.072,
+        "page": 2,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.98831,
+        "mae": 1.2831,
+        "psnr": 28.729,
+        "changedPct": 3.7689,
+        "changedGt16Pct": 2.4117,
+        "oldDarkPct": 4.2441,
+        "newDarkPct": 4.1742,
+        "darkRatio": 0.9835,
+        "meanLumaOld": 245.913,
+        "meanLumaNew": 245.909,
+        "page": 3,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.993317,
+        "mae": 0.8691,
+        "psnr": 32.111,
+        "changedPct": 6.5497,
+        "changedGt16Pct": 1.8739,
+        "oldDarkPct": 1.9905,
+        "newDarkPct": 1.9336,
+        "darkRatio": 0.9714,
+        "meanLumaOld": 248.17,
+        "meanLumaNew": 248.147,
+        "page": 4,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.990545,
+        "mae": 1.0136,
+        "psnr": 29.736,
+        "changedPct": 3.0279,
+        "changedGt16Pct": 1.8444,
+        "oldDarkPct": 3.601,
+        "newDarkPct": 3.5805,
+        "darkRatio": 0.9943,
+        "meanLumaOld": 247.702,
+        "meanLumaNew": 247.701,
+        "page": 5,
+        "mode": "print downscaled INTER_AREA to screen size"
+      }
+    ],
+    "pdf5-range": [
+      {
+        "ssim": 0.997219,
+        "mae": 0.2879,
+        "psnr": 36.523,
+        "changedPct": 1.0509,
+        "changedGt16Pct": 0.6425,
+        "oldDarkPct": 1.3302,
+        "newDarkPct": 1.292,
+        "darkRatio": 0.9713,
+        "meanLumaOld": 252.183,
+        "meanLumaNew": 252.183,
+        "page": 1,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.98638,
+        "mae": 1.3446,
+        "psnr": 28.294,
+        "changedPct": 3.6044,
+        "changedGt16Pct": 2.2818,
+        "oldDarkPct": 2.0008,
+        "newDarkPct": 1.9509,
+        "darkRatio": 0.9751,
+        "meanLumaOld": 250.066,
+        "meanLumaNew": 250.072,
+        "page": 2,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.98831,
+        "mae": 1.2831,
+        "psnr": 28.729,
+        "changedPct": 3.7689,
+        "changedGt16Pct": 2.4117,
+        "oldDarkPct": 4.2441,
+        "newDarkPct": 4.1742,
+        "darkRatio": 0.9835,
+        "meanLumaOld": 245.913,
+        "meanLumaNew": 245.909,
+        "page": 3,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.990545,
+        "mae": 1.0136,
+        "psnr": 29.736,
+        "changedPct": 3.0279,
+        "changedGt16Pct": 1.8444,
+        "oldDarkPct": 3.601,
+        "newDarkPct": 3.5805,
+        "darkRatio": 0.9943,
+        "meanLumaOld": 247.702,
+        "meanLumaNew": 247.701,
+        "page": 5,
+        "mode": "print downscaled INTER_AREA to screen size"
+      }
+    ],
+    "pdf24-all": [
+      {
+        "ssim": 0.994269,
+        "mae": 0.7141,
+        "psnr": 30.498,
+        "changedPct": 1.9221,
+        "changedGt16Pct": 1.1576,
+        "oldDarkPct": 1.4381,
+        "newDarkPct": 1.4333,
+        "darkRatio": 0.9967,
+        "meanLumaOld": 251.302,
+        "meanLumaNew": 251.298,
+        "page": 1,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.989985,
+        "mae": 1.3781,
+        "psnr": 28.793,
+        "changedPct": 4.2565,
+        "changedGt16Pct": 2.5536,
+        "oldDarkPct": 1.9939,
+        "newDarkPct": 1.8914,
+        "darkRatio": 0.9486,
+        "meanLumaOld": 249.857,
+        "meanLumaNew": 249.851,
+        "page": 2,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.978397,
+        "mae": 2.6095,
+        "psnr": 25.492,
+        "changedPct": 7.1267,
+        "changedGt16Pct": 4.5292,
+        "oldDarkPct": 3.4232,
+        "newDarkPct": 3.3244,
+        "darkRatio": 0.9712,
+        "meanLumaOld": 246.273,
+        "meanLumaNew": 246.271,
+        "page": 3,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.98164,
+        "mae": 2.1333,
+        "psnr": 26.33,
+        "changedPct": 6.0862,
+        "changedGt16Pct": 3.6301,
+        "oldDarkPct": 2.8058,
+        "newDarkPct": 2.6683,
+        "darkRatio": 0.951,
+        "meanLumaOld": 247.508,
+        "meanLumaNew": 247.517,
+        "page": 4,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.987966,
+        "mae": 1.3585,
+        "psnr": 28.687,
+        "changedPct": 4.3867,
+        "changedGt16Pct": 2.3989,
+        "oldDarkPct": 1.7619,
+        "newDarkPct": 1.6699,
+        "darkRatio": 0.9478,
+        "meanLumaOld": 248.929,
+        "meanLumaNew": 248.931,
+        "page": 5,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.979466,
+        "mae": 2.4338,
+        "psnr": 25.611,
+        "changedPct": 6.2512,
+        "changedGt16Pct": 4.0556,
+        "oldDarkPct": 2.9941,
+        "newDarkPct": 2.8869,
+        "darkRatio": 0.9642,
+        "meanLumaOld": 247.35,
+        "meanLumaNew": 247.348,
+        "page": 6,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.984811,
+        "mae": 1.9106,
+        "psnr": 27.107,
+        "changedPct": 5.4268,
+        "changedGt16Pct": 3.3806,
+        "oldDarkPct": 2.7525,
+        "newDarkPct": 2.6624,
+        "darkRatio": 0.9673,
+        "meanLumaOld": 247.97,
+        "meanLumaNew": 247.966,
+        "page": 7,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.983621,
+        "mae": 1.9348,
+        "psnr": 26.908,
+        "changedPct": 5.3854,
+        "changedGt16Pct": 3.3881,
+        "oldDarkPct": 2.5167,
+        "newDarkPct": 2.4029,
+        "darkRatio": 0.9548,
+        "meanLumaOld": 248.499,
+        "meanLumaNew": 248.497,
+        "page": 8,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.97087,
+        "mae": 2.9909,
+        "psnr": 24.491,
+        "changedPct": 7.2252,
+        "changedGt16Pct": 4.8326,
+        "oldDarkPct": 3.2475,
+        "newDarkPct": 3.1265,
+        "darkRatio": 0.9627,
+        "meanLumaOld": 246.692,
+        "meanLumaNew": 246.687,
+        "page": 9,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.984148,
+        "mae": 2.0606,
+        "psnr": 26.998,
+        "changedPct": 6.0661,
+        "changedGt16Pct": 3.7647,
+        "oldDarkPct": 2.8132,
+        "newDarkPct": 2.6916,
+        "darkRatio": 0.9568,
+        "meanLumaOld": 247.805,
+        "meanLumaNew": 247.8,
+        "page": 10,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.988994,
+        "mae": 1.6207,
+        "psnr": 27.656,
+        "changedPct": 4.7404,
+        "changedGt16Pct": 2.7921,
+        "oldDarkPct": 3.0488,
+        "newDarkPct": 2.9552,
+        "darkRatio": 0.9693,
+        "meanLumaOld": 247.3,
+        "meanLumaNew": 247.297,
+        "page": 11,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.983072,
+        "mae": 1.9837,
+        "psnr": 26.445,
+        "changedPct": 5.2464,
+        "changedGt16Pct": 3.1587,
+        "oldDarkPct": 2.8569,
+        "newDarkPct": 2.7591,
+        "darkRatio": 0.9658,
+        "meanLumaOld": 247.659,
+        "meanLumaNew": 247.654,
+        "page": 12,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.980966,
+        "mae": 1.9838,
+        "psnr": 26.469,
+        "changedPct": 5.7971,
+        "changedGt16Pct": 3.4144,
+        "oldDarkPct": 2.5123,
+        "newDarkPct": 2.4779,
+        "darkRatio": 0.9863,
+        "meanLumaOld": 247.731,
+        "meanLumaNew": 247.72,
+        "page": 13,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.984341,
+        "mae": 1.7441,
+        "psnr": 27.336,
+        "changedPct": 6.1295,
+        "changedGt16Pct": 2.7644,
+        "oldDarkPct": 2.2467,
+        "newDarkPct": 2.2083,
+        "darkRatio": 0.9829,
+        "meanLumaOld": 247.93,
+        "meanLumaNew": 247.934,
+        "page": 14,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.985759,
+        "mae": 1.6144,
+        "psnr": 28.121,
+        "changedPct": 6.1575,
+        "changedGt16Pct": 2.8181,
+        "oldDarkPct": 2.3431,
+        "newDarkPct": 2.2753,
+        "darkRatio": 0.9711,
+        "meanLumaOld": 247.66,
+        "meanLumaNew": 247.661,
+        "page": 15,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.986004,
+        "mae": 1.6577,
+        "psnr": 28.108,
+        "changedPct": 5.8068,
+        "changedGt16Pct": 2.9739,
+        "oldDarkPct": 2.5409,
+        "newDarkPct": 2.4595,
+        "darkRatio": 0.968,
+        "meanLumaOld": 247.704,
+        "meanLumaNew": 247.703,
+        "page": 16,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.984653,
+        "mae": 1.7441,
+        "psnr": 27.73,
+        "changedPct": 6.1759,
+        "changedGt16Pct": 2.9421,
+        "oldDarkPct": 2.4183,
+        "newDarkPct": 2.3722,
+        "darkRatio": 0.9809,
+        "meanLumaOld": 246.924,
+        "meanLumaNew": 246.912,
+        "page": 17,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.985396,
+        "mae": 1.5268,
+        "psnr": 28.102,
+        "changedPct": 4.4365,
+        "changedGt16Pct": 2.7167,
+        "oldDarkPct": 2.109,
+        "newDarkPct": 1.983,
+        "darkRatio": 0.9403,
+        "meanLumaOld": 249.346,
+        "meanLumaNew": 249.349,
+        "page": 18,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.986913,
+        "mae": 1.5447,
+        "psnr": 27.613,
+        "changedPct": 4.2219,
+        "changedGt16Pct": 2.5906,
+        "oldDarkPct": 3.0154,
+        "newDarkPct": 2.9242,
+        "darkRatio": 0.9697,
+        "meanLumaOld": 246.316,
+        "meanLumaNew": 246.314,
+        "page": 19,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.981853,
+        "mae": 1.8912,
+        "psnr": 26.885,
+        "changedPct": 4.9398,
+        "changedGt16Pct": 3.2042,
+        "oldDarkPct": 2.1673,
+        "newDarkPct": 2.0464,
+        "darkRatio": 0.9442,
+        "meanLumaOld": 249.088,
+        "meanLumaNew": 249.087,
+        "page": 20,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.984992,
+        "mae": 1.7956,
+        "psnr": 27.437,
+        "changedPct": 5.4134,
+        "changedGt16Pct": 3.1716,
+        "oldDarkPct": 2.3935,
+        "newDarkPct": 2.2536,
+        "darkRatio": 0.9416,
+        "meanLumaOld": 248.184,
+        "meanLumaNew": 248.183,
+        "page": 21,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.981866,
+        "mae": 2.1079,
+        "psnr": 26.755,
+        "changedPct": 6.6388,
+        "changedGt16Pct": 3.7098,
+        "oldDarkPct": 2.7986,
+        "newDarkPct": 2.6314,
+        "darkRatio": 0.9403,
+        "meanLumaOld": 246.84,
+        "meanLumaNew": 246.841,
+        "page": 22,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.986357,
+        "mae": 1.6334,
+        "psnr": 27.826,
+        "changedPct": 4.7188,
+        "changedGt16Pct": 2.9213,
+        "oldDarkPct": 2.125,
+        "newDarkPct": 2.022,
+        "darkRatio": 0.9516,
+        "meanLumaOld": 248.987,
+        "meanLumaNew": 248.989,
+        "page": 23,
+        "mode": "print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.979697,
+        "mae": 2.2591,
+        "psnr": 26.119,
+        "changedPct": 6.0192,
+        "changedGt16Pct": 3.8101,
+        "oldDarkPct": 2.6091,
+        "newDarkPct": 2.4693,
+        "darkRatio": 0.9464,
+        "meanLumaOld": 247.47,
+        "meanLumaNew": 247.472,
+        "page": 24,
+        "mode": "print downscaled INTER_AREA to screen size"
+      }
+    ]
+  },
+  "oldVsScreen": {
+    "docx5-all": [
+      {
+        "ssim": 0.994332,
+        "mae": 0.4877,
+        "psnr": 33.005,
+        "changedPct": 1.4112,
+        "changedGt16Pct": 0.9485,
+        "oldDarkPct": 1.2966,
+        "newDarkPct": 1.2577,
+        "darkRatio": 0.97,
+        "meanLumaOld": 252.175,
+        "meanLumaNew": 252.202,
+        "page": 1,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.974692,
+        "mae": 2.2034,
+        "psnr": 25.044,
+        "changedPct": 4.5235,
+        "changedGt16Pct": 3.409,
+        "oldDarkPct": 1.9902,
+        "newDarkPct": 1.8207,
+        "darkRatio": 0.9148,
+        "meanLumaOld": 250.021,
+        "meanLumaNew": 250.294,
+        "page": 2,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.97714,
+        "mae": 2.1524,
+        "psnr": 25.726,
+        "changedPct": 4.834,
+        "changedGt16Pct": 3.7185,
+        "oldDarkPct": 4.4906,
+        "newDarkPct": 4.4516,
+        "darkRatio": 0.9913,
+        "meanLumaOld": 245.378,
+        "meanLumaNew": 245.533,
+        "page": 3,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.975634,
+        "mae": 1.8915,
+        "psnr": 26.774,
+        "changedPct": 9.5231,
+        "changedGt16Pct": 3.4115,
+        "oldDarkPct": 1.8767,
+        "newDarkPct": 1.8424,
+        "darkRatio": 0.9817,
+        "meanLumaOld": 248.049,
+        "meanLumaNew": 248.27,
+        "page": 4,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.980998,
+        "mae": 1.8418,
+        "psnr": 26.418,
+        "changedPct": 4.1208,
+        "changedGt16Pct": 3.1414,
+        "oldDarkPct": 4.2353,
+        "newDarkPct": 4.1742,
+        "darkRatio": 0.9856,
+        "meanLumaOld": 246.447,
+        "meanLumaNew": 246.601,
+        "page": 5,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      }
+    ],
+    "docx5-range": [
+      {
+        "ssim": 0.994332,
+        "mae": 0.4877,
+        "psnr": 33.005,
+        "changedPct": 1.4112,
+        "changedGt16Pct": 0.9485,
+        "oldDarkPct": 1.2966,
+        "newDarkPct": 1.2577,
+        "darkRatio": 0.97,
+        "meanLumaOld": 252.175,
+        "meanLumaNew": 252.202,
+        "page": 1,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.974692,
+        "mae": 2.2034,
+        "psnr": 25.044,
+        "changedPct": 4.5235,
+        "changedGt16Pct": 3.409,
+        "oldDarkPct": 1.9902,
+        "newDarkPct": 1.8207,
+        "darkRatio": 0.9148,
+        "meanLumaOld": 250.021,
+        "meanLumaNew": 250.294,
+        "page": 2,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.97714,
+        "mae": 2.1524,
+        "psnr": 25.726,
+        "changedPct": 4.834,
+        "changedGt16Pct": 3.7185,
+        "oldDarkPct": 4.4906,
+        "newDarkPct": 4.4516,
+        "darkRatio": 0.9913,
+        "meanLumaOld": 245.378,
+        "meanLumaNew": 245.533,
+        "page": 3,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.980998,
+        "mae": 1.8418,
+        "psnr": 26.418,
+        "changedPct": 4.1208,
+        "changedGt16Pct": 3.1414,
+        "oldDarkPct": 4.2353,
+        "newDarkPct": 4.1742,
+        "darkRatio": 0.9856,
+        "meanLumaOld": 246.447,
+        "meanLumaNew": 246.601,
+        "page": 5,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      }
+    ],
+    "pdf5-all": [
+      {
+        "ssim": 0.996511,
+        "mae": 0.3285,
+        "psnr": 35.426,
+        "changedPct": 2.0933,
+        "changedGt16Pct": 0.677,
+        "oldDarkPct": 1.3302,
+        "newDarkPct": 1.2908,
+        "darkRatio": 0.9704,
+        "meanLumaOld": 252.183,
+        "meanLumaNew": 252.17,
+        "page": 1,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.985565,
+        "mae": 1.4406,
+        "psnr": 27.959,
+        "changedPct": 4.2273,
+        "changedGt16Pct": 2.4638,
+        "oldDarkPct": 2.0008,
+        "newDarkPct": 2.0026,
+        "darkRatio": 1.0009,
+        "meanLumaOld": 250.066,
+        "meanLumaNew": 249.938,
+        "page": 2,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.986333,
+        "mae": 1.5046,
+        "psnr": 28.111,
+        "changedPct": 10.6486,
+        "changedGt16Pct": 2.7139,
+        "oldDarkPct": 4.2441,
+        "newDarkPct": 4.1791,
+        "darkRatio": 0.9847,
+        "meanLumaOld": 245.913,
+        "meanLumaNew": 245.868,
+        "page": 3,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.983152,
+        "mae": 1.4634,
+        "psnr": 28.773,
+        "changedPct": 7.5071,
+        "changedGt16Pct": 2.6967,
+        "oldDarkPct": 1.9905,
+        "newDarkPct": 2.0,
+        "darkRatio": 1.0048,
+        "meanLumaOld": 248.17,
+        "meanLumaNew": 248.045,
+        "page": 4,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.989325,
+        "mae": 1.1751,
+        "psnr": 29.191,
+        "changedPct": 5.2344,
+        "changedGt16Pct": 2.0887,
+        "oldDarkPct": 3.601,
+        "newDarkPct": 3.5927,
+        "darkRatio": 0.9977,
+        "meanLumaOld": 247.702,
+        "meanLumaNew": 247.65,
+        "page": 5,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      }
+    ],
+    "pdf5-range": [
+      {
+        "ssim": 0.996511,
+        "mae": 0.3285,
+        "psnr": 35.426,
+        "changedPct": 2.0933,
+        "changedGt16Pct": 0.677,
+        "oldDarkPct": 1.3302,
+        "newDarkPct": 1.2908,
+        "darkRatio": 0.9704,
+        "meanLumaOld": 252.183,
+        "meanLumaNew": 252.17,
+        "page": 1,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.985565,
+        "mae": 1.4406,
+        "psnr": 27.959,
+        "changedPct": 4.2273,
+        "changedGt16Pct": 2.4638,
+        "oldDarkPct": 2.0008,
+        "newDarkPct": 2.0026,
+        "darkRatio": 1.0009,
+        "meanLumaOld": 250.066,
+        "meanLumaNew": 249.938,
+        "page": 2,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.986333,
+        "mae": 1.5046,
+        "psnr": 28.111,
+        "changedPct": 10.6486,
+        "changedGt16Pct": 2.7139,
+        "oldDarkPct": 4.2441,
+        "newDarkPct": 4.1791,
+        "darkRatio": 0.9847,
+        "meanLumaOld": 245.913,
+        "meanLumaNew": 245.868,
+        "page": 3,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.989325,
+        "mae": 1.1751,
+        "psnr": 29.191,
+        "changedPct": 5.2344,
+        "changedGt16Pct": 2.0887,
+        "oldDarkPct": 3.601,
+        "newDarkPct": 3.5927,
+        "darkRatio": 0.9977,
+        "meanLumaOld": 247.702,
+        "meanLumaNew": 247.65,
+        "page": 5,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      }
+    ],
+    "pdf24-all": [
+      {
+        "ssim": 0.992134,
+        "mae": 0.8732,
+        "psnr": 29.39,
+        "changedPct": 2.0066,
+        "changedGt16Pct": 1.3617,
+        "oldDarkPct": 1.4381,
+        "newDarkPct": 1.4305,
+        "darkRatio": 0.9947,
+        "meanLumaOld": 251.302,
+        "meanLumaNew": 251.282,
+        "page": 1,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.988426,
+        "mae": 1.4852,
+        "psnr": 28.449,
+        "changedPct": 4.7157,
+        "changedGt16Pct": 2.7145,
+        "oldDarkPct": 1.9939,
+        "newDarkPct": 1.9754,
+        "darkRatio": 0.9907,
+        "meanLumaOld": 249.857,
+        "meanLumaNew": 249.623,
+        "page": 2,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.972367,
+        "mae": 3.0255,
+        "psnr": 24.555,
+        "changedPct": 7.9519,
+        "changedGt16Pct": 5.0021,
+        "oldDarkPct": 3.4232,
+        "newDarkPct": 3.4511,
+        "darkRatio": 1.0081,
+        "meanLumaOld": 246.273,
+        "meanLumaNew": 246.018,
+        "page": 3,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.980858,
+        "mae": 2.2085,
+        "psnr": 26.467,
+        "changedPct": 6.6438,
+        "changedGt16Pct": 3.9205,
+        "oldDarkPct": 2.8058,
+        "newDarkPct": 2.7715,
+        "darkRatio": 0.9878,
+        "meanLumaOld": 247.508,
+        "meanLumaNew": 247.297,
+        "page": 4,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.985235,
+        "mae": 1.5441,
+        "psnr": 28.084,
+        "changedPct": 4.8752,
+        "changedGt16Pct": 2.7307,
+        "oldDarkPct": 1.7619,
+        "newDarkPct": 1.7527,
+        "darkRatio": 0.9948,
+        "meanLumaOld": 248.929,
+        "meanLumaNew": 248.772,
+        "page": 5,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.976434,
+        "mae": 2.7132,
+        "psnr": 24.975,
+        "changedPct": 6.9716,
+        "changedGt16Pct": 4.4154,
+        "oldDarkPct": 2.9941,
+        "newDarkPct": 2.9826,
+        "darkRatio": 0.9962,
+        "meanLumaOld": 247.35,
+        "meanLumaNew": 247.153,
+        "page": 6,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.981799,
+        "mae": 2.1653,
+        "psnr": 26.293,
+        "changedPct": 6.086,
+        "changedGt16Pct": 3.742,
+        "oldDarkPct": 2.7525,
+        "newDarkPct": 2.7487,
+        "darkRatio": 0.9986,
+        "meanLumaOld": 247.97,
+        "meanLumaNew": 247.78,
+        "page": 7,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.978146,
+        "mae": 2.3277,
+        "psnr": 25.621,
+        "changedPct": 5.9895,
+        "changedGt16Pct": 3.8099,
+        "oldDarkPct": 2.5167,
+        "newDarkPct": 2.4829,
+        "darkRatio": 0.9866,
+        "meanLumaOld": 248.499,
+        "meanLumaNew": 248.334,
+        "page": 8,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.968909,
+        "mae": 3.2123,
+        "psnr": 24.166,
+        "changedPct": 8.0701,
+        "changedGt16Pct": 5.2283,
+        "oldDarkPct": 3.2475,
+        "newDarkPct": 3.2479,
+        "darkRatio": 1.0001,
+        "meanLumaOld": 246.692,
+        "meanLumaNew": 246.429,
+        "page": 9,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.982129,
+        "mae": 2.2799,
+        "psnr": 26.449,
+        "changedPct": 6.7347,
+        "changedGt16Pct": 4.1493,
+        "oldDarkPct": 2.8132,
+        "newDarkPct": 2.8217,
+        "darkRatio": 1.003,
+        "meanLumaOld": 247.805,
+        "meanLumaNew": 247.508,
+        "page": 10,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.988185,
+        "mae": 1.6954,
+        "psnr": 27.611,
+        "changedPct": 5.0931,
+        "changedGt16Pct": 2.9696,
+        "oldDarkPct": 3.0488,
+        "newDarkPct": 3.0469,
+        "darkRatio": 0.9994,
+        "meanLumaOld": 247.3,
+        "meanLumaNew": 247.087,
+        "page": 11,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.978967,
+        "mae": 2.2539,
+        "psnr": 25.62,
+        "changedPct": 5.7152,
+        "changedGt16Pct": 3.434,
+        "oldDarkPct": 2.8569,
+        "newDarkPct": 2.8541,
+        "darkRatio": 0.999,
+        "meanLumaOld": 247.659,
+        "meanLumaNew": 247.467,
+        "page": 12,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.975792,
+        "mae": 2.2962,
+        "psnr": 25.747,
+        "changedPct": 6.4268,
+        "changedGt16Pct": 3.819,
+        "oldDarkPct": 2.5123,
+        "newDarkPct": 2.5543,
+        "darkRatio": 1.0167,
+        "meanLumaOld": 247.731,
+        "meanLumaNew": 247.493,
+        "page": 13,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.98061,
+        "mae": 1.9716,
+        "psnr": 26.699,
+        "changedPct": 6.5848,
+        "changedGt16Pct": 3.1814,
+        "oldDarkPct": 2.2467,
+        "newDarkPct": 2.2654,
+        "darkRatio": 1.0083,
+        "meanLumaOld": 247.93,
+        "meanLumaNew": 247.717,
+        "page": 14,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.980332,
+        "mae": 1.9729,
+        "psnr": 26.851,
+        "changedPct": 6.5892,
+        "changedGt16Pct": 3.2658,
+        "oldDarkPct": 2.3431,
+        "newDarkPct": 2.3645,
+        "darkRatio": 1.0091,
+        "meanLumaOld": 247.66,
+        "meanLumaNew": 247.425,
+        "page": 15,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.981918,
+        "mae": 1.9613,
+        "psnr": 27.169,
+        "changedPct": 6.3176,
+        "changedGt16Pct": 3.5065,
+        "oldDarkPct": 2.5409,
+        "newDarkPct": 2.578,
+        "darkRatio": 1.0146,
+        "meanLumaOld": 247.704,
+        "meanLumaNew": 247.453,
+        "page": 16,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.982124,
+        "mae": 1.9198,
+        "psnr": 27.189,
+        "changedPct": 7.2116,
+        "changedGt16Pct": 3.2845,
+        "oldDarkPct": 2.4183,
+        "newDarkPct": 2.4423,
+        "darkRatio": 1.0099,
+        "meanLumaOld": 246.924,
+        "meanLumaNew": 246.678,
+        "page": 17,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.981467,
+        "mae": 1.7736,
+        "psnr": 27.089,
+        "changedPct": 4.838,
+        "changedGt16Pct": 3.0245,
+        "oldDarkPct": 2.109,
+        "newDarkPct": 2.0791,
+        "darkRatio": 0.9858,
+        "meanLumaOld": 249.346,
+        "meanLumaNew": 249.164,
+        "page": 18,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.984524,
+        "mae": 1.8291,
+        "psnr": 26.894,
+        "changedPct": 11.7256,
+        "changedGt16Pct": 2.8784,
+        "oldDarkPct": 3.0154,
+        "newDarkPct": 3.0176,
+        "darkRatio": 1.0007,
+        "meanLumaOld": 246.316,
+        "meanLumaNew": 246.167,
+        "page": 19,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.979831,
+        "mae": 2.0373,
+        "psnr": 26.388,
+        "changedPct": 5.4127,
+        "changedGt16Pct": 3.3737,
+        "oldDarkPct": 2.1673,
+        "newDarkPct": 2.1316,
+        "darkRatio": 0.9835,
+        "meanLumaOld": 249.088,
+        "meanLumaNew": 248.893,
+        "page": 20,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.980041,
+        "mae": 2.1445,
+        "psnr": 26.271,
+        "changedPct": 5.9829,
+        "changedGt16Pct": 3.5502,
+        "oldDarkPct": 2.3935,
+        "newDarkPct": 2.3746,
+        "darkRatio": 0.9921,
+        "meanLumaOld": 248.184,
+        "meanLumaNew": 247.975,
+        "page": 21,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.979286,
+        "mae": 2.3445,
+        "psnr": 26.221,
+        "changedPct": 7.1185,
+        "changedGt16Pct": 4.0739,
+        "oldDarkPct": 2.7986,
+        "newDarkPct": 2.7735,
+        "darkRatio": 0.9911,
+        "meanLumaOld": 246.84,
+        "meanLumaNew": 246.585,
+        "page": 22,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.982356,
+        "mae": 1.9212,
+        "psnr": 26.768,
+        "changedPct": 5.2231,
+        "changedGt16Pct": 3.2774,
+        "oldDarkPct": 2.125,
+        "newDarkPct": 2.1381,
+        "darkRatio": 1.0062,
+        "meanLumaOld": 248.987,
+        "meanLumaNew": 248.834,
+        "page": 23,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      },
+      {
+        "ssim": 0.975609,
+        "mae": 2.5096,
+        "psnr": 25.467,
+        "changedPct": 6.5663,
+        "changedGt16Pct": 4.2173,
+        "oldDarkPct": 2.6091,
+        "newDarkPct": 2.5792,
+        "darkRatio": 0.9885,
+        "meanLumaOld": 247.47,
+        "meanLumaNew": 247.247,
+        "page": 24,
+        "mode": "old print downscaled INTER_AREA to screen size"
+      }
+    ]
+  },
+  "summary": {
+    "docx5-all": {
+      "oldVsNew": {
+        "n": 5,
+        "ssim": {
+          "mean": 0.978931,
+          "min": 0.970532,
+          "max": 0.992278
+        },
+        "mae": {
+          "mean": 1.62054,
+          "min": 0.4756,
+          "max": 2.2792
+        },
+        "changedPct": {
+          "mean": 3.1457,
+          "min": 0.7704,
+          "max": 7.4913
+        },
+        "changedGt16Pct": {
+          "mean": 1.95796,
+          "min": 0.6466,
+          "max": 2.6043
+        },
+        "darkRatio": {
+          "mean": 1.01284,
+          "min": 0.9711,
+          "max": 1.0528
+        }
+      },
+      "newVsScreen": {
+        "n": 5,
+        "ssim": {
+          "mean": 0.99222,
+          "min": 0.988462,
+          "max": 0.997329
+        },
+        "mae": {
+          "mean": 0.93578,
+          "min": 0.3128,
+          "max": 1.1827
+        },
+        "changedPct": {
+          "mean": 4.4976,
+          "min": 1.3053,
+          "max": 8.5395
+        },
+        "changedGt16Pct": {
+          "mean": 1.79396,
+          "min": 0.6919,
+          "max": 2.2992
+        },
+        "darkRatio": {
+          "mean": 0.97612,
+          "min": 0.9494,
+          "max": 0.9944
+        }
+      },
+      "oldVsScreen": {
+        "n": 5,
+        "ssim": {
+          "mean": 0.980559,
+          "min": 0.974692,
+          "max": 0.994332
+        },
+        "mae": {
+          "mean": 1.71536,
+          "min": 0.4877,
+          "max": 2.2034
+        },
+        "changedPct": {
+          "mean": 4.88252,
+          "min": 1.4112,
+          "max": 9.5231
+        },
+        "changedGt16Pct": {
+          "mean": 2.92578,
+          "min": 0.9485,
+          "max": 3.7185
+        },
+        "darkRatio": {
+          "mean": 0.96868,
+          "min": 0.9148,
+          "max": 0.9913
+        }
+      },
+      "rowsOldVsNew": [
+        {
+          "ssim": 0.992278,
+          "mae": 0.4756,
+          "psnr": 30.971,
+          "changedPct": 0.7704,
+          "changedGt16Pct": 0.6466,
+          "oldDarkPct": 1.3588,
+          "newDarkPct": 1.3723,
+          "darkRatio": 1.01,
+          "meanLumaOld": 252.202,
+          "meanLumaNew": 252.175,
+          "bestShiftMoveNew": {
+            "dx": -1,
+            "dy": 0,
+            "sampledMae": 0.2107
+          },
+          "page": 1
+        },
+        {
+          "ssim": 0.970532,
+          "mae": 2.2792,
+          "psnr": 22.814,
+          "changedPct": 2.6751,
+          "changedGt16Pct": 2.3653,
+          "oldDarkPct": 1.9384,
+          "newDarkPct": 2.0407,
+          "darkRatio": 1.0528,
+          "meanLumaOld": 250.293,
+          "meanLumaNew": 250.028,
+          "bestShiftMoveNew": {
+            "dx": -1,
+            "dy": 0,
+            "sampledMae": 1.1376
+          },
+          "page": 2
+        },
+        {
+          "ssim": 0.97644,
+          "mae": 1.9046,
+          "psnr": 24.309,
+          "changedPct": 2.6103,
+          "changedGt16Pct": 2.3205,
+          "oldDarkPct": 4.6431,
+          "newDarkPct": 4.5567,
+          "darkRatio": 0.9814,
+          "meanLumaOld": 245.531,
+          "meanLumaNew": 245.384,
+          "bestShiftMoveNew": {
+            "dx": -1,
+            "dy": 0,
+            "sampledMae": 1.1114
+          },
+          "page": 3
+        },
+        {
+          "ssim": 0.97499,
+          "mae": 1.8147,
+          "psnr": 25.196,
+          "changedPct": 7.4913,
+          "changedGt16Pct": 2.6043,
+          "oldDarkPct": 2.0333,
+          "newDarkPct": 2.1327,
+          "darkRatio": 1.0489,
+          "meanLumaOld": 248.269,
+          "meanLumaNew": 248.13,
+          "bestShiftMoveNew": {
+            "dx": -1,
+            "dy": 0,
+            "sampledMae": 1.1164
+          },
+          "page": 4
+        },
+        {
+          "ssim": 0.980414,
+          "mae": 1.6286,
+          "psnr": 25.063,
+          "changedPct": 2.1814,
+          "changedGt16Pct": 1.8531,
+          "oldDarkPct": 4.4503,
+          "newDarkPct": 4.3218,
+          "darkRatio": 0.9711,
+          "meanLumaOld": 246.6,
+          "meanLumaNew": 246.452,
+          "bestShiftMoveNew": {
+            "dx": -1,
+            "dy": 0,
+            "sampledMae": 1.1837
+          },
+          "page": 5
+        }
+      ],
+      "rowsNewVsScreen": [
+        {
+          "ssim": 0.997329,
+          "mae": 0.3128,
+          "psnr": 36.416,
+          "changedPct": 1.3053,
+          "changedGt16Pct": 0.6919,
+          "oldDarkPct": 1.2966,
+          "newDarkPct": 1.2588,
+          "darkRatio": 0.9708,
+          "meanLumaOld": 252.175,
+          "meanLumaNew": 252.176,
+          "page": 1,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.990242,
+          "mae": 1.1756,
+          "psnr": 29.919,
+          "changedPct": 4.2702,
+          "changedGt16Pct": 2.2992,
+          "oldDarkPct": 1.9902,
+          "newDarkPct": 1.8895,
+          "darkRatio": 0.9494,
+          "meanLumaOld": 250.021,
+          "meanLumaNew": 250.028,
+          "page": 2,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.991841,
+          "mae": 1.1827,
+          "psnr": 30.108,
+          "changedPct": 4.6072,
+          "changedGt16Pct": 2.2707,
+          "oldDarkPct": 4.4906,
+          "newDarkPct": 4.4408,
+          "darkRatio": 0.9889,
+          "meanLumaOld": 245.378,
+          "meanLumaNew": 245.383,
+          "page": 3,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.988462,
+          "mae": 1.0704,
+          "psnr": 30.572,
+          "changedPct": 8.5395,
+          "changedGt16Pct": 2.0949,
+          "oldDarkPct": 1.8767,
+          "newDarkPct": 1.8337,
+          "darkRatio": 0.9771,
+          "meanLumaOld": 248.049,
+          "meanLumaNew": 248.129,
+          "page": 4,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.993225,
+          "mae": 0.9374,
+          "psnr": 30.512,
+          "changedPct": 3.7658,
+          "changedGt16Pct": 1.6131,
+          "oldDarkPct": 4.2353,
+          "newDarkPct": 4.2117,
+          "darkRatio": 0.9944,
+          "meanLumaOld": 246.447,
+          "meanLumaNew": 246.452,
+          "page": 5,
+          "mode": "print downscaled INTER_AREA to screen size"
+        }
+      ],
+      "rowsOldVsScreen": [
+        {
+          "ssim": 0.994332,
+          "mae": 0.4877,
+          "psnr": 33.005,
+          "changedPct": 1.4112,
+          "changedGt16Pct": 0.9485,
+          "oldDarkPct": 1.2966,
+          "newDarkPct": 1.2577,
+          "darkRatio": 0.97,
+          "meanLumaOld": 252.175,
+          "meanLumaNew": 252.202,
+          "page": 1,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.974692,
+          "mae": 2.2034,
+          "psnr": 25.044,
+          "changedPct": 4.5235,
+          "changedGt16Pct": 3.409,
+          "oldDarkPct": 1.9902,
+          "newDarkPct": 1.8207,
+          "darkRatio": 0.9148,
+          "meanLumaOld": 250.021,
+          "meanLumaNew": 250.294,
+          "page": 2,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.97714,
+          "mae": 2.1524,
+          "psnr": 25.726,
+          "changedPct": 4.834,
+          "changedGt16Pct": 3.7185,
+          "oldDarkPct": 4.4906,
+          "newDarkPct": 4.4516,
+          "darkRatio": 0.9913,
+          "meanLumaOld": 245.378,
+          "meanLumaNew": 245.533,
+          "page": 3,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.975634,
+          "mae": 1.8915,
+          "psnr": 26.774,
+          "changedPct": 9.5231,
+          "changedGt16Pct": 3.4115,
+          "oldDarkPct": 1.8767,
+          "newDarkPct": 1.8424,
+          "darkRatio": 0.9817,
+          "meanLumaOld": 248.049,
+          "meanLumaNew": 248.27,
+          "page": 4,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.980998,
+          "mae": 1.8418,
+          "psnr": 26.418,
+          "changedPct": 4.1208,
+          "changedGt16Pct": 3.1414,
+          "oldDarkPct": 4.2353,
+          "newDarkPct": 4.1742,
+          "darkRatio": 0.9856,
+          "meanLumaOld": 246.447,
+          "meanLumaNew": 246.601,
+          "page": 5,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        }
+      ]
+    },
+    "docx5-range": {
+      "oldVsNew": {
+        "n": 4,
+        "ssim": {
+          "mean": 0.979916,
+          "min": 0.970532,
+          "max": 0.992278
+        },
+        "mae": {
+          "mean": 1.572,
+          "min": 0.4756,
+          "max": 2.2792
+        },
+        "changedPct": {
+          "mean": 2.0593,
+          "min": 0.7704,
+          "max": 2.6751
+        },
+        "changedGt16Pct": {
+          "mean": 1.796375,
+          "min": 0.6466,
+          "max": 2.3653
+        },
+        "darkRatio": {
+          "mean": 1.003825,
+          "min": 0.9711,
+          "max": 1.0528
+        }
+      },
+      "newVsScreen": {
+        "n": 4,
+        "ssim": {
+          "mean": 0.993159,
+          "min": 0.990242,
+          "max": 0.997329
+        },
+        "mae": {
+          "mean": 0.902125,
+          "min": 0.3128,
+          "max": 1.1827
+        },
+        "changedPct": {
+          "mean": 3.487125,
+          "min": 1.3053,
+          "max": 4.6072
+        },
+        "changedGt16Pct": {
+          "mean": 1.718725,
+          "min": 0.6919,
+          "max": 2.2992
+        },
+        "darkRatio": {
+          "mean": 0.975875,
+          "min": 0.9494,
+          "max": 0.9944
+        }
+      },
+      "oldVsScreen": {
+        "n": 4,
+        "ssim": {
+          "mean": 0.981791,
+          "min": 0.974692,
+          "max": 0.994332
+        },
+        "mae": {
+          "mean": 1.671325,
+          "min": 0.4877,
+          "max": 2.2034
+        },
+        "changedPct": {
+          "mean": 3.722375,
+          "min": 1.4112,
+          "max": 4.834
+        },
+        "changedGt16Pct": {
+          "mean": 2.80435,
+          "min": 0.9485,
+          "max": 3.7185
+        },
+        "darkRatio": {
+          "mean": 0.965425,
+          "min": 0.9148,
+          "max": 0.9913
+        }
+      },
+      "rowsOldVsNew": [
+        {
+          "ssim": 0.992278,
+          "mae": 0.4756,
+          "psnr": 30.971,
+          "changedPct": 0.7704,
+          "changedGt16Pct": 0.6466,
+          "oldDarkPct": 1.3588,
+          "newDarkPct": 1.3723,
+          "darkRatio": 1.01,
+          "meanLumaOld": 252.202,
+          "meanLumaNew": 252.175,
+          "bestShiftMoveNew": {
+            "dx": -1,
+            "dy": 0,
+            "sampledMae": 0.2107
+          },
+          "page": 1
+        },
+        {
+          "ssim": 0.970532,
+          "mae": 2.2792,
+          "psnr": 22.814,
+          "changedPct": 2.6751,
+          "changedGt16Pct": 2.3653,
+          "oldDarkPct": 1.9384,
+          "newDarkPct": 2.0407,
+          "darkRatio": 1.0528,
+          "meanLumaOld": 250.293,
+          "meanLumaNew": 250.028,
+          "bestShiftMoveNew": {
+            "dx": -1,
+            "dy": 0,
+            "sampledMae": 1.1376
+          },
+          "page": 2
+        },
+        {
+          "ssim": 0.97644,
+          "mae": 1.9046,
+          "psnr": 24.309,
+          "changedPct": 2.6103,
+          "changedGt16Pct": 2.3205,
+          "oldDarkPct": 4.6431,
+          "newDarkPct": 4.5567,
+          "darkRatio": 0.9814,
+          "meanLumaOld": 245.531,
+          "meanLumaNew": 245.384,
+          "bestShiftMoveNew": {
+            "dx": -1,
+            "dy": 0,
+            "sampledMae": 1.1114
+          },
+          "page": 3
+        },
+        {
+          "ssim": 0.980414,
+          "mae": 1.6286,
+          "psnr": 25.063,
+          "changedPct": 2.1814,
+          "changedGt16Pct": 1.8531,
+          "oldDarkPct": 4.4503,
+          "newDarkPct": 4.3218,
+          "darkRatio": 0.9711,
+          "meanLumaOld": 246.6,
+          "meanLumaNew": 246.452,
+          "bestShiftMoveNew": {
+            "dx": -1,
+            "dy": 0,
+            "sampledMae": 1.1837
+          },
+          "page": 5
+        }
+      ],
+      "rowsNewVsScreen": [
+        {
+          "ssim": 0.997329,
+          "mae": 0.3128,
+          "psnr": 36.416,
+          "changedPct": 1.3053,
+          "changedGt16Pct": 0.6919,
+          "oldDarkPct": 1.2966,
+          "newDarkPct": 1.2588,
+          "darkRatio": 0.9708,
+          "meanLumaOld": 252.175,
+          "meanLumaNew": 252.176,
+          "page": 1,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.990242,
+          "mae": 1.1756,
+          "psnr": 29.919,
+          "changedPct": 4.2702,
+          "changedGt16Pct": 2.2992,
+          "oldDarkPct": 1.9902,
+          "newDarkPct": 1.8895,
+          "darkRatio": 0.9494,
+          "meanLumaOld": 250.021,
+          "meanLumaNew": 250.028,
+          "page": 2,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.991841,
+          "mae": 1.1827,
+          "psnr": 30.108,
+          "changedPct": 4.6072,
+          "changedGt16Pct": 2.2707,
+          "oldDarkPct": 4.4906,
+          "newDarkPct": 4.4408,
+          "darkRatio": 0.9889,
+          "meanLumaOld": 245.378,
+          "meanLumaNew": 245.383,
+          "page": 3,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.993225,
+          "mae": 0.9374,
+          "psnr": 30.512,
+          "changedPct": 3.7658,
+          "changedGt16Pct": 1.6131,
+          "oldDarkPct": 4.2353,
+          "newDarkPct": 4.2117,
+          "darkRatio": 0.9944,
+          "meanLumaOld": 246.447,
+          "meanLumaNew": 246.452,
+          "page": 5,
+          "mode": "print downscaled INTER_AREA to screen size"
+        }
+      ],
+      "rowsOldVsScreen": [
+        {
+          "ssim": 0.994332,
+          "mae": 0.4877,
+          "psnr": 33.005,
+          "changedPct": 1.4112,
+          "changedGt16Pct": 0.9485,
+          "oldDarkPct": 1.2966,
+          "newDarkPct": 1.2577,
+          "darkRatio": 0.97,
+          "meanLumaOld": 252.175,
+          "meanLumaNew": 252.202,
+          "page": 1,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.974692,
+          "mae": 2.2034,
+          "psnr": 25.044,
+          "changedPct": 4.5235,
+          "changedGt16Pct": 3.409,
+          "oldDarkPct": 1.9902,
+          "newDarkPct": 1.8207,
+          "darkRatio": 0.9148,
+          "meanLumaOld": 250.021,
+          "meanLumaNew": 250.294,
+          "page": 2,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.97714,
+          "mae": 2.1524,
+          "psnr": 25.726,
+          "changedPct": 4.834,
+          "changedGt16Pct": 3.7185,
+          "oldDarkPct": 4.4906,
+          "newDarkPct": 4.4516,
+          "darkRatio": 0.9913,
+          "meanLumaOld": 245.378,
+          "meanLumaNew": 245.533,
+          "page": 3,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.980998,
+          "mae": 1.8418,
+          "psnr": 26.418,
+          "changedPct": 4.1208,
+          "changedGt16Pct": 3.1414,
+          "oldDarkPct": 4.2353,
+          "newDarkPct": 4.1742,
+          "darkRatio": 0.9856,
+          "meanLumaOld": 246.447,
+          "meanLumaNew": 246.601,
+          "page": 5,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        }
+      ]
+    },
+    "pdf5-all": {
+      "oldVsNew": {
+        "n": 5,
+        "ssim": {
+          "mean": 0.993221,
+          "min": 0.985056,
+          "max": 0.997497
+        },
+        "mae": {
+          "mean": 0.712,
+          "min": 0.23,
+          "max": 1.1512
+        },
+        "changedPct": {
+          "mean": 4.93492,
+          "min": 1.816,
+          "max": 9.3245
+        },
+        "changedGt16Pct": {
+          "mean": 1.23972,
+          "min": 0.4504,
+          "max": 1.935
+        },
+        "darkRatio": {
+          "mean": 0.98518,
+          "min": 0.9685,
+          "max": 1.0
+        }
+      },
+      "newVsScreen": {
+        "n": 5,
+        "ssim": {
+          "mean": 0.991154,
+          "min": 0.98638,
+          "max": 0.997219
+        },
+        "mae": {
+          "mean": 0.95966,
+          "min": 0.2879,
+          "max": 1.3446
+        },
+        "changedPct": {
+          "mean": 3.60036,
+          "min": 1.0509,
+          "max": 6.5497
+        },
+        "changedGt16Pct": {
+          "mean": 1.81086,
+          "min": 0.6425,
+          "max": 2.4117
+        },
+        "darkRatio": {
+          "mean": 0.97912,
+          "min": 0.9713,
+          "max": 0.9943
+        }
+      },
+      "oldVsScreen": {
+        "n": 5,
+        "ssim": {
+          "mean": 0.988177,
+          "min": 0.983152,
+          "max": 0.996511
+        },
+        "mae": {
+          "mean": 1.18244,
+          "min": 0.3285,
+          "max": 1.5046
+        },
+        "changedPct": {
+          "mean": 5.94214,
+          "min": 2.0933,
+          "max": 10.6486
+        },
+        "changedGt16Pct": {
+          "mean": 2.12802,
+          "min": 0.677,
+          "max": 2.7139
+        },
+        "darkRatio": {
+          "mean": 0.9917,
+          "min": 0.9704,
+          "max": 1.0048
+        }
+      },
+      "rowsOldVsNew": [
+        {
+          "ssim": 0.997497,
+          "mae": 0.23,
+          "psnr": 36.823,
+          "changedPct": 1.816,
+          "changedGt16Pct": 0.4504,
+          "oldDarkPct": 1.3664,
+          "newDarkPct": 1.3664,
+          "darkRatio": 1.0,
+          "meanLumaOld": 252.17,
+          "meanLumaNew": 252.183,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 0.2162
+          },
+          "page": 1
+        },
+        {
+          "ssim": 0.993106,
+          "mae": 0.8588,
+          "psnr": 30.452,
+          "changedPct": 2.9977,
+          "changedGt16Pct": 1.5103,
+          "oldDarkPct": 2.1019,
+          "newDarkPct": 2.0357,
+          "darkRatio": 0.9685,
+          "meanLumaOld": 249.938,
+          "meanLumaNew": 250.072,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 0.9568
+          },
+          "page": 2
+        },
+        {
+          "ssim": 0.994868,
+          "mae": 0.7213,
+          "psnr": 32.035,
+          "changedPct": 9.3245,
+          "changedGt16Pct": 1.2643,
+          "oldDarkPct": 4.3339,
+          "newDarkPct": 4.2769,
+          "darkRatio": 0.9868,
+          "meanLumaOld": 245.868,
+          "meanLumaNew": 245.908,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 0.9225
+          },
+          "page": 3
+        },
+        {
+          "ssim": 0.985056,
+          "mae": 1.1512,
+          "psnr": 29.376,
+          "changedPct": 6.5622,
+          "changedGt16Pct": 1.935,
+          "oldDarkPct": 2.113,
+          "newDarkPct": 2.0717,
+          "darkRatio": 0.9805,
+          "meanLumaOld": 248.045,
+          "meanLumaNew": 248.147,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.1725
+          },
+          "page": 4
+        },
+        {
+          "ssim": 0.99558,
+          "mae": 0.5987,
+          "psnr": 32.388,
+          "changedPct": 3.9742,
+          "changedGt16Pct": 1.0386,
+          "oldDarkPct": 3.6503,
+          "newDarkPct": 3.6143,
+          "darkRatio": 0.9901,
+          "meanLumaOld": 247.651,
+          "meanLumaNew": 247.7,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 0.7523
+          },
+          "page": 5
+        }
+      ],
+      "rowsNewVsScreen": [
+        {
+          "ssim": 0.997219,
+          "mae": 0.2879,
+          "psnr": 36.523,
+          "changedPct": 1.0509,
+          "changedGt16Pct": 0.6425,
+          "oldDarkPct": 1.3302,
+          "newDarkPct": 1.292,
+          "darkRatio": 0.9713,
+          "meanLumaOld": 252.183,
+          "meanLumaNew": 252.183,
+          "page": 1,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.98638,
+          "mae": 1.3446,
+          "psnr": 28.294,
+          "changedPct": 3.6044,
+          "changedGt16Pct": 2.2818,
+          "oldDarkPct": 2.0008,
+          "newDarkPct": 1.9509,
+          "darkRatio": 0.9751,
+          "meanLumaOld": 250.066,
+          "meanLumaNew": 250.072,
+          "page": 2,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.98831,
+          "mae": 1.2831,
+          "psnr": 28.729,
+          "changedPct": 3.7689,
+          "changedGt16Pct": 2.4117,
+          "oldDarkPct": 4.2441,
+          "newDarkPct": 4.1742,
+          "darkRatio": 0.9835,
+          "meanLumaOld": 245.913,
+          "meanLumaNew": 245.909,
+          "page": 3,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.993317,
+          "mae": 0.8691,
+          "psnr": 32.111,
+          "changedPct": 6.5497,
+          "changedGt16Pct": 1.8739,
+          "oldDarkPct": 1.9905,
+          "newDarkPct": 1.9336,
+          "darkRatio": 0.9714,
+          "meanLumaOld": 248.17,
+          "meanLumaNew": 248.147,
+          "page": 4,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.990545,
+          "mae": 1.0136,
+          "psnr": 29.736,
+          "changedPct": 3.0279,
+          "changedGt16Pct": 1.8444,
+          "oldDarkPct": 3.601,
+          "newDarkPct": 3.5805,
+          "darkRatio": 0.9943,
+          "meanLumaOld": 247.702,
+          "meanLumaNew": 247.701,
+          "page": 5,
+          "mode": "print downscaled INTER_AREA to screen size"
+        }
+      ],
+      "rowsOldVsScreen": [
+        {
+          "ssim": 0.996511,
+          "mae": 0.3285,
+          "psnr": 35.426,
+          "changedPct": 2.0933,
+          "changedGt16Pct": 0.677,
+          "oldDarkPct": 1.3302,
+          "newDarkPct": 1.2908,
+          "darkRatio": 0.9704,
+          "meanLumaOld": 252.183,
+          "meanLumaNew": 252.17,
+          "page": 1,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.985565,
+          "mae": 1.4406,
+          "psnr": 27.959,
+          "changedPct": 4.2273,
+          "changedGt16Pct": 2.4638,
+          "oldDarkPct": 2.0008,
+          "newDarkPct": 2.0026,
+          "darkRatio": 1.0009,
+          "meanLumaOld": 250.066,
+          "meanLumaNew": 249.938,
+          "page": 2,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.986333,
+          "mae": 1.5046,
+          "psnr": 28.111,
+          "changedPct": 10.6486,
+          "changedGt16Pct": 2.7139,
+          "oldDarkPct": 4.2441,
+          "newDarkPct": 4.1791,
+          "darkRatio": 0.9847,
+          "meanLumaOld": 245.913,
+          "meanLumaNew": 245.868,
+          "page": 3,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.983152,
+          "mae": 1.4634,
+          "psnr": 28.773,
+          "changedPct": 7.5071,
+          "changedGt16Pct": 2.6967,
+          "oldDarkPct": 1.9905,
+          "newDarkPct": 2.0,
+          "darkRatio": 1.0048,
+          "meanLumaOld": 248.17,
+          "meanLumaNew": 248.045,
+          "page": 4,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.989325,
+          "mae": 1.1751,
+          "psnr": 29.191,
+          "changedPct": 5.2344,
+          "changedGt16Pct": 2.0887,
+          "oldDarkPct": 3.601,
+          "newDarkPct": 3.5927,
+          "darkRatio": 0.9977,
+          "meanLumaOld": 247.702,
+          "meanLumaNew": 247.65,
+          "page": 5,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        }
+      ]
+    },
+    "pdf5-range": {
+      "oldVsNew": {
+        "n": 4,
+        "ssim": {
+          "mean": 0.995263,
+          "min": 0.993106,
+          "max": 0.997497
+        },
+        "mae": {
+          "mean": 0.6022,
+          "min": 0.23,
+          "max": 0.8588
+        },
+        "changedPct": {
+          "mean": 4.5281,
+          "min": 1.816,
+          "max": 9.3245
+        },
+        "changedGt16Pct": {
+          "mean": 1.0659,
+          "min": 0.4504,
+          "max": 1.5103
+        },
+        "darkRatio": {
+          "mean": 0.98635,
+          "min": 0.9685,
+          "max": 1.0
+        }
+      },
+      "newVsScreen": {
+        "n": 4,
+        "ssim": {
+          "mean": 0.990614,
+          "min": 0.98638,
+          "max": 0.997219
+        },
+        "mae": {
+          "mean": 0.9823,
+          "min": 0.2879,
+          "max": 1.3446
+        },
+        "changedPct": {
+          "mean": 2.863025,
+          "min": 1.0509,
+          "max": 3.7689
+        },
+        "changedGt16Pct": {
+          "mean": 1.7951,
+          "min": 0.6425,
+          "max": 2.4117
+        },
+        "darkRatio": {
+          "mean": 0.98105,
+          "min": 0.9713,
+          "max": 0.9943
+        }
+      },
+      "oldVsScreen": {
+        "n": 4,
+        "ssim": {
+          "mean": 0.989434,
+          "min": 0.985565,
+          "max": 0.996511
+        },
+        "mae": {
+          "mean": 1.1122,
+          "min": 0.3285,
+          "max": 1.5046
+        },
+        "changedPct": {
+          "mean": 5.5509,
+          "min": 2.0933,
+          "max": 10.6486
+        },
+        "changedGt16Pct": {
+          "mean": 1.98585,
+          "min": 0.677,
+          "max": 2.7139
+        },
+        "darkRatio": {
+          "mean": 0.988425,
+          "min": 0.9704,
+          "max": 1.0009
+        }
+      },
+      "rowsOldVsNew": [
+        {
+          "ssim": 0.997497,
+          "mae": 0.23,
+          "psnr": 36.823,
+          "changedPct": 1.816,
+          "changedGt16Pct": 0.4504,
+          "oldDarkPct": 1.3664,
+          "newDarkPct": 1.3664,
+          "darkRatio": 1.0,
+          "meanLumaOld": 252.17,
+          "meanLumaNew": 252.183,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 0.2162
+          },
+          "page": 1
+        },
+        {
+          "ssim": 0.993106,
+          "mae": 0.8588,
+          "psnr": 30.452,
+          "changedPct": 2.9977,
+          "changedGt16Pct": 1.5103,
+          "oldDarkPct": 2.1019,
+          "newDarkPct": 2.0357,
+          "darkRatio": 0.9685,
+          "meanLumaOld": 249.938,
+          "meanLumaNew": 250.072,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 0.9568
+          },
+          "page": 2
+        },
+        {
+          "ssim": 0.994868,
+          "mae": 0.7213,
+          "psnr": 32.035,
+          "changedPct": 9.3245,
+          "changedGt16Pct": 1.2643,
+          "oldDarkPct": 4.3339,
+          "newDarkPct": 4.2769,
+          "darkRatio": 0.9868,
+          "meanLumaOld": 245.868,
+          "meanLumaNew": 245.908,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 0.9225
+          },
+          "page": 3
+        },
+        {
+          "ssim": 0.99558,
+          "mae": 0.5987,
+          "psnr": 32.388,
+          "changedPct": 3.9742,
+          "changedGt16Pct": 1.0386,
+          "oldDarkPct": 3.6503,
+          "newDarkPct": 3.6143,
+          "darkRatio": 0.9901,
+          "meanLumaOld": 247.651,
+          "meanLumaNew": 247.7,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 0.7523
+          },
+          "page": 5
+        }
+      ],
+      "rowsNewVsScreen": [
+        {
+          "ssim": 0.997219,
+          "mae": 0.2879,
+          "psnr": 36.523,
+          "changedPct": 1.0509,
+          "changedGt16Pct": 0.6425,
+          "oldDarkPct": 1.3302,
+          "newDarkPct": 1.292,
+          "darkRatio": 0.9713,
+          "meanLumaOld": 252.183,
+          "meanLumaNew": 252.183,
+          "page": 1,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.98638,
+          "mae": 1.3446,
+          "psnr": 28.294,
+          "changedPct": 3.6044,
+          "changedGt16Pct": 2.2818,
+          "oldDarkPct": 2.0008,
+          "newDarkPct": 1.9509,
+          "darkRatio": 0.9751,
+          "meanLumaOld": 250.066,
+          "meanLumaNew": 250.072,
+          "page": 2,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.98831,
+          "mae": 1.2831,
+          "psnr": 28.729,
+          "changedPct": 3.7689,
+          "changedGt16Pct": 2.4117,
+          "oldDarkPct": 4.2441,
+          "newDarkPct": 4.1742,
+          "darkRatio": 0.9835,
+          "meanLumaOld": 245.913,
+          "meanLumaNew": 245.909,
+          "page": 3,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.990545,
+          "mae": 1.0136,
+          "psnr": 29.736,
+          "changedPct": 3.0279,
+          "changedGt16Pct": 1.8444,
+          "oldDarkPct": 3.601,
+          "newDarkPct": 3.5805,
+          "darkRatio": 0.9943,
+          "meanLumaOld": 247.702,
+          "meanLumaNew": 247.701,
+          "page": 5,
+          "mode": "print downscaled INTER_AREA to screen size"
+        }
+      ],
+      "rowsOldVsScreen": [
+        {
+          "ssim": 0.996511,
+          "mae": 0.3285,
+          "psnr": 35.426,
+          "changedPct": 2.0933,
+          "changedGt16Pct": 0.677,
+          "oldDarkPct": 1.3302,
+          "newDarkPct": 1.2908,
+          "darkRatio": 0.9704,
+          "meanLumaOld": 252.183,
+          "meanLumaNew": 252.17,
+          "page": 1,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.985565,
+          "mae": 1.4406,
+          "psnr": 27.959,
+          "changedPct": 4.2273,
+          "changedGt16Pct": 2.4638,
+          "oldDarkPct": 2.0008,
+          "newDarkPct": 2.0026,
+          "darkRatio": 1.0009,
+          "meanLumaOld": 250.066,
+          "meanLumaNew": 249.938,
+          "page": 2,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.986333,
+          "mae": 1.5046,
+          "psnr": 28.111,
+          "changedPct": 10.6486,
+          "changedGt16Pct": 2.7139,
+          "oldDarkPct": 4.2441,
+          "newDarkPct": 4.1791,
+          "darkRatio": 0.9847,
+          "meanLumaOld": 245.913,
+          "meanLumaNew": 245.868,
+          "page": 3,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.989325,
+          "mae": 1.1751,
+          "psnr": 29.191,
+          "changedPct": 5.2344,
+          "changedGt16Pct": 2.0887,
+          "oldDarkPct": 3.601,
+          "newDarkPct": 3.5927,
+          "darkRatio": 0.9977,
+          "meanLumaOld": 247.702,
+          "meanLumaNew": 247.65,
+          "page": 5,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        }
+      ]
+    },
+    "pdf24-all": {
+      "oldVsNew": {
+        "n": 24,
+        "ssim": {
+          "mean": 0.989635,
+          "min": 0.981101,
+          "max": 0.994511
+        },
+        "mae": {
+          "mean": 1.324308,
+          "min": 0.6212,
+          "max": 2.2068
+        },
+        "changedPct": {
+          "mean": 4.265221,
+          "min": 1.2294,
+          "max": 10.2305
+        },
+        "changedGt16Pct": {
+          "mean": 2.146225,
+          "min": 0.858,
+          "max": 3.2712
+        },
+        "darkRatio": {
+          "mean": 0.9652,
+          "min": 0.9531,
+          "max": 0.9949
+        }
+      },
+      "newVsScreen": {
+        "n": 24,
+        "ssim": {
+          "mean": 0.984001,
+          "min": 0.97087,
+          "max": 0.994269
+        },
+        "mae": {
+          "mean": 1.859642,
+          "min": 0.7141,
+          "max": 2.9909
+        },
+        "changedPct": {
+          "mean": 5.440621,
+          "min": 1.9221,
+          "max": 7.2252
+        },
+        "changedGt16Pct": {
+          "mean": 3.194958,
+          "min": 1.1576,
+          "max": 4.8326
+        },
+        "darkRatio": {
+          "mean": 0.961646,
+          "min": 0.9403,
+          "max": 0.9967
+        }
+      },
+      "oldVsScreen": {
+        "n": 24,
+        "ssim": {
+          "mean": 0.980728,
+          "min": 0.968909,
+          "max": 0.992134
+        },
+        "mae": {
+          "mean": 2.102742,
+          "min": 0.8732,
+          "max": 3.2123
+        },
+        "changedPct": {
+          "mean": 6.285437,
+          "min": 2.0066,
+          "max": 11.7256
+        },
+        "changedGt16Pct": {
+          "mean": 3.538775,
+          "min": 1.3617,
+          "max": 5.2283
+        },
+        "darkRatio": {
+          "mean": 0.998563,
+          "min": 0.9835,
+          "max": 1.0167
+        }
+      },
+      "rowsOldVsNew": [
+        {
+          "ssim": 0.994511,
+          "mae": 0.6212,
+          "psnr": 30.599,
+          "changedPct": 1.2294,
+          "changedGt16Pct": 0.858,
+          "oldDarkPct": 1.4464,
+          "newDarkPct": 1.439,
+          "darkRatio": 0.9949,
+          "meanLumaOld": 251.282,
+          "meanLumaNew": 251.298,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 0.6592
+          },
+          "page": 1
+        },
+        {
+          "ssim": 0.993545,
+          "mae": 0.942,
+          "psnr": 30.257,
+          "changedPct": 3.1769,
+          "changedGt16Pct": 1.6966,
+          "oldDarkPct": 2.0903,
+          "newDarkPct": 2.0255,
+          "darkRatio": 0.969,
+          "meanLumaOld": 249.623,
+          "meanLumaNew": 249.851,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 0.9051
+          },
+          "page": 2
+        },
+        {
+          "ssim": 0.981101,
+          "mae": 2.2068,
+          "psnr": 25.217,
+          "changedPct": 5.502,
+          "changedGt16Pct": 3.2712,
+          "oldDarkPct": 3.53,
+          "newDarkPct": 3.4046,
+          "darkRatio": 0.9645,
+          "meanLumaOld": 246.018,
+          "meanLumaNew": 246.271,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 2.216
+          },
+          "page": 3
+        },
+        {
+          "ssim": 0.98768,
+          "mae": 1.5204,
+          "psnr": 27.428,
+          "changedPct": 4.448,
+          "changedGt16Pct": 2.4885,
+          "oldDarkPct": 2.8832,
+          "newDarkPct": 2.7783,
+          "darkRatio": 0.9636,
+          "meanLumaOld": 247.298,
+          "meanLumaNew": 247.517,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.46
+          },
+          "page": 4
+        },
+        {
+          "ssim": 0.99,
+          "mae": 1.136,
+          "psnr": 28.693,
+          "changedPct": 3.3755,
+          "changedGt16Pct": 1.863,
+          "oldDarkPct": 1.8368,
+          "newDarkPct": 1.7612,
+          "darkRatio": 0.9588,
+          "meanLumaOld": 248.771,
+          "meanLumaNew": 248.93,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.1457
+          },
+          "page": 5
+        },
+        {
+          "ssim": 0.991888,
+          "mae": 1.3451,
+          "psnr": 28.928,
+          "changedPct": 4.563,
+          "changedGt16Pct": 2.4215,
+          "oldDarkPct": 3.1061,
+          "newDarkPct": 3.0246,
+          "darkRatio": 0.9738,
+          "meanLumaOld": 247.152,
+          "meanLumaNew": 247.347,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.371
+          },
+          "page": 6
+        },
+        {
+          "ssim": 0.991044,
+          "mae": 1.3487,
+          "psnr": 28.515,
+          "changedPct": 4.047,
+          "changedGt16Pct": 2.3009,
+          "oldDarkPct": 2.8264,
+          "newDarkPct": 2.7405,
+          "darkRatio": 0.9696,
+          "meanLumaOld": 247.78,
+          "meanLumaNew": 247.966,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.3319
+          },
+          "page": 7
+        },
+        {
+          "ssim": 0.988354,
+          "mae": 1.4832,
+          "psnr": 27.322,
+          "changedPct": 4.0391,
+          "changedGt16Pct": 2.3883,
+          "oldDarkPct": 2.5941,
+          "newDarkPct": 2.5162,
+          "darkRatio": 0.97,
+          "meanLumaOld": 248.334,
+          "meanLumaNew": 248.497,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.4593
+          },
+          "page": 8
+        },
+        {
+          "ssim": 0.988124,
+          "mae": 1.8139,
+          "psnr": 27.332,
+          "changedPct": 5.561,
+          "changedGt16Pct": 3.1551,
+          "oldDarkPct": 3.3741,
+          "newDarkPct": 3.2332,
+          "darkRatio": 0.9582,
+          "meanLumaOld": 246.429,
+          "meanLumaNew": 246.687,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.7862
+          },
+          "page": 9
+        },
+        {
+          "ssim": 0.987659,
+          "mae": 1.6392,
+          "psnr": 27.264,
+          "changedPct": 4.6524,
+          "changedGt16Pct": 2.7007,
+          "oldDarkPct": 2.9424,
+          "newDarkPct": 2.8061,
+          "darkRatio": 0.9537,
+          "meanLumaOld": 247.508,
+          "meanLumaNew": 247.8,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.6075
+          },
+          "page": 10
+        },
+        {
+          "ssim": 0.99105,
+          "mae": 1.164,
+          "psnr": 28.616,
+          "changedPct": 3.3563,
+          "changedGt16Pct": 1.8251,
+          "oldDarkPct": 3.0871,
+          "newDarkPct": 3.0025,
+          "darkRatio": 0.9726,
+          "meanLumaOld": 247.087,
+          "meanLumaNew": 247.297,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.1616
+          },
+          "page": 11
+        },
+        {
+          "ssim": 0.988738,
+          "mae": 1.3461,
+          "psnr": 27.64,
+          "changedPct": 3.7217,
+          "changedGt16Pct": 2.0319,
+          "oldDarkPct": 2.9218,
+          "newDarkPct": 2.8339,
+          "darkRatio": 0.9699,
+          "meanLumaOld": 247.467,
+          "meanLumaNew": 247.654,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.3022
+          },
+          "page": 12
+        },
+        {
+          "ssim": 0.988521,
+          "mae": 1.3153,
+          "psnr": 27.824,
+          "changedPct": 4.0401,
+          "changedGt16Pct": 1.9701,
+          "oldDarkPct": 2.5831,
+          "newDarkPct": 2.4885,
+          "darkRatio": 0.9634,
+          "meanLumaOld": 247.492,
+          "meanLumaNew": 247.72,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.2849
+          },
+          "page": 13
+        },
+        {
+          "ssim": 0.989832,
+          "mae": 1.1792,
+          "psnr": 28.524,
+          "changedPct": 3.8828,
+          "changedGt16Pct": 1.7976,
+          "oldDarkPct": 2.3364,
+          "newDarkPct": 2.2267,
+          "darkRatio": 0.9531,
+          "meanLumaOld": 247.717,
+          "meanLumaNew": 247.934,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.1604
+          },
+          "page": 14
+        },
+        {
+          "ssim": 0.990481,
+          "mae": 1.1699,
+          "psnr": 28.899,
+          "changedPct": 4.0669,
+          "changedGt16Pct": 1.8827,
+          "oldDarkPct": 2.462,
+          "newDarkPct": 2.3561,
+          "darkRatio": 0.957,
+          "meanLumaOld": 247.426,
+          "meanLumaNew": 247.661,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.1279
+          },
+          "page": 15
+        },
+        {
+          "ssim": 0.991848,
+          "mae": 1.1553,
+          "psnr": 29.387,
+          "changedPct": 4.0698,
+          "changedGt16Pct": 1.9609,
+          "oldDarkPct": 2.6458,
+          "newDarkPct": 2.525,
+          "darkRatio": 0.9543,
+          "meanLumaOld": 247.453,
+          "meanLumaNew": 247.703,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.1898
+          },
+          "page": 16
+        },
+        {
+          "ssim": 0.992682,
+          "mae": 1.0466,
+          "psnr": 30.1,
+          "changedPct": 4.7002,
+          "changedGt16Pct": 1.7669,
+          "oldDarkPct": 2.5164,
+          "newDarkPct": 2.4172,
+          "darkRatio": 0.9606,
+          "meanLumaOld": 246.678,
+          "meanLumaNew": 246.912,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.0473
+          },
+          "page": 17
+        },
+        {
+          "ssim": 0.987381,
+          "mae": 1.2266,
+          "psnr": 27.945,
+          "changedPct": 3.2973,
+          "changedGt16Pct": 1.9195,
+          "oldDarkPct": 2.1763,
+          "newDarkPct": 2.0862,
+          "darkRatio": 0.9586,
+          "meanLumaOld": 249.164,
+          "meanLumaNew": 249.349,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.2061
+          },
+          "page": 18
+        },
+        {
+          "ssim": 0.992929,
+          "mae": 1.0592,
+          "psnr": 29.849,
+          "changedPct": 10.2305,
+          "changedGt16Pct": 1.7061,
+          "oldDarkPct": 3.0904,
+          "newDarkPct": 3.008,
+          "darkRatio": 0.9734,
+          "meanLumaOld": 246.167,
+          "meanLumaNew": 246.314,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.0506
+          },
+          "page": 19
+        },
+        {
+          "ssim": 0.990778,
+          "mae": 1.225,
+          "psnr": 28.718,
+          "changedPct": 3.6805,
+          "changedGt16Pct": 2.0677,
+          "oldDarkPct": 2.2636,
+          "newDarkPct": 2.1796,
+          "darkRatio": 0.9629,
+          "meanLumaOld": 248.893,
+          "meanLumaNew": 249.086,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.2294
+          },
+          "page": 20
+        },
+        {
+          "ssim": 0.987235,
+          "mae": 1.4869,
+          "psnr": 27.083,
+          "changedPct": 4.018,
+          "changedGt16Pct": 2.2651,
+          "oldDarkPct": 2.4827,
+          "newDarkPct": 2.3922,
+          "darkRatio": 0.9635,
+          "meanLumaOld": 247.975,
+          "meanLumaNew": 248.183,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.4938
+          },
+          "page": 21
+        },
+        {
+          "ssim": 0.988015,
+          "mae": 1.5761,
+          "psnr": 27.447,
+          "changedPct": 4.7529,
+          "changedGt16Pct": 2.5873,
+          "oldDarkPct": 2.8949,
+          "newDarkPct": 2.7859,
+          "darkRatio": 0.9624,
+          "meanLumaOld": 246.585,
+          "meanLumaNew": 246.841,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.579
+          },
+          "page": 22
+        },
+        {
+          "ssim": 0.988686,
+          "mae": 1.2974,
+          "psnr": 27.807,
+          "changedPct": 3.5026,
+          "changedGt16Pct": 2.0607,
+          "oldDarkPct": 2.223,
+          "newDarkPct": 2.1623,
+          "darkRatio": 0.9727,
+          "meanLumaOld": 248.834,
+          "meanLumaNew": 248.989,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.2865
+          },
+          "page": 23
+        },
+        {
+          "ssim": 0.989152,
+          "mae": 1.4793,
+          "psnr": 27.846,
+          "changedPct": 4.4514,
+          "changedGt16Pct": 2.524,
+          "oldDarkPct": 2.7149,
+          "newDarkPct": 2.6179,
+          "darkRatio": 0.9643,
+          "meanLumaOld": 247.247,
+          "meanLumaNew": 247.472,
+          "bestShiftMoveNew": {
+            "dx": 0,
+            "dy": 0,
+            "sampledMae": 1.4617
+          },
+          "page": 24
+        }
+      ],
+      "rowsNewVsScreen": [
+        {
+          "ssim": 0.994269,
+          "mae": 0.7141,
+          "psnr": 30.498,
+          "changedPct": 1.9221,
+          "changedGt16Pct": 1.1576,
+          "oldDarkPct": 1.4381,
+          "newDarkPct": 1.4333,
+          "darkRatio": 0.9967,
+          "meanLumaOld": 251.302,
+          "meanLumaNew": 251.298,
+          "page": 1,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.989985,
+          "mae": 1.3781,
+          "psnr": 28.793,
+          "changedPct": 4.2565,
+          "changedGt16Pct": 2.5536,
+          "oldDarkPct": 1.9939,
+          "newDarkPct": 1.8914,
+          "darkRatio": 0.9486,
+          "meanLumaOld": 249.857,
+          "meanLumaNew": 249.851,
+          "page": 2,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.978397,
+          "mae": 2.6095,
+          "psnr": 25.492,
+          "changedPct": 7.1267,
+          "changedGt16Pct": 4.5292,
+          "oldDarkPct": 3.4232,
+          "newDarkPct": 3.3244,
+          "darkRatio": 0.9712,
+          "meanLumaOld": 246.273,
+          "meanLumaNew": 246.271,
+          "page": 3,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.98164,
+          "mae": 2.1333,
+          "psnr": 26.33,
+          "changedPct": 6.0862,
+          "changedGt16Pct": 3.6301,
+          "oldDarkPct": 2.8058,
+          "newDarkPct": 2.6683,
+          "darkRatio": 0.951,
+          "meanLumaOld": 247.508,
+          "meanLumaNew": 247.517,
+          "page": 4,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.987966,
+          "mae": 1.3585,
+          "psnr": 28.687,
+          "changedPct": 4.3867,
+          "changedGt16Pct": 2.3989,
+          "oldDarkPct": 1.7619,
+          "newDarkPct": 1.6699,
+          "darkRatio": 0.9478,
+          "meanLumaOld": 248.929,
+          "meanLumaNew": 248.931,
+          "page": 5,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.979466,
+          "mae": 2.4338,
+          "psnr": 25.611,
+          "changedPct": 6.2512,
+          "changedGt16Pct": 4.0556,
+          "oldDarkPct": 2.9941,
+          "newDarkPct": 2.8869,
+          "darkRatio": 0.9642,
+          "meanLumaOld": 247.35,
+          "meanLumaNew": 247.348,
+          "page": 6,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.984811,
+          "mae": 1.9106,
+          "psnr": 27.107,
+          "changedPct": 5.4268,
+          "changedGt16Pct": 3.3806,
+          "oldDarkPct": 2.7525,
+          "newDarkPct": 2.6624,
+          "darkRatio": 0.9673,
+          "meanLumaOld": 247.97,
+          "meanLumaNew": 247.966,
+          "page": 7,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.983621,
+          "mae": 1.9348,
+          "psnr": 26.908,
+          "changedPct": 5.3854,
+          "changedGt16Pct": 3.3881,
+          "oldDarkPct": 2.5167,
+          "newDarkPct": 2.4029,
+          "darkRatio": 0.9548,
+          "meanLumaOld": 248.499,
+          "meanLumaNew": 248.497,
+          "page": 8,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.97087,
+          "mae": 2.9909,
+          "psnr": 24.491,
+          "changedPct": 7.2252,
+          "changedGt16Pct": 4.8326,
+          "oldDarkPct": 3.2475,
+          "newDarkPct": 3.1265,
+          "darkRatio": 0.9627,
+          "meanLumaOld": 246.692,
+          "meanLumaNew": 246.687,
+          "page": 9,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.984148,
+          "mae": 2.0606,
+          "psnr": 26.998,
+          "changedPct": 6.0661,
+          "changedGt16Pct": 3.7647,
+          "oldDarkPct": 2.8132,
+          "newDarkPct": 2.6916,
+          "darkRatio": 0.9568,
+          "meanLumaOld": 247.805,
+          "meanLumaNew": 247.8,
+          "page": 10,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.988994,
+          "mae": 1.6207,
+          "psnr": 27.656,
+          "changedPct": 4.7404,
+          "changedGt16Pct": 2.7921,
+          "oldDarkPct": 3.0488,
+          "newDarkPct": 2.9552,
+          "darkRatio": 0.9693,
+          "meanLumaOld": 247.3,
+          "meanLumaNew": 247.297,
+          "page": 11,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.983072,
+          "mae": 1.9837,
+          "psnr": 26.445,
+          "changedPct": 5.2464,
+          "changedGt16Pct": 3.1587,
+          "oldDarkPct": 2.8569,
+          "newDarkPct": 2.7591,
+          "darkRatio": 0.9658,
+          "meanLumaOld": 247.659,
+          "meanLumaNew": 247.654,
+          "page": 12,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.980966,
+          "mae": 1.9838,
+          "psnr": 26.469,
+          "changedPct": 5.7971,
+          "changedGt16Pct": 3.4144,
+          "oldDarkPct": 2.5123,
+          "newDarkPct": 2.4779,
+          "darkRatio": 0.9863,
+          "meanLumaOld": 247.731,
+          "meanLumaNew": 247.72,
+          "page": 13,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.984341,
+          "mae": 1.7441,
+          "psnr": 27.336,
+          "changedPct": 6.1295,
+          "changedGt16Pct": 2.7644,
+          "oldDarkPct": 2.2467,
+          "newDarkPct": 2.2083,
+          "darkRatio": 0.9829,
+          "meanLumaOld": 247.93,
+          "meanLumaNew": 247.934,
+          "page": 14,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.985759,
+          "mae": 1.6144,
+          "psnr": 28.121,
+          "changedPct": 6.1575,
+          "changedGt16Pct": 2.8181,
+          "oldDarkPct": 2.3431,
+          "newDarkPct": 2.2753,
+          "darkRatio": 0.9711,
+          "meanLumaOld": 247.66,
+          "meanLumaNew": 247.661,
+          "page": 15,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.986004,
+          "mae": 1.6577,
+          "psnr": 28.108,
+          "changedPct": 5.8068,
+          "changedGt16Pct": 2.9739,
+          "oldDarkPct": 2.5409,
+          "newDarkPct": 2.4595,
+          "darkRatio": 0.968,
+          "meanLumaOld": 247.704,
+          "meanLumaNew": 247.703,
+          "page": 16,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.984653,
+          "mae": 1.7441,
+          "psnr": 27.73,
+          "changedPct": 6.1759,
+          "changedGt16Pct": 2.9421,
+          "oldDarkPct": 2.4183,
+          "newDarkPct": 2.3722,
+          "darkRatio": 0.9809,
+          "meanLumaOld": 246.924,
+          "meanLumaNew": 246.912,
+          "page": 17,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.985396,
+          "mae": 1.5268,
+          "psnr": 28.102,
+          "changedPct": 4.4365,
+          "changedGt16Pct": 2.7167,
+          "oldDarkPct": 2.109,
+          "newDarkPct": 1.983,
+          "darkRatio": 0.9403,
+          "meanLumaOld": 249.346,
+          "meanLumaNew": 249.349,
+          "page": 18,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.986913,
+          "mae": 1.5447,
+          "psnr": 27.613,
+          "changedPct": 4.2219,
+          "changedGt16Pct": 2.5906,
+          "oldDarkPct": 3.0154,
+          "newDarkPct": 2.9242,
+          "darkRatio": 0.9697,
+          "meanLumaOld": 246.316,
+          "meanLumaNew": 246.314,
+          "page": 19,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.981853,
+          "mae": 1.8912,
+          "psnr": 26.885,
+          "changedPct": 4.9398,
+          "changedGt16Pct": 3.2042,
+          "oldDarkPct": 2.1673,
+          "newDarkPct": 2.0464,
+          "darkRatio": 0.9442,
+          "meanLumaOld": 249.088,
+          "meanLumaNew": 249.087,
+          "page": 20,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.984992,
+          "mae": 1.7956,
+          "psnr": 27.437,
+          "changedPct": 5.4134,
+          "changedGt16Pct": 3.1716,
+          "oldDarkPct": 2.3935,
+          "newDarkPct": 2.2536,
+          "darkRatio": 0.9416,
+          "meanLumaOld": 248.184,
+          "meanLumaNew": 248.183,
+          "page": 21,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.981866,
+          "mae": 2.1079,
+          "psnr": 26.755,
+          "changedPct": 6.6388,
+          "changedGt16Pct": 3.7098,
+          "oldDarkPct": 2.7986,
+          "newDarkPct": 2.6314,
+          "darkRatio": 0.9403,
+          "meanLumaOld": 246.84,
+          "meanLumaNew": 246.841,
+          "page": 22,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.986357,
+          "mae": 1.6334,
+          "psnr": 27.826,
+          "changedPct": 4.7188,
+          "changedGt16Pct": 2.9213,
+          "oldDarkPct": 2.125,
+          "newDarkPct": 2.022,
+          "darkRatio": 0.9516,
+          "meanLumaOld": 248.987,
+          "meanLumaNew": 248.989,
+          "page": 23,
+          "mode": "print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.979697,
+          "mae": 2.2591,
+          "psnr": 26.119,
+          "changedPct": 6.0192,
+          "changedGt16Pct": 3.8101,
+          "oldDarkPct": 2.6091,
+          "newDarkPct": 2.4693,
+          "darkRatio": 0.9464,
+          "meanLumaOld": 247.47,
+          "meanLumaNew": 247.472,
+          "page": 24,
+          "mode": "print downscaled INTER_AREA to screen size"
+        }
+      ],
+      "rowsOldVsScreen": [
+        {
+          "ssim": 0.992134,
+          "mae": 0.8732,
+          "psnr": 29.39,
+          "changedPct": 2.0066,
+          "changedGt16Pct": 1.3617,
+          "oldDarkPct": 1.4381,
+          "newDarkPct": 1.4305,
+          "darkRatio": 0.9947,
+          "meanLumaOld": 251.302,
+          "meanLumaNew": 251.282,
+          "page": 1,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.988426,
+          "mae": 1.4852,
+          "psnr": 28.449,
+          "changedPct": 4.7157,
+          "changedGt16Pct": 2.7145,
+          "oldDarkPct": 1.9939,
+          "newDarkPct": 1.9754,
+          "darkRatio": 0.9907,
+          "meanLumaOld": 249.857,
+          "meanLumaNew": 249.623,
+          "page": 2,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.972367,
+          "mae": 3.0255,
+          "psnr": 24.555,
+          "changedPct": 7.9519,
+          "changedGt16Pct": 5.0021,
+          "oldDarkPct": 3.4232,
+          "newDarkPct": 3.4511,
+          "darkRatio": 1.0081,
+          "meanLumaOld": 246.273,
+          "meanLumaNew": 246.018,
+          "page": 3,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.980858,
+          "mae": 2.2085,
+          "psnr": 26.467,
+          "changedPct": 6.6438,
+          "changedGt16Pct": 3.9205,
+          "oldDarkPct": 2.8058,
+          "newDarkPct": 2.7715,
+          "darkRatio": 0.9878,
+          "meanLumaOld": 247.508,
+          "meanLumaNew": 247.297,
+          "page": 4,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.985235,
+          "mae": 1.5441,
+          "psnr": 28.084,
+          "changedPct": 4.8752,
+          "changedGt16Pct": 2.7307,
+          "oldDarkPct": 1.7619,
+          "newDarkPct": 1.7527,
+          "darkRatio": 0.9948,
+          "meanLumaOld": 248.929,
+          "meanLumaNew": 248.772,
+          "page": 5,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.976434,
+          "mae": 2.7132,
+          "psnr": 24.975,
+          "changedPct": 6.9716,
+          "changedGt16Pct": 4.4154,
+          "oldDarkPct": 2.9941,
+          "newDarkPct": 2.9826,
+          "darkRatio": 0.9962,
+          "meanLumaOld": 247.35,
+          "meanLumaNew": 247.153,
+          "page": 6,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.981799,
+          "mae": 2.1653,
+          "psnr": 26.293,
+          "changedPct": 6.086,
+          "changedGt16Pct": 3.742,
+          "oldDarkPct": 2.7525,
+          "newDarkPct": 2.7487,
+          "darkRatio": 0.9986,
+          "meanLumaOld": 247.97,
+          "meanLumaNew": 247.78,
+          "page": 7,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.978146,
+          "mae": 2.3277,
+          "psnr": 25.621,
+          "changedPct": 5.9895,
+          "changedGt16Pct": 3.8099,
+          "oldDarkPct": 2.5167,
+          "newDarkPct": 2.4829,
+          "darkRatio": 0.9866,
+          "meanLumaOld": 248.499,
+          "meanLumaNew": 248.334,
+          "page": 8,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.968909,
+          "mae": 3.2123,
+          "psnr": 24.166,
+          "changedPct": 8.0701,
+          "changedGt16Pct": 5.2283,
+          "oldDarkPct": 3.2475,
+          "newDarkPct": 3.2479,
+          "darkRatio": 1.0001,
+          "meanLumaOld": 246.692,
+          "meanLumaNew": 246.429,
+          "page": 9,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.982129,
+          "mae": 2.2799,
+          "psnr": 26.449,
+          "changedPct": 6.7347,
+          "changedGt16Pct": 4.1493,
+          "oldDarkPct": 2.8132,
+          "newDarkPct": 2.8217,
+          "darkRatio": 1.003,
+          "meanLumaOld": 247.805,
+          "meanLumaNew": 247.508,
+          "page": 10,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.988185,
+          "mae": 1.6954,
+          "psnr": 27.611,
+          "changedPct": 5.0931,
+          "changedGt16Pct": 2.9696,
+          "oldDarkPct": 3.0488,
+          "newDarkPct": 3.0469,
+          "darkRatio": 0.9994,
+          "meanLumaOld": 247.3,
+          "meanLumaNew": 247.087,
+          "page": 11,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.978967,
+          "mae": 2.2539,
+          "psnr": 25.62,
+          "changedPct": 5.7152,
+          "changedGt16Pct": 3.434,
+          "oldDarkPct": 2.8569,
+          "newDarkPct": 2.8541,
+          "darkRatio": 0.999,
+          "meanLumaOld": 247.659,
+          "meanLumaNew": 247.467,
+          "page": 12,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.975792,
+          "mae": 2.2962,
+          "psnr": 25.747,
+          "changedPct": 6.4268,
+          "changedGt16Pct": 3.819,
+          "oldDarkPct": 2.5123,
+          "newDarkPct": 2.5543,
+          "darkRatio": 1.0167,
+          "meanLumaOld": 247.731,
+          "meanLumaNew": 247.493,
+          "page": 13,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.98061,
+          "mae": 1.9716,
+          "psnr": 26.699,
+          "changedPct": 6.5848,
+          "changedGt16Pct": 3.1814,
+          "oldDarkPct": 2.2467,
+          "newDarkPct": 2.2654,
+          "darkRatio": 1.0083,
+          "meanLumaOld": 247.93,
+          "meanLumaNew": 247.717,
+          "page": 14,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.980332,
+          "mae": 1.9729,
+          "psnr": 26.851,
+          "changedPct": 6.5892,
+          "changedGt16Pct": 3.2658,
+          "oldDarkPct": 2.3431,
+          "newDarkPct": 2.3645,
+          "darkRatio": 1.0091,
+          "meanLumaOld": 247.66,
+          "meanLumaNew": 247.425,
+          "page": 15,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.981918,
+          "mae": 1.9613,
+          "psnr": 27.169,
+          "changedPct": 6.3176,
+          "changedGt16Pct": 3.5065,
+          "oldDarkPct": 2.5409,
+          "newDarkPct": 2.578,
+          "darkRatio": 1.0146,
+          "meanLumaOld": 247.704,
+          "meanLumaNew": 247.453,
+          "page": 16,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.982124,
+          "mae": 1.9198,
+          "psnr": 27.189,
+          "changedPct": 7.2116,
+          "changedGt16Pct": 3.2845,
+          "oldDarkPct": 2.4183,
+          "newDarkPct": 2.4423,
+          "darkRatio": 1.0099,
+          "meanLumaOld": 246.924,
+          "meanLumaNew": 246.678,
+          "page": 17,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.981467,
+          "mae": 1.7736,
+          "psnr": 27.089,
+          "changedPct": 4.838,
+          "changedGt16Pct": 3.0245,
+          "oldDarkPct": 2.109,
+          "newDarkPct": 2.0791,
+          "darkRatio": 0.9858,
+          "meanLumaOld": 249.346,
+          "meanLumaNew": 249.164,
+          "page": 18,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.984524,
+          "mae": 1.8291,
+          "psnr": 26.894,
+          "changedPct": 11.7256,
+          "changedGt16Pct": 2.8784,
+          "oldDarkPct": 3.0154,
+          "newDarkPct": 3.0176,
+          "darkRatio": 1.0007,
+          "meanLumaOld": 246.316,
+          "meanLumaNew": 246.167,
+          "page": 19,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.979831,
+          "mae": 2.0373,
+          "psnr": 26.388,
+          "changedPct": 5.4127,
+          "changedGt16Pct": 3.3737,
+          "oldDarkPct": 2.1673,
+          "newDarkPct": 2.1316,
+          "darkRatio": 0.9835,
+          "meanLumaOld": 249.088,
+          "meanLumaNew": 248.893,
+          "page": 20,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.980041,
+          "mae": 2.1445,
+          "psnr": 26.271,
+          "changedPct": 5.9829,
+          "changedGt16Pct": 3.5502,
+          "oldDarkPct": 2.3935,
+          "newDarkPct": 2.3746,
+          "darkRatio": 0.9921,
+          "meanLumaOld": 248.184,
+          "meanLumaNew": 247.975,
+          "page": 21,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.979286,
+          "mae": 2.3445,
+          "psnr": 26.221,
+          "changedPct": 7.1185,
+          "changedGt16Pct": 4.0739,
+          "oldDarkPct": 2.7986,
+          "newDarkPct": 2.7735,
+          "darkRatio": 0.9911,
+          "meanLumaOld": 246.84,
+          "meanLumaNew": 246.585,
+          "page": 22,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.982356,
+          "mae": 1.9212,
+          "psnr": 26.768,
+          "changedPct": 5.2231,
+          "changedGt16Pct": 3.2774,
+          "oldDarkPct": 2.125,
+          "newDarkPct": 2.1381,
+          "darkRatio": 1.0062,
+          "meanLumaOld": 248.987,
+          "meanLumaNew": 248.834,
+          "page": 23,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        },
+        {
+          "ssim": 0.975609,
+          "mae": 2.5096,
+          "psnr": 25.467,
+          "changedPct": 6.5663,
+          "changedGt16Pct": 4.2173,
+          "oldDarkPct": 2.6091,
+          "newDarkPct": 2.5792,
+          "darkRatio": 0.9885,
+          "meanLumaOld": 247.47,
+          "meanLumaNew": 247.247,
+          "page": 24,
+          "mode": "old print downscaled INTER_AREA to screen size"
+        }
+      ]
+    }
+  },
+  "worstOldVsNew": [
+    {
+      "ssim": 0.970532,
+      "scenario": "docx5-all",
+      "page": 2,
+      "mae": 2.2792
+    },
+    {
+      "ssim": 0.970532,
+      "scenario": "docx5-range",
+      "page": 2,
+      "mae": 2.2792
+    },
+    {
+      "ssim": 0.97499,
+      "scenario": "docx5-all",
+      "page": 4,
+      "mae": 1.8147
+    },
+    {
+      "ssim": 0.97644,
+      "scenario": "docx5-all",
+      "page": 3,
+      "mae": 1.9046
+    },
+    {
+      "ssim": 0.97644,
+      "scenario": "docx5-range",
+      "page": 3,
+      "mae": 1.9046
+    },
+    {
+      "ssim": 0.980414,
+      "scenario": "docx5-all",
+      "page": 5,
+      "mae": 1.6286
+    },
+    {
+      "ssim": 0.980414,
+      "scenario": "docx5-range",
+      "page": 5,
+      "mae": 1.6286
+    },
+    {
+      "ssim": 0.981101,
+      "scenario": "pdf24-all",
+      "page": 3,
+      "mae": 2.2068
+    },
+    {
+      "ssim": 0.985056,
+      "scenario": "pdf5-all",
+      "page": 4,
+      "mae": 1.1512
+    },
+    {
+      "ssim": 0.987235,
+      "scenario": "pdf24-all",
+      "page": 21,
+      "mae": 1.4869
+    }
+  ],
+  "method": {
+    "script": "fidelity-audit.py",
+    "ssim": "8-bit luma (cv2 RGB2GRAY), cv2.GaussianBlur sigma=1.5, k1=.01,k2=.03, standard SSIM map mean; not skimage",
+    "screen": "candidate DocSession.renderPagePng at 100% default zoom pixel width for DOCX; candidate getPdfImageData (existing fitz screen image) for PDF; compare after cv2.resize INTER_AREA print to screen size",
+    "note": "old=baseline 300dpi PNGs; new=optimized 300dpi PNGs; both from recovered baseline / optimized official bench rep1 (deterministic checked across all reps)"
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "schema": "perf-print-audit/edit-audit/v1",
+  "finishedAt": "2027-01-01T08:42:50.861Z",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\zhixu",
+  "initMs": 2960.354,
+  "rev0": 0,
+  "rev1": 1,
+  "revUndo": 0,
+  "revRedo": 0,
+  "meta0": {
+    "pageCount": 5,
+    "pageSizesPx": [
+      {
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      {
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      {
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      {
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      {
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      }
+    ],
+    "missingFonts": [
+      "Courier"
+    ]
+  },
+  "meta1": {
+    "pageCount": 5,
+    "pageSizesPx": [
+      {
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      {
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      {
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      {
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      {
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      }
+    ],
+    "missingFonts": [
+      "Courier"
+    ]
+  },
+  "snap0Sha": "2b4663ae9bace3ae86d2f128c5ac8703e9b411148eece4c97e0a246bbb13b32b",
+  "snapAfterSha": "f41c0eca47788fea70c9799ac0ea533ceaa7cb1e4b5838081fc969a0267e9224",
+  "snapChanged": true,
+  "snapAfterSame": false,
+  "editedMeta": {
+    "revision": 1,
+    "hasDocxPdf": true,
+    "docxPdfRevision": 0,
+    "pageCount": 5,
+    "cacheSize": 10,
+    "docxPdfExists": true
+  },
+  "cachesAfterUndo": {
+    "printPageCache": 0,
+    "editorPageCache": 0,
+    "pageRenderCache": 0,
+    "docxPdf": false
+  },
+  "cachesAfterRedo": {
+    "printPageCache": 0,
+    "editorPageCache": 0,
+    "pageRenderCache": 0,
+    "docxPdf": false
+  },
+  "prints": {
+    "base": {
+      "label": "original",
+      "dir": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\original",
+      "ms": 180.593,
+      "files": [
+        {
+          "page": 1,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\original\\docx-page-1.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 382507,
+          "sha256": "7fdd5892d531a13f73711899b3712cf3e0d17dad5d74134acf63684a8eb6e4b9"
+        },
+        {
+          "page": 2,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\original\\docx-page-2.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 654956,
+          "sha256": "cfe00001a18c5e9249e6f63a97a1588827b391603391181fd6b7546f6d0acae8"
+        },
+        {
+          "page": 3,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\original\\docx-page-3.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 598436,
+          "sha256": "a7c2a31952fb0bb6717b597b8ee1576fdeebc09f86c9baf50d25561cf4e10cbc"
+        },
+        {
+          "page": 4,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\original\\docx-page-4.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 813417,
+          "sha256": "c0a797773fc87c085111d4c817ba0cc4c7dfb2fe2f1a9bece5730d36c546d269"
+        },
+        {
+          "page": 5,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\original\\docx-page-5.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 516722,
+          "sha256": "d42a3cd6f3c8c4572a177183c312df45cd8007c9f7671977dd15ec613b21cd83"
+        }
+      ]
+    },
+    "edited": {
+      "label": "edited-bold",
+      "dir": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\edited-bold",
+      "ms": 2429.904,
+      "files": [
+        {
+          "page": 1,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\edited-bold\\docx-page-1.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 388761,
+          "sha256": "8b197289ef9d29924f934339b57298a18151fdff55f515fd524ca43cafc82a8a"
+        },
+        {
+          "page": 2,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\edited-bold\\docx-page-2.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 695651,
+          "sha256": "3e31e4d4e4c9bfe1629edb74698b91bf5252d954f1157434d88b607fa83586aa"
+        },
+        {
+          "page": 3,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\edited-bold\\docx-page-3.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 627412,
+          "sha256": "fd178ef4fe4bacec16f06807667ea95f42e1b7e0cac79e77e4ed5c434ee315c7"
+        },
+        {
+          "page": 4,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\edited-bold\\docx-page-4.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 850378,
+          "sha256": "166b3c8b608c4a31ef88c479b53de6e1035c5fd51cd70d5d802b8eba8401b32e"
+        },
+        {
+          "page": 5,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\edited-bold\\docx-page-5.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 532333,
+          "sha256": "8fbb595b9e84f7147702a0bed38c741d39e5c3ce419a974ffcf7f1f686401179"
+        }
+      ]
+    },
+    "undone": {
+      "label": "after-undo",
+      "dir": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\after-undo",
+      "ms": 2195.131,
+      "files": [
+        {
+          "page": 1,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\after-undo\\docx-page-1.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 382507,
+          "sha256": "7fdd5892d531a13f73711899b3712cf3e0d17dad5d74134acf63684a8eb6e4b9"
+        },
+        {
+          "page": 2,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\after-undo\\docx-page-2.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 654956,
+          "sha256": "cfe00001a18c5e9249e6f63a97a1588827b391603391181fd6b7546f6d0acae8"
+        },
+        {
+          "page": 3,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\after-undo\\docx-page-3.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 598436,
+          "sha256": "a7c2a31952fb0bb6717b597b8ee1576fdeebc09f86c9baf50d25561cf4e10cbc"
+        },
+        {
+          "page": 4,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\after-undo\\docx-page-4.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 813417,
+          "sha256": "c0a797773fc87c085111d4c817ba0cc4c7dfb2fe2f1a9bece5730d36c546d269"
+        },
+        {
+          "page": 5,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\after-undo\\docx-page-5.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 516722,
+          "sha256": "d42a3cd6f3c8c4572a177183c312df45cd8007c9f7671977dd15ec613b21cd83"
+        }
+      ]
+    },
+    "redone": {
+      "label": "after-redo",
+      "dir": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\after-redo",
+      "ms": 1883.877,
+      "files": [
+        {
+          "page": 1,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\after-redo\\docx-page-1.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 388761,
+          "sha256": "8b197289ef9d29924f934339b57298a18151fdff55f515fd524ca43cafc82a8a"
+        },
+        {
+          "page": 2,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\after-redo\\docx-page-2.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 695651,
+          "sha256": "3e31e4d4e4c9bfe1629edb74698b91bf5252d954f1157434d88b607fa83586aa"
+        },
+        {
+          "page": 3,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\after-redo\\docx-page-3.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 627412,
+          "sha256": "fd178ef4fe4bacec16f06807667ea95f42e1b7e0cac79e77e4ed5c434ee315c7"
+        },
+        {
+          "page": 4,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\after-redo\\docx-page-4.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 850378,
+          "sha256": "166b3c8b608c4a31ef88c479b53de6e1035c5fd51cd70d5d802b8eba8401b32e"
+        },
+        {
+          "page": 5,
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-print-audit\\print-images\\edit-audit\\after-redo\\docx-page-5.png",
+          "width": 2480,
+          "height": 3508,
+          "pngWidth": 2480,
+          "pngHeight": 3507,
+          "bytes": 532333,
+          "sha256": "8fbb595b9e84f7147702a0bed38c741d39e5c3ce419a974ffcf7f1f686401179"
+        }
+      ]
+    }
+  },
+  "checks": {
+    "editedDiffersFromBasePageCount": 5,
+    "undoEqualsBasePageCount": true,
+    "undoDiffersBasePageList": [],
+    "redoEqualsEditedPageCount": true,
+    "redoDiffersEdited": [],
+    "undoEqualsBase": true,
+    "redoEqualsEdited": true,
+    "cacheClearedAfterUndo": true
+  }
+}

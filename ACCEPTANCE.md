@@ -361,3 +361,26 @@
   - 旧 900×600 的限制已去除；应用现在能拖到 Windows 自身允许的最小外框约237×39（inner约120×63）。
 - 说明/限制：应用不再设置人为最小窗口尺寸；绝对“任意”仍受 Windows 的最小窗口尺寸和当前显示器工作区限制。缩到300×200这样极小时，多行顶栏/格式栏把文档区域挤为0高；只是能继续缩放，不是仍然可读。顶部居中文件名只在width>880时显示，窄窗下由标签栏显示文件名及未保存点。文档页面缩放(§26)保持不变。
 - 证据：docs/screenshots/60-window-500x400-welcome.png、61-window-500x400-document.png、62-window-300x200.png。
+
+
+## 28. 打印准备（生成 300dpi 打印位图）提速 ≥3×（2027-01-01）
+
+- **用户要求（m04222/m04227）**：再优化“生成打印任务”的速度至少 3 倍，并明确要求用子智能体。**m04311 约束**：只测“建立打印任务”，绝不能真的向打印机提交测试页。本轮所有程序化场景止于 DocSession.preparePrintImages 的 Promise 返回；未调 printStart/printPass/ZhixuPrint 或任何打印机 API，也没向 HP 队列提交作业。
+- **流程**：在分支 perf/print-speed-3x（tag print-speed-baseline-e1c1709）上由 perf-optimizer 实现，perf-auditor 独立审计后 PASS；已 ff 合并到 main。候选 commit 27cc1c8；审计 REPORT 全文见 [docs/PRINT-PERFORMANCE.md](PRINT-PERFORMANCE.md)，原始结果在 docs/perf-print-evidence/。
+- **改动面**：仅 src/lib/doc-service.js（+128）和 tests/perf/print-bench.mjs（新增）。preparePrintImages 在 fitz 加速器可用时走新快路径：PDF 直接用 PyMuPDF 300dpi 批量渲染；DOCX 用当前版本的有效 docxPdf（未编辑）或 editor.exportSnapshot→converter.convert→fitz 300dpi；旧 preparePrintImagesLegacy 仍在任何异常时自动回退；新增 printPageCache（key 含 revision，上限 24 项/96MB，reopenDocxBytes 清空）。main.js、duplex-plan.js、print-service.js 未改。
+- **冷启动计时（新 Node 子进程+新 DocSession，n=3 中位，ms；只到 preparePrintImages 返回）**：
+
+| 场景 | 初跑冻结基线 | 候选 27cc1c8 | 对初跑倍率 | 恢复重跑基线→候选 |
+|---|---:|---:|---:|---:|
+| docx5-all | 46349.081 | 157.207 | 294.83× | 46119.795→157.207 = 293.37× |
+| docx5-range (1-3,5) | 36564.174 | 89.873 | 406.84× | 36690.322→89.873 = 408.25× |
+| pdf5-all | 4984.754 | 115.181 | 43.28× | 4726.791→115.181 = 41.04× |
+| pdf5-range (1-3,5) | 5385.316 | 85.197 | 63.21× | 3946.441→85.197 = 46.32× |
+| pdf24-all | 22645.004 | 633.647 | 35.74× | 20691.326→633.647 = 32.65× |
+
+  **5/5 场景通过 ≥3×**；等权中位和 115928.329→1081.105ms = 107.23×（恢复基线 103.76×）。连“最小 baseline rep ÷ 最大 candidate rep”的保守比也都 30× 以上。allValid=true，30/30 次调用、252 张 300dpi PNG、3 reps×cold/warm 哈希一致。
+- **warm 不能算提速**：同 session 第二次调用时，DOCX warm 是 17.179→21.747ms（0.79×）、16.166→19.182ms（0.84×）——基线 editorPageCache 已命中，候选反而略慢；PDF warm 仍 36–61×。本轮 PASS 只按约定 cold 主判据，不把 warm DOCX 写成加速。
+- **保真（审计独立复算）**：300dpi 尺寸不变：DOCX 实际 2480×3507（返回声明 2480×3508，原基线已有此差）、PDF 2481×3508；页数/页序/252 张 PNG 都正确。旧 300dpi vs 新：DOCX SSIM 平均 .97893/最差 .97053，PDF 平均 .99322/最差 .98506；DOCX 五页均整体左移 1px（平移对齐后 SSIM .9846–.9980），差异集中在字缘抗锯齿/字重微小变化；无缺行、未降 DPI。新打印图与当前 MuPDF 屏幕预览更像：docx5-all old→screen .98056 → new→screen .99222；pdf24-all .98073→.98400。审计判“可接受”，但明确不是逐像素相同，也未做 OCR。比较图：docs/perf-print-evidence/fidelity-docx-page2-old-vs-new-crop.png、fidelity-docx-page4-old-vs-new-crop.png 及 ×4 diff。
+- **回退/编辑/回归**：ZHIXU_DISABLE_FITZ=1（5 场景）、fitz 模块为 null（2 场景）、运行期注入 fitz.render 失败（2 场景）均成功回退旧路径，allValid 且页 SHA 与基线一致（1 rep smoke）。SelectAll+Bold 后打印 modified 全≠原、undo 全==原、redo==modified，三类缓存正确失效。页序/duplex 规划与基线一致（252/252 page 匹配，含 backPlan [0,4,2] 等）。真 Electron UI 回归候选与 e1c 基线均 60 PASS/2 FAIL/62，失败同名同因（基线早已有的 undo/redo 严格 HTML 字符串差异，textMatches=true），console errors 0。未重新真的打印（遵用户 m04311）。
+- **审计侧事故披露**：16:21 审计的 print-bench.js 无 --help 分支，误用 --help 跑了默认 baseline，覆盖了初跑 baseline.json/print-images/logs。初跑中位数已保存在 BASELINE.md §5；没有伪造旧 JSON；随后从 git archive e1c1709 的冷源重跑恢复 baseline.json（与初跑值略有差异，单独列出为“恢复重跑基线”），两套基线结论一致。详见 docs/PRINT-PERFORMANCE.md §6 与 docs/perf-print-evidence/BASELINE.md §9。
+- **限制**：仅测给定 5 页/24 页样张与 5 场景；未覆盖其他字体/版式/异常磁盘和内存条件；保真为全页统计+最差两页目视，未 OCR；未进行实机打印复测（用户要求不真打）；warm DOCX 不快。
