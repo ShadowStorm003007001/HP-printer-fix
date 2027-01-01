@@ -429,13 +429,15 @@ class DocSession {
     this.notifyPageReady(pageNumber);
   }
 
-  // PDF 流式预览：第 1 页已在 initPdfFast 内单独渲染（首屏快）；其余页一次交给
-  // fitz worker 池并行渲染（与 baseline 相同的单次 fitz.render），避免人为切成小批次
-  // 带来的多次往返和尾批空档。超大文档仍按 64 页一批，保持有界、可被 close 中断。
-  // 每完成一页只唤醒等待该页的调用方；预取失败则整文档回退标准转换器。
+  // PDF 流式预览：第 1 页已在 initPdfFast 内单独渲染（首屏快）；其余页分小批交给
+  // fitz worker 池：每批至多 min(4, ceil(剩余/4)) 页，让已就绪页的取图/解码与后续
+  // 批的渲染重叠（一整批一次交付会让 24 页取图串行压在最后，allLoaded 变慢）。
+  // 分批也保持有界、可被 close 中断。每完成一页只唤醒等待该页的调用方；
+  // 预取失败则整文档回退标准转换器。
   startPdfPrefetch(fitz, info) {
     const total = info.pageCount;
-    const PREFETCH_BATCH = 64;
+    const workers = Math.max(1, Math.min(8, Number(fitz.workers) || 2));
+    const chunk = Math.max(workers, Math.min(4, Math.ceil(Math.max(0, total - 1) / 4)));
     const ready = this.pdfPageReady;
     const dir = this.pdfDir;
     const run = async () => {
@@ -443,7 +445,7 @@ class DocSession {
       while (next < total) {
         if (this.closed) return;
         const start = next;
-        next = Math.min(total, next + PREFETCH_BATCH);
+        next = Math.min(total, next + chunk);
         const jobs = [];
         for (let i = start; i < next; i++) {
           jobs.push({ path: this.path, page: i, out: path.join(dir, 'page-' + String(i + 1).padStart(4, '0') + '.png'), dpi: 200 });
@@ -645,14 +647,15 @@ class DocSession {
     const run = async () => {
       if (this.closed) return;
       if (!this.docxPngDir) { this.docxPngDir = makeTempName('zhixu-docx-display'); await fsp.mkdir(this.docxPngDir, { recursive: true }); }
-      // 第 1 页单独先渲染（首屏快）；其余页一次交给 worker 池（与 baseline 相同），
-      // 不再每轮只取 workers 页/4 批——那会多出多次往返与尾批空档。超大文档按 64 页一批。
-      const PREFETCH_BATCH = 64;
+      // 第 1 页单独先渲染（首屏快）；其余页与 PDF 一样分小批（chunked）交给 worker 池，
+      // 让已就绪页的取图与后续批的渲染重叠，避免最后一整批才交付导致的 allLoaded 回退。
+      const workers = Math.max(1, Math.min(8, Number(this.fitz.workers) || 2));
+      const chunk = Math.max(workers, Math.min(4, Math.ceil(Math.max(0, jobs.length - 1) / 4)));
       let next = 0;
       let cached = 0;
       while (next < jobs.length) {
         if (this.closed || !this.editor || this.editor.revision !== rev || !this.docxPdf || this.docxPdf.path !== pdfPath) return;
-        const take = next === 0 ? 1 : Math.min(PREFETCH_BATCH, jobs.length - next);
+        const take = next === 0 ? 1 : Math.min(chunk, jobs.length - next);
         const batch = jobs.slice(next, next + take);
         next += take;
         let results;
