@@ -556,11 +556,15 @@ function startAllPagesLoad() {
   return (async () => {
     let ok = true;
     try {
-      for (let i = 0; i < list.length; i++) {
-        if (token !== pageLoadToken || list !== pageEls) return false;
-        if (!appState || appState.version !== epoch) return false;
-        if (!(await ensurePage(i))) ok = false;
-      }
+      // 全页并行请求：主进程的页面位图已经预渲染/预热，逐页 await 只会把 IPC、
+      // base64 传输与 <img> 解码串行化。每个页面的 requestId/epoch 校验仍在，
+      // 换文档或缩放换代时旧响应会被丢弃。
+      const results = await Promise.all(list.map((po) => {
+        if (token !== pageLoadToken || list !== pageEls) return Promise.resolve(false);
+        if (!appState || appState.version !== epoch) return Promise.resolve(false);
+        return ensurePage(po.index);
+      }));
+      ok = results.every(Boolean);
     } finally {
       if (token === pageLoadToken) {
         if (pageLoadBusyTabId === tabId) pageLoadBusyTabId = null;

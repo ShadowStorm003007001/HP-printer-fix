@@ -69,6 +69,20 @@ function parseRectangles(text) {
   return out;
 }
 
+
+// 延迟编辑器代理：打开完成前 revision=0（与全新编辑器一致）、missingFonts=[]；
+// 其它任何方法调用都等 openDocument 完成后转发给真实编辑器（透明 Promise 语义）。
+function makeDeferredEditor(holder, promise) {
+  return new Proxy({}, {
+    get(_t, prop) {
+      if (prop === 'revision') return holder.ed ? holder.ed.revision : 0;
+      if (prop === 'missingFonts') return holder.ed ? (holder.ed.missingFonts || []) : [];
+      if (prop === 'then' || typeof prop === 'symbol') return undefined;
+      return (...args) => promise.then((ed) => ed[prop](...args));
+    },
+  });
+}
+
 function makeTempName(prefix) {
   return path.join(os.tmpdir(), prefix + '-' + Date.now() + '-' + crypto.randomBytes(4).toString('hex'));
 }
@@ -166,11 +180,12 @@ class DocSession {
     await this.applyViewport();
   }
 
-  // 快速路径：编辑器（用于编辑/撤销/打印）与 Writer→PDF 转换并行启动；
-  // 屏幕位图改由 PyMuPDF 直接从转换出的 PDF 快照渲染。若转换失败则保留
-  // 编辑器并回退到原来的 editor.render 位图路径（本会话功能不受影响）。
+  // 快速路径：先只做 Writer→PDF 转换（不再与编辑器打开争 CPU），随即用 PyMuPDF 直接
+  // 从转换出的 PDF 快照渲染屏幕位图，并把文档元数据立刻返回给渲染器。Writer 编辑器
+  // （编辑/撤销/打印要用）继续在后台打开：this.editor 是一个延迟代理，任何编辑器调用都会
+  // 排到打开完成之后，因此主进程/渲染器无需改动。转换失败则回退原来的 editor.render 路径。
   async initDocxFast(fitz) {
-    trace('initDocxFast start');
+    trace('initDocxFast start (deferred editor)');
     const kit = await getKit();
     trace('kit loaded');
     const bytes = await fsp.readFile(this.path);
@@ -178,7 +193,45 @@ class DocSession {
     const converter = await this.ensureConverter();
     trace('converter ready');
     const pdfPath = makeTempName('zhixu-docx-pdf') + '.pdf';
-    const editorP = kit.openDocument({
+    trace('start convert (editor deferred)');
+    let converted = false;
+    try { await converter.convert({ inputPath: this.path, outputPath: pdfPath }); converted = true; }
+    catch (e) { console.error('[HP printer fix] DOCX→PDF 转换失败，本会话回退编辑器位图：', e && e.message ? e.message : e); }
+    trace('convert awaited, converted=' + converted);
+    if (converted) {
+      try {
+        const pinfo = await fitz.info(pdfPath);
+        if (pinfo.pageCount > 0 && pinfo.pages && pinfo.pages.length === pinfo.pageCount) {
+          // 页面几何先取自 PDF（与编辑器 getInfo().rectangles 的宽高逐位一致，见 perf 文档）；
+          // 编辑器稍后打开时再用它自己的 rectangles 覆盖 x/y 偏移并核对页数。
+          this.pages = pinfo.pages.map((p) => ({
+            x: 0, y: 0,
+            width: Math.round(p.width * 96 / 72 * 15),
+            height: Math.round(p.height * 96 / 72 * 15),
+          }));
+          this.docxPdf = { path: pdfPath, pageCount: pinfo.pageCount, pages: pinfo.pages };
+          this.docxPdfRevision = 0;
+          this.startDeferredEditor(kit, bytes);
+          this.startDocxPrefetch();
+          trace('docx fast path ready pages=' + pinfo.pageCount);
+          return;
+        }
+        console.error('[HP printer fix] DOCX→PDF 页数为空，回退编辑器位图：', pinfo.pageCount);
+      } catch (e) {
+        console.error('[HP printer fix] 读取 DOCX→PDF 页信息失败：', e && e.message ? e.message : e);
+      }
+      try { await fsp.rm(pdfPath, { force: true }); } catch {}
+    } else {
+      try { await fsp.rm(pdfPath, { force: true }); } catch {}
+    }
+    await this.initDocxStandard();
+  }
+
+  // 后台打开 Writer 编辑器；this.editor 先替换为延迟代理。打开完成后核对页面几何，
+  // 并把 getInfo 的 x/y 偏移（编辑器画布坐标）写回 this.pages；页数/版本不符则丢弃
+  // PDF 快照并回退到 editor.render 位图，绝不显示错版。
+  startDeferredEditor(kit, bytes) {
+    const openP = kit.openDocument({
       bytes,
       format: 'docx',
       writable: true,
@@ -190,42 +243,42 @@ class DocSession {
         maxOutputBytes: 512 * 1024 * 1024,
       },
     });
-    const convP = converter.convert({ inputPath: this.path, outputPath: pdfPath }).then(() => true, (e) => {
-      console.error('[HP printer fix] DOCX→PDF 转换失败，本会话回退编辑器位图：', e && e.message ? e.message : e);
-      return false;
-    });
-    trace('started editor+convert');
-    let editor;
-    try { editor = await editorP; }
-    catch (e) { convP.then(() => fsp.rm(pdfPath, { force: true })).catch(() => {}); throw e; }
-    this.editor = editor;
-    trace('editor opened');
-    this.info = await this.editor.getInfo();
-    this.pages = parseRectangles(this.info.rectangles);
-    if (!this.pages.length) throw new Error('文档没有可显示的页面。');
-    this.missingFonts = Array.from(this.editor.missingFonts || []);
-    await this.applyViewport();
-    trace('viewport applied, awaiting convert');
-
-    const converted = await convP;
-    trace('convert awaited, converted=' + converted);
-    if (converted) {
+    const holder = { ed: null };
+    this._editorHolder = holder;
+    this.editor = makeDeferredEditor(holder, openP);
+    this._editorReady = openP.then(async (ed) => {
+      holder.ed = ed;
+      if (this.closed) { try { await ed.close(); } catch {} return null; }
       try {
-        const pinfo = await fitz.info(pdfPath);
-        if (pinfo.pageCount === this.pages.length) {
-          this.docxPdf = { path: pdfPath, pageCount: pinfo.pageCount, pages: pinfo.pages };
-          this.docxPdfRevision = this.editor.revision;
-          trace('docx fast path ready pages=' + pinfo.pageCount);
-          this.startDocxPrefetch();
-          return;
+        const info = await ed.getInfo();
+        const rects = parseRectangles(info.rectangles);
+        if (rects.length && rects.length === this.pages.length) {
+          this.info = info;
+          this.pages = rects;
+          this.missingFonts = Array.from(ed.missingFonts || []);
+          await ed.setViewport({
+            x: 0, y: 0,
+            width: Math.max(1, Math.round(info.width || 1)),
+            height: Math.max(1, Math.round(info.height || 1)),
+            pixelSize: 96,
+            twipSize: 1440,
+          });
+          if (ed.revision !== this.docxPdfRevision) await this.dropDocxPdf();
+          trace('deferred editor ready rev=' + ed.revision + ' pages=' + rects.length);
+        } else {
+          console.error('[HP printer fix] 延迟编辑器页数与 PDF 不一致，回退编辑器位图：', rects.length, this.pages.length);
+          await this.dropDocxPdf();
         }
-        console.error('[HP printer fix] DOCX→PDF 页数与编辑器不一致，回退编辑器位图：', pinfo.pageCount, this.pages.length);
       } catch (e) {
-        console.error('[HP printer fix] 读取 DOCX→PDF 页信息失败：', e && e.message ? e.message : e);
+        console.error('[HP printer fix] 延迟编辑器打开后初始化失败，回退编辑器位图：', e && e.message ? e.message : e);
+        await this.dropDocxPdf();
       }
-    }
-    // 转换失败或页数不一致时也要清理临时 PDF（避免 .runtime-temp 残留）。
-    try { await fsp.rm(pdfPath, { force: true }); } catch {}
+      return ed;
+    }).catch((e) => {
+      console.error('[HP printer fix] 延迟打开编辑器失败：', e && e.stack ? e.stack : e);
+      return null;
+    });
+    this._editorReady.catch(() => {});
   }
 
   async discardDocxAccel() {
