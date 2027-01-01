@@ -226,27 +226,47 @@ async function openPath(filePath) {
   const p = path.resolve(String(filePath || ''));
   const ext = path.extname(p).toLowerCase();
   if (ext !== '.docx' && ext !== '.pdf') throw new Error('只支持打开 .docx 和 .pdf 文件。');
+  // 切换活动 tab 会替换全局 session/snap。必须在作业队列中执行，避免排队中的编辑/保存
+  // 在 await 之后把结果写到另一份文档的 snap 上（跨标签状态腐败）。
   const existing = docs.find(t => t.session.path.toLowerCase() === p.toLowerCase());
   if (existing) {
-    if (existing.id !== activeTabId) activateTabRecord(existing);
-    return stateReply({ reused: true });
+    return await enqueue(() => {
+      if (printInProgress) throw new Error('正在打印，完成或取消当前打印后再打开别的文档。');
+      const again = docs.find(t => t.session.path.toLowerCase() === p.toLowerCase());
+      if (!again) throw new Error('该文档标签页已关闭，请重新打开。');
+      if (again.id !== activeTabId) activateTabRecord(again);
+      return stateReply({ reused: true });
+    });
   }
   const candidate = new DocSession(p, ext === '.docx' ? 'docx' : 'pdf');
   // 延迟打开编辑器就绪后 missingFonts 才确定：若它仍是当前文档，推一条通知让渲染器刷新 state。
   candidate.onMetaUpdated = () => {
     if (session === candidate && win && !win.isDestroyed()) win.webContents.send('doc:meta-updated');
   };
-  await candidate.init();
-  // 后台打开期间用户可能已开始打印；此时不要让新文档顶掉当前打印文档。
-  if (printInProgress) {
-    try { await candidate.close(); } catch {}
-    throw new Error('正在打印，完成或取消当前打印后再打开别的文档。');
+  // 后台初始化保持队列外（不阻塞当前文档），真正的切换/入列必须进入队列内串行提交。
+  try { await candidate.init(); }
+  catch (e) { try { await candidate.close(); } catch {} throw e; }
+  let committed = false;
+  try {
+    return await enqueue(async () => {
+      if (printInProgress) throw new Error('正在打印，完成或取消当前打印后再打开别的文档。');
+      const again = docs.find(t => t.session.path.toLowerCase() === p.toLowerCase());
+      if (again) {
+        try { await candidate.close(); } catch {}
+        if (again.id !== activeTabId) activateTabRecord(again);
+        return stateReply({ reused: true });
+      }
+      // 多文档：新文件成为新标签页，已打开文档（包括未保存的）保持不动。
+      const tab = { id: 'tab-' + (++tabSeq), session: candidate, snap: makeSnapState(), needsReset: false };
+      docs.push(tab);
+      activateTabRecord(tab);
+      committed = true;
+      return stateReply({ reused: false });
+    });
+  } catch (e) {
+    if (!committed) { try { await candidate.close(); } catch {} }
+    throw e;
   }
-  // 多文档：新文件成为新标签页，已打开文档（包括未保存的）保持不动。
-  const tab = { id: 'tab-' + (++tabSeq), session: candidate, snap: makeSnapState(), needsReset: false };
-  docs.push(tab);
-  activateTabRecord(tab);
-  return stateReply({ reused: false });
 }
 
 async function switchDocTab(tabId) {
@@ -277,18 +297,26 @@ async function closeDocTab(tabId, force) {
 async function undo() {
   assertEditable();
   if (!snap.undo.length) return stateReply();
-  const prev = snap.undo.pop();
-  snap.redo.push(snap.current);
-  await reopenFromSnapshot(prev);
+  // 先成功重开快照，再改撤销栈：若重开失败，栈仍保持原样（并尝试恢复当前文档），
+  // 不会出现“栈已弹出但 editor 为 null”的不可恢复状态。
+  const prev = snap.undo[snap.undo.length - 1];
+  const before = snap.current;
+  try { await reopenFromSnapshot(prev); }
+  catch (e) { try { await session.reopenDocxBytes(before); } catch {} throw e; }
+  snap.undo.pop();
+  snap.redo.push(before);
   snap.current = prev;
   return stateReply({ selection: await getSelectionData() });
 }
 async function redo() {
   assertEditable();
   if (!snap.redo.length) return stateReply();
-  const next = snap.redo.pop();
-  snap.undo.push(snap.current);
-  await reopenFromSnapshot(next);
+  const next = snap.redo[snap.redo.length - 1];
+  const before = snap.current;
+  try { await reopenFromSnapshot(next); }
+  catch (e) { try { await session.reopenDocxBytes(before); } catch {} throw e; }
+  snap.redo.pop();
+  snap.undo.push(before);
   snap.current = next;
   return stateReply({ selection: await getSelectionData() });
 }
@@ -341,6 +369,8 @@ async function saveDoc(targetPath) {
   } else {
     target = session.path;
   }
+  const sameTargetTab = docs.find(t => t.session !== session && t.session.path.toLowerCase() === target.toLowerCase());
+  if (sameTargetTab) throw new Error('目标文件已经在另一个标签页中打开：“' + sameTargetTab.session.name + '”。请先关闭该标签页，或另存为其他文件名。');
   if (!isDirty()) {
     if (target === session.path) return stateReply({ saved: false, unchanged: true });
     const orig = await fsp.readFile(session.path);
@@ -464,7 +494,10 @@ async function handleKey(payload) {
   assertEditable();
   const key = Number(payload && payload.key) | 0;
   if (!key) throw new Error('无效的按键。');
-  const modifies = key === 1280 || key === 1282 || key === 1283 || key === 1286;
+  // 渲染器把 Shift/Ctrl/Alt 修饰位（0x1000/0x2000/0x4000）或在高位；必须按低 12 位
+  // 的 VCL 键码判断是否编辑键，否则 Shift+Enter 等会绕过 undo/dirty 记录。
+  const keyCode = key & 0x0fff;
+  const modifies = keyCode === 1280 || keyCode === 1282 || keyCode === 1283 || keyCode === 1286;
   let before = null;
   if (modifies) { await ensureBaseline(); before = snap.current; }
   await session.editor.input({ op: 'key', type: 0, character: 0, key });
@@ -736,9 +769,9 @@ ipcMain.handle('doc:close-tab', wrap(async (e, payload) => {
   ipcMain.handle('print:decide', async (e, payload) => {
     const d = pendingDecision;
     if (!d || !payload || d.token !== payload.token) return { ok: false, error: '没有等待中的继续确认。' };
+    if (payload.action !== 'continue' && payload.action !== 'cancel') return { ok: false, error: '无效的操作。' };
     pendingDecision = null;
     const proceed = payload.action === 'continue';
-    if (!proceed && payload.action !== 'cancel') return { ok: false, error: '无效的操作。' };
     try { if (win) win.setAlwaysOnTop(false); } catch {}
     d.resolve(proceed);
     return { ok: true };

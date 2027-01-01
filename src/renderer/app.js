@@ -168,7 +168,7 @@ function setSelection(sel) {
 }
 
 function refreshFormatHint() {
-  if (!meta) { ui.formatHint.textContent = '请先打开 DOCX 文档。'; return; }
+  if (!meta) { ui.formatHint.textContent = '请先打开 DOCX 或 PDF 文档。'; return; }
   if (meta.kind !== 'docx') { ui.formatHint.textContent = 'PDF 为只读：可浏览、缩放、跳页和打印，不支持修改。'; return; }
   if (selection.text) { ui.formatHint.textContent = '已选中文字：修改格式会作用于选区。'; return; }
   if (pendingColor) { ui.formatHint.textContent = '已选颜色 ' + pendingColor + '：接下来输入的文字将使用它。'; return; }
@@ -303,7 +303,9 @@ function renderTabs(s) {
   ui.docTabs.append(add);
   // 标签变多后，把当前标签滚到可见位置；不滚动页面本身。
   requestAnimationFrame(() => {
-    const at = ui.docTabs.querySelector('.doc-tab.active');
+    // 新文档的「打开中…」占位若在标签栏右侧不可见，滚到它；否则滚到当前标签。
+    const openingsEls = ui.docTabs.querySelectorAll('.doc-tab-opening');
+    const at = openingsEls.length ? openingsEls[openingsEls.length - 1] : ui.docTabs.querySelector('.doc-tab.active');
     if (!at) return;
     const l = at.offsetLeft, r0 = l + at.offsetWidth;
     if (l < ui.docTabs.scrollLeft) ui.docTabs.scrollLeft = l;
@@ -314,7 +316,11 @@ function renderTabs(s) {
 function captureActiveTabView() {
   const id = appState && appState.activeTabId;
   if (!id || !appState.meta) return;
-  tabViews.set(id, { zoom, zoomY, currentPage, scrollTop: ui.viewer.scrollTop, warningDismissed, saveNoticeAcknowledged });
+  tabViews.set(id, {
+    zoom, zoomY, currentPage, scrollTop: ui.viewer.scrollTop, warningDismissed, saveNoticeAcknowledged,
+    selection: { text: selection.text, html: selection.html },
+    selectionAnchor: selectionAnchor ? JSON.parse(JSON.stringify(selectionAnchor)) : null,
+  });
 }
 
 function adoptTabState(s, view) {
@@ -339,6 +345,16 @@ function adoptTabState(s, view) {
   ui.pageInput.value = String(currentPage);
   ui.viewer.scrollTop = 0;
   applyState(s);
+  // 原生 Writer 选区在切换标签后仍保留；只清 UI 会让下一次输入/删除误作用于旧选区。
+  // 若切走前有选区，则从 tab view 恢复它的可视覆盖层和格式栏状态。
+  if (view && view.selection && view.selection.text) {
+    selection = { text: view.selection.text, html: view.selection.html || '' };
+    selectionAnchor = view.selectionAnchor ? JSON.parse(JSON.stringify(view.selectionAnchor)) : null;
+    ui.selectionStatus.textContent = selectionSummary(selection.text);
+    drawSelectionVisual(selectionAnchor);
+    applySelectionFormats(selection.html);
+    refreshFormatHint();
+  }
 }
 
 function applyState(s) {
@@ -386,7 +402,7 @@ function applyState(s) {
   ui.pageInput.max = String(meta.pageCount);
   if (Number(ui.pageInput.value) < 1 || Number(ui.pageInput.value) > meta.pageCount) ui.pageInput.value = String(currentPage);
   ui.rangeAllCount.textContent = '（共 ' + meta.pageCount + ' 页）';
-  ui.docState.textContent = meta.kind === 'docx' ? '本地 DOCX · 可编辑 · 单面提交' : '本地 PDF · 只读 · 单面提交';
+  ui.docState.textContent = meta.kind === 'docx' ? '本地 DOCX · 可编辑 · 每趟单面提交' : '本地 PDF · 只读 · 每趟单面提交';
   document.title = (s.dirty ? '● ' : '') + (meta.name || '文档') + ' — HP printer fix';
   const mf = Array.isArray(meta.missingFonts) ? meta.missingFonts : [];
   if (mf.length && !warningDismissed) {
@@ -502,21 +518,32 @@ function ensurePage(i) {
       if (rid !== po.requestId || !appState || appState.version !== epoch) return false;
       if (r && r.stale) return false; // 主进程判定该 epoch 已过期（undo/redo 等），未做无谓渲染
       if (!r || !r.ok) throw new Error((r && r.error) || '页面渲染失败');
-      po.img.src = r.dataUrl;
-      po.key = key;
-      po.pendingKey = null;
-      po.ph.classList.remove('error');
-      if (po.hasImage) po.ph.hidden = true;
-      if (!po.hasImage) {
-        await new Promise((resolve) => {
-          let done = false;
-          const finish = () => { if (done) return; done = true; resolve(); };
-          po.img.addEventListener('load', finish, { once: true });
-          po.img.addEventListener('error', finish, { once: true });
-          setTimeout(finish, 5000);
-        });
+      // 等本次 data URL 真正 decode 成功后才写入 po.key；否则一次失败会永远命中缓存，
+      // 之后再也不会重试（is 页的 key 已经提前等于当前 key）。
+      const loaded = await new Promise((resolve) => {
+        let done = false;
+        const finish = (ok) => { if (done) return; done = true; resolve(ok); };
+        po.img.addEventListener('load', () => finish(true), { once: true });
+        po.img.addEventListener('error', () => finish(false), { once: true });
+        po.img.src = r.dataUrl;
+        setTimeout(() => finish(false), 5000);
+      });
+      if (loaded) {
+        po.key = key;
+        po.pendingKey = null;
+        po.ph.classList.remove('error');
+        po.ph.textContent = '正在载入页面…';
+        if (po.hasImage) po.ph.hidden = true;
+      } else {
+        po.key = null;
+        po.pendingKey = null;
+        if (!po.hasImage) {
+          po.ph.hidden = false;
+          po.ph.classList.add('error');
+          po.ph.textContent = '无法显示此页';
+        }
       }
-      return !!po.hasImage;
+      return loaded;
     } catch (e) {
       if (rid !== po.requestId) return false;
       po.pendingKey = null;
@@ -1136,8 +1163,14 @@ async function handleRequestClose() {
       const dirtyTab = (appState.tabs || []).find(t => t.dirty);
       if (!dirtyTab) { await forceClose(); return; }
       if (dirtyTab.id !== appState.activeTabId) await switchTabNow(dirtyTab.id);
-      const go = await askUnsaved('close-tab');
+      const go = await askUnsaved('close');
       if (!go) return;
+      // 已确认保存或放弃：真正关闭这个脏标签，再继续处理下一个；否则循环会卡在同一标签。
+      const cr = await api.invoke('doc:close-tab', { tabId: dirtyTab.id, force: true });
+      if (!cr.ok) throw new Error(cr.error);
+      tabViews.delete(dirtyTab.id);
+      adoptTabState(cr.state, cr.state.activeTabId ? (tabViews.get(cr.state.activeTabId) || null) : null);
+      focusIme();
     }
   } catch (e) { showOpError(e); }
   finally { closingPromptOpen = false; }
@@ -1318,7 +1351,7 @@ async function openPrintDialog(opts) {
     ui.printConfirm.disabled = false;
     if (opts.errorMessage) setPrintError(opts.errorMessage);
     if (restore) updatePrintRangeState(false);
-    try { ui.printConfirm.focus(); } catch {}
+    // 不在异步打印机列表返回后抢焦点：用户可能已在“选择页面/份数”输入。
   } catch (e) {
     if (seq !== printDialogLoadSeq || !ui.printDialog.open) return;
     ui.printPrinter.textContent = '';

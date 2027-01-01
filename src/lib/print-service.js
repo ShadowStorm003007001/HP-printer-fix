@@ -210,6 +210,9 @@ async function printPass({ printerName, documentName, pages, outputFile, useDefa
     }
     throw new Error('作业已交给打印系统，但未在打印队列中观察到它，无法确认是否真正完成。打印机可能脱机或驱动立即拒绝了作业。');
   }
+  // 循环也可能因 5 分钟上限退出：此时 state.seen=true 但 state.gone 仍为 false。
+  // 不能把「仍留在队列」当成打印完成，否则 printStart 会提前提示翻纸/继续下一面。
+  if (!state.gone) throw new Error('打印作业在 5 分钟内未从队列消失，无法确认本趟完成；尚未进入下一面。请检查打印机后重试。');
   if (outputFile && !outputOk) throw new Error('打印队列已清空，但没有生成 PDF 输出文件：' + outputFile);
   if (onStatus) onStatus({ phase: 'job-done', jobId: state.lastJob && state.lastJob.JobId, seen: state.seen, elapsedMs: Date.now() - started });
   return { ok: true, sawJob: true, jobGone: true, outputOk, jobId: state.lastJob && state.lastJob.JobId, polls: state.polls, elapsedMs: Date.now() - started, pages: pages.map(p => p.page) };

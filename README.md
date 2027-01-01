@@ -130,3 +130,9 @@ Windows 11 中文桌面小应用：打开 `.docx` / `.pdf`，DOCX 可编辑，PD
 - 用 fitz（PyMuPDF）300dpi 快路径替换旧 Writer canvas 打印位图：PDF 直接多线程渲染；DOCX 走当前版本 PDF 快照（编辑后 exportSnapshot→convert）；任何异常自动回退旧 preparePrintImagesLegacy。
 - 审计独立 n=3 冷启动中位：5/5 场景均 ≥3×（35.74×–406.84×；等权合计 107.23×）；300dpi 尺寸/页数/页序正确；未降 DPI，新打印图反而更贴近当前 MuPDF 屏幕预览。注意 warm DOCX 0.79–0.84×（不快）；差异非逐像素相同（字缘 AA、DOCX 左移 1px）。
 - 审计报告 docs/PRINT-PERFORMANCE.md，证据 docs/perf-print-evidence/；详细与限制见 ACCEPTANCE §28。
+
+## 全应用复查与修复（2027-01-01 17:30）
+
+- 三个只读复查子智能体（correctness/UX/perf）后，按发现修复了：跨标签选区恢复（以前 UI 看不见但原生选区仍会作用）、窗口关闭未保存点“不保存并退出”会循环的 bug、undo/redo 非原子、另存到另一个已打开标签的路径、printPass 超时假成功、Shift+Enter 漏记 dirty/undo、ensurePage 失败不再重试、300px 窄窗缩放输入被裁、opening 标签不在视口里、打印对话框异步抢焦点，以及单面措辞陈旧等。
+- 实测：选区切回恢复 1855 字、关闭 dirty 窗口正常退出、undo/redo、另存冲突中文拒绝、300×600 两轴字段在窗内。细节与未修项见 ACCEPTANCE §29，报告 docs/reviews/。
+- 更正上一节：300×200 极小窗的固定栏会占满高度，需要拉大才能阅读；300×600 已修复横向溢出。

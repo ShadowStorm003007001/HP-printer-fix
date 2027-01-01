@@ -384,3 +384,22 @@
 - **回退/编辑/回归**：ZHIXU_DISABLE_FITZ=1（5 场景）、fitz 模块为 null（2 场景）、运行期注入 fitz.render 失败（2 场景）均成功回退旧路径，allValid 且页 SHA 与基线一致（1 rep smoke）。SelectAll+Bold 后打印 modified 全≠原、undo 全==原、redo==modified，三类缓存正确失效。页序/duplex 规划与基线一致（252/252 page 匹配，含 backPlan [0,4,2] 等）。真 Electron UI 回归候选与 e1c 基线均 60 PASS/2 FAIL/62，失败同名同因（基线早已有的 undo/redo 严格 HTML 字符串差异，textMatches=true），console errors 0。未重新真的打印（遵用户 m04311）。
 - **审计侧事故披露**：16:21 审计的 print-bench.js 无 --help 分支，误用 --help 跑了默认 baseline，覆盖了初跑 baseline.json/print-images/logs。初跑中位数已保存在 BASELINE.md §5；没有伪造旧 JSON；随后从 git archive e1c1709 的冷源重跑恢复 baseline.json（与初跑值略有差异，单独列出为“恢复重跑基线”），两套基线结论一致。详见 docs/PRINT-PERFORMANCE.md §6 与 docs/perf-print-evidence/BASELINE.md §9。
 - **限制**：仅测给定 5 页/24 页样张与 5 场景；未覆盖其他字体/版式/异常磁盘和内存条件；保真为全页统计+最差两页目视，未 OCR；未进行实机打印复测（用户要求不真打）；warm DOCX 不快。
+
+## 29. 全应用复查与安全修复（2027-01-01 17:30）
+
+- 用户 m04496："再次检查整个软件，看看有没有可以优化的地方，开子智能体。" 已用三个只读复查子智能体：app-correctness-review（task-5，完成；报告见 docs/reviews/APP-CORRECTNESS-REVIEW.md）、app-ux-review（task-7，完成；docs/reviews/APP-UX-REVIEW.md）、app-perf-review（task-6，完成；docs/reviews/APP-PERF-REVIEW.md）。子智能体均未改仓库。
+- Lead 在 main 上（基准 a7288ea）据发现修复 5 个文件：src/main.js、src/lib/print-service.js、src/renderer/app.js、src/renderer/index.html、src/renderer/style.css。node --check 全过，重启后用隔离 userData（ZHIXU_USER_DATA=.tmp-test-profile/userdata，避免与 perf 子智能体的测试实例冲突）实测。
+
+### 已修并本轮实测
+- **跨标签隐藏选区**：切换标签时 Writer 原生选区还在，旧 UI 已清空。captureActiveTabView 现在保存 selection.text/html 与 selectionAnchor；adoptTabState 的 applyState 后恢复选区并重绘 overlay/格式栏。实测：DOCX selectAll 1855 字（5 个整页 overlay）→ 开 5 页 PDF → 切回 tab1，selectionStatus 仍"已选择 1855 字…"、overlay=5、anchor=all、主进程 doc:selection 仍返回 1855 字。
+- **窗口关闭未保存确认**：旧代码循环 askUnsaved 后未关闭已确认的 dirty tab（最多 100 次后退出）；现在点"不保存并退出"会 doc:close-tab(force:true)、清 tabViews、adopt 下一标签，然后继续/forceClose。实测：把 5 页 DOCX 替换成"X"（1 页，dirty）＋另开 PDF，调用 handleRequestClose，弹窗文案为"要保留这些修改吗？如果选择不保存，退出后修改会丢失。"、按钮 取消 / 不保存并退出 / 保存并退出；点击不保存并退出后约 1.5s 连接关闭，Electron 进程为 0（不再循环）。截图 65。修复后该确认单独走 askUnsaved('close')，标签关闭文案仍为关闭该标签页。
+- **undo/redo 原子性**：先 await reopenFromSnapshot 成功，才 pop/push 栈；失败时尝试重回 before。实测：DOCX selectAll → type-text X → dirty=true、1 页 → doc:undo → dirty=false、5 页 → doc:redo → dirty=true、1 页、文本 "X" → 再 undo → dirty=false、5 页。原文件未写盘。
+- **saveDoc 目标冲突**：另存到另一个已打开标签的路径现在拒绝并给出中文错误。实测打开原 DOCX + 一份 copy 标签（active 均为各自路径）后，从 copy 标签 doc:save 到原路径 → ok:false，error="目标文件已经在另一个标签页中打开：“纸序双面打印验收样张.docx”。请先关闭该标签页，或另存为其他文件名。"。
+- **300px 窄窗缩放控件被裁**（UX #3）：在 @media(max-width:880) 加 .zoom-box flex-wrap/justify-content:flex-end/min-width:0/max-width:100%、.page-nav flex-wrap。实测 300×600 窗口：innerWidth 286，document scrollWidth 286（无横向溢出），zoomX rect x=93.6..155.6、zoomY x=203.3..265.3（宽62，均在窗口内），zoom-box 宽270 高60，viewer 高157；修前 UX 审查 zoomX/zoomY 在 278–449、被裁。注意 300×200 时顶栏+格式栏+提示栏仍会占满高度（viewer 高 0），需要拉大窗口才能阅读，这是小窗口物理空间限制，不宣称 300×200 可看。
+- **其他已修（代码审阅+静态/单点检查，未逐一做完整 UI 复现）**：
+  · src/main.js openPath：doc:open 不入 queue 但把 existing 激活、candidate init 后最终 commit 放回 enqueue 内并重查重复/printInProgress，失败 candidate.close，防排队编辑写入别的 tab 的 snap（高危）。
+  · handleKey 用 keyCode=key&0x0fff 判断修改键（修 Shift+Enter 漏 dirty/undo）；print:decide 先验证 action 再清 pendingDecision；printPass 在 state.seen 但没有 state.gone 时抛"5分钟内未从队列消失…"（不再假成功）；ensurePage 等 img load 成功才 po.key=key（可重试）；openPrintDialog 不抢焦点；renderTabs 优先把最后一个 .doc-tab-opening 滚进视野；welcome chip/ docState 单面措辞改"每趟强制单面"/"每趟单面提交"，无文档 hint 改"请先打开 DOCX 或 PDF 文档。"
+- **未修/仍存**：blankPageForPrint 混页尺寸共用 prepared[0] 空白 (correctness #11)；失败 toast 原样英文技术文本（"Input does not contain a PDF header." 等，UX #6）；Tab 键盘箭头/aria-invalid/assoc-yes CSS/openDocument 忽略 startAllPagesLoad 返回值等低危项；未重跑真实 HP 打印（用户 m04311 明确说只测生成打印任务速度，不要真的打印测试页）；跨标签排队并发修复仅按代码审阅，未做并发压力复现；打印 5 分钟超时新分支未用真实打印机等超时验证。
+- **review 子智能体还报告的主要未改项**：print guard silent、拖放/多选不测、标签 roving keyboard 未实现等；详见两份报告。
+
+- **app-perf-review 结论（仅报告，尚未实施这些性能改动）**：在 a7288ea 上指示性测得：编辑/撤销/重做后 5 页全量重新走 editor.render+PNG.sync.write 串行要 12.3–12.45s；主进程 jobQueue 非抢占使连续输入第 2/3 字 ack 2.54–2.56s；默认 6-worker fitz 池 idle private 2143MB，ZHIXU_FITZ_WORKERS=2 为 1027MB（−52%），但冷启动首次开 DOCX 的 warm 0.59–1.07s 与 convert 1.93–2.35s 串行（tSettled 4.01s）。建议 P0：编辑后走 snapshot→convert→fitz，并让整页预渲染可取消/延后；P1：worker 默认 2–3，warm 与 convert 并行。本轮已做的是上述正确性/UX修复，这些性能建议留待用户确认后再做。详见报告原文、results 和 logs。
