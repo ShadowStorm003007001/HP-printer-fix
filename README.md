@@ -96,3 +96,12 @@ Windows 11 中文桌面小应用：打开 `.docx` / `.pdf`，DOCX 可编辑，PD
 - 文档打开后后台会一次性把该标签的每一页都渲染出来（不是滚到哪才载哪）；当前标签加载未完成时显示“载入中…”。切标签、缩放或编辑导致页面版本变化时，重新载入全部页并自动取消旧一代加载。
 - 实测：5页DOCX 约13.9s、5页PDF 约3s、24页PDF 约10.5s 均全页 loaded、无 placeholder；打开期间旧文档可 goPage(3) 翻页，也可切到其他标签；视图重捕获实测通过。详见 ACCEPTANCE §24 与截图 54–57。
 - 备注：全页加载按页串行，打开仍有等待时间；标签内“载入中…”指 doc:open 完成之后的全页渲染阶段，引擎初始化阶段由“打开中…”占位表示。未测打开期间编辑旧文档的并发组合。
+
+
+## 性能优化：可选 PyMuPDF 加速器（2027-01-01 13:40）
+
+- 新增可选加速器 `src/lib/fitz_sidecar.py`（由 `src/lib/fitz-accel.js` 启动；Python + PyMuPDF 渲染，最多 6 个 worker 子进程）。PDF 显示位图（200dpi，1654×2339）改由 MuPDF 从原 PDF 直接渲染；DOCX 先用原 libreoffice-kit 转换器导出临时 PDF 快照（仅供屏幕显示），屏幕位图由 MuPDF 按请求宽度渲染（默认 1270×1796）。DOCX 的 Writer 编辑器在后台延迟打开（转换不再与 editor.open 争 CPU）：`this.editor` 是延迟代理，编辑/选择/保存等调用自动等它就绪；就绪后会核对页数/revision，不符则丢弃 PDF 快照并回退 editor.render 位图。
+- 打印路径未改：PDF 仍用 kit 300dpi PDFium，DOCX 仍用 Writer editor.render 300dpi（editor 位图与屏幕 MuPDF 位图分两个缓存，互不串用）。
+- 回退：找不到 python/python3、PyMuPDF 导入失败或 sidecar 出错时自动退回原路径（libreoffice-kit 转换器 + editor.render），功能不受影响。`ZHIXU_DISABLE_FITZ=1` 可强制回退；`ZHIXU_FITZ_PYTHON` 指定解释器；`ZHIXU_FITZ_WORKERS` 指定 worker 数（1–8）。
+- 依赖声明：可选，不随仓库或 npm install 安装。需要 Python ≥ 3.11（实测 3.14.10）和 `pip install pymupdf`（实测 2.3 / MuPDF 1.28.7）。许可：AGPL-3.0 或 Artifex 商业许可，见 THIRD_PARTY_NOTICES.md；未安装时应用功能不受影响。
+- 实测（tests/perf/bench.mjs，Electron 内 window.openDocument → 全部页 .page-img 加载完成）：docx5 1937ms（原约 13791ms）、pdf24 631ms（原约 11958ms）、pdf5 147ms（原约 2816ms），三文档合计 2715ms vs 28565ms ≈ 10.5x；均为全页 loaded、0 placeholder。正式数字以 perf-audit 复核为准。
