@@ -761,7 +761,7 @@ ipcMain.handle('doc:close-tab', wrap(async (e, payload) => {
 
 function createWindow() {
   win = new BrowserWindow({
-    width: 1280, height: 820, minWidth: 900, minHeight: 600,
+    width: 1280, height: 820, minWidth: 1, minHeight: 1, // 窗口可选任意尺寸：不设 900×600 的人为下限，横纵轴分别自由拖拽
     title: 'HP printer fix', icon: path.join(__dirname, '..', 'assets', 'app-icon.ico'), backgroundColor: '#e9edf3', show: false,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false },
   });
