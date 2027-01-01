@@ -108,6 +108,8 @@ class DocSession {
     this.docxPdfRevision = null;
     this.docxPngDir = null;
     this.docxPrefetch = null;    // 批量预热全页位图的 Promise（默认缩放）
+    this.docxDisplayRebuild = null;   // 编辑后 snapshot→convert→fitz 重建快照的 Promise（防重入）
+    this.docxDisplayFailedRev = null; // 该 revision 重建失败过：其余页直接走 editor.render，不反复重试
     this.onMetaUpdated = null;   // 延迟编辑器就绪后元数据（missingFonts 等）变化的通知钩子（主进程推 state）
     this.editorUnavailable = false; // 连标准编辑器回退也失败时，meta.editable 置 false（不再假装可编辑）
   }
@@ -164,17 +166,16 @@ class DocSession {
 
   async initDocx() {
     trace('initDocx before fitz');
-    const fitz = await getFitzAccelerator();
-    trace('initDocx after fitz ' + !!fitz);
-    if (fitz) {
-      try {
-        this.fitz = fitz;
-        await this.initDocxFast(fitz);
-        return;
-      } catch (e) {
-        console.error('[HP printer fix] DOCX 加速初始化失败，回退内置渲染：', e && e.stack ? e.stack : e);
-        await this.discardDocxAccel();
-      }
+    // 启动 worker 池预热但先不 await：initDocxFast 会先开始 Writer→PDF 转换，
+    // 只在真正需要 fitz.info/render 时才 await 这个 promise，预热与转换并行。
+    // 首次打开不再先空等 worker 池启动（报告里 0.59–1.07s）再开始转换。
+    const fitzPromise = getFitzAccelerator();
+    try {
+      const fast = await this.initDocxFast(fitzPromise);
+      if (fast) return;
+    } catch (e) {
+      console.error('[HP printer fix] DOCX 加速初始化失败，回退内置渲染：', e && e.stack ? e.stack : e);
+      await this.discardDocxAccel();
     }
     await this.initDocxStandard();
   }
@@ -206,7 +207,9 @@ class DocSession {
   // 从转换出的 PDF 快照渲染屏幕位图，并把文档元数据立刻返回给渲染器。Writer 编辑器
   // （编辑/撤销/打印要用）继续在后台打开：this.editor 是一个延迟代理，任何编辑器调用都会
   // 排到打开完成之后，因此主进程/渲染器无需改动。转换失败则回退原来的 editor.render 路径。
-  async initDocxFast(fitz) {
+  // fitzPromise 是尚未 await 的 getFitzAccelerator()：转换先跑，避免空等 worker 池预热。
+  // 返回 true 表示快速路径已就绪；false 表示调用方应走 initDocxStandard 回退。
+  async initDocxFast(fitzPromise) {
     trace('initDocxFast start (deferred editor)');
     const kit = await getKit();
     trace('kit loaded');
@@ -221,32 +224,36 @@ class DocSession {
     catch (e) { console.error('[HP printer fix] DOCX→PDF 转换失败，本会话回退编辑器位图：', e && e.message ? e.message : e); }
     trace('convert awaited, converted=' + converted);
     if (converted) {
-      try {
-        const pinfo = await fitz.info(pdfPath);
-        if (pinfo.pageCount > 0 && pinfo.pages && pinfo.pages.length === pinfo.pageCount) {
-          // 页面几何先取自 PDF（与编辑器 getInfo().rectangles 的宽高逐位一致，见 perf 文档）；
-          // 编辑器稍后打开时再用它自己的 rectangles 覆盖 x/y 偏移并核对页数。
-          this.pages = pinfo.pages.map((p) => ({
-            x: 0, y: 0,
-            width: Math.round(p.width * 96 / 72 * 15),
-            height: Math.round(p.height * 96 / 72 * 15),
-          }));
-          this.docxPdf = { path: pdfPath, pageCount: pinfo.pageCount, pages: pinfo.pages };
-          this.docxPdfRevision = 0;
-          this.startDeferredEditor(kit, bytes);
-          this.startDocxPrefetch();
-          trace('docx fast path ready pages=' + pinfo.pageCount);
-          return;
+      let fitz = null;
+      try { fitz = await fitzPromise; } catch (e) { trace('initDocx fitz rejected ' + (e && e.message ? e.message : e)); }
+      trace('initDocx after fitz ' + !!fitz);
+      if (fitz) {
+        this.fitz = fitz;
+        try {
+          const pinfo = await fitz.info(pdfPath);
+          if (pinfo.pageCount > 0 && pinfo.pages && pinfo.pages.length === pinfo.pageCount) {
+            // 页面几何先取自 PDF（与编辑器 getInfo().rectangles 的宽高逐位一致，见 perf 文档）；
+            // 编辑器稍后打开时再用它自己的 rectangles 覆盖 x/y 偏移并核对页数。
+            this.pages = pinfo.pages.map((p) => ({
+              x: 0, y: 0,
+              width: Math.round(p.width * 96 / 72 * 15),
+              height: Math.round(p.height * 96 / 72 * 15),
+            }));
+            this.docxPdf = { path: pdfPath, pageCount: pinfo.pageCount, pages: pinfo.pages };
+            this.docxPdfRevision = 0;
+            this.startDeferredEditor(kit, bytes);
+            this.startDocxPrefetch();
+            trace('docx fast path ready pages=' + pinfo.pageCount);
+            return true;
+          }
+          console.error('[HP printer fix] DOCX→PDF 页数为空，回退编辑器位图：', pinfo.pageCount);
+        } catch (e) {
+          console.error('[HP printer fix] 读取 DOCX→PDF 页信息失败：', e && e.message ? e.message : e);
         }
-        console.error('[HP printer fix] DOCX→PDF 页数为空，回退编辑器位图：', pinfo.pageCount);
-      } catch (e) {
-        console.error('[HP printer fix] 读取 DOCX→PDF 页信息失败：', e && e.message ? e.message : e);
       }
-      try { await fsp.rm(pdfPath, { force: true }); } catch {}
-    } else {
-      try { await fsp.rm(pdfPath, { force: true }); } catch {}
     }
-    await this.initDocxStandard();
+    try { await fsp.rm(pdfPath, { force: true }); } catch {}
+    return false;
   }
 
   // 后台打开 Writer 编辑器；this.editor 先替换为延迟代理。打开完成后核对页面几何，
@@ -556,6 +563,59 @@ class DocSession {
     return this.editor;
   }
 
+  // 编辑/撤销/改色后 editor.revision 与 docxPdfRevision 失配：旧实现退回 editor.render
+  // （约 2.4 秒/页，5 页 ~12 秒）。这里复用打开时的快路径：导出当前 DOCX 快照 → 转 PDF
+  // → PyMuPDF 预渲染。成功后 this.docxPdf 对应新 revision 并把整页位图灌进 pageRenderCache。
+  // 任何失败都返回 false，由调用方退回 editor.render（正确性不变，只是变慢）。
+  async refreshDocxDisplayPdf() {
+    if (this.kind !== 'docx' || !this.fitz || this.closed) return false;
+    const ed = await this.waitForEditor();
+    const rev = ed.revision;
+    if (this.docxPdf && this.docxPdfRevision === rev) return true;
+    if (this.docxDisplayFailedRev === rev) return false;
+    if (this.docxDisplayRebuild) {
+      try { return await this.docxDisplayRebuild; } catch { return false; }
+    }
+    const build = (async () => {
+      const snapshotDocx = makeTempName('zhixu-docx-rebuild') + '.docx';
+      const newPdf = makeTempName('zhixu-docx-rebuild') + '.pdf';
+      try {
+        // 等旧快照的预热结束：新快照会复用同一个 docxPngDir 输出文件名。
+        if (this.docxPrefetch) { try { await this.docxPrefetch; } catch {} }
+        if (this.closed || this.editor.revision !== rev) return false;
+        const snap = await ed.exportSnapshot();
+        if (this.closed || this.editor.revision !== rev) return false;
+        await fsp.writeFile(snapshotDocx, Buffer.from(snap.bytes));
+        const converter = await this.ensureConverter();
+        await converter.convert({ inputPath: snapshotDocx, outputPath: newPdf });
+        if (this.closed || this.editor.revision !== rev) { try { await fsp.rm(newPdf, { force: true }); } catch {} return false; }
+        const pinfo = await this.fitz.info(newPdf);
+        if (!pinfo.pageCount || pinfo.pageCount !== this.pages.length) {
+          throw new Error('重建快照页数 ' + pinfo.pageCount + ' 与当前文档页数 ' + this.pages.length + ' 不一致');
+        }
+        if (this.closed || this.editor.revision !== rev) { try { await fsp.rm(newPdf, { force: true }); } catch {} return false; }
+        const prev = this.docxPdf && this.docxPdf.path;
+        this.docxPdf = { path: newPdf, pageCount: pinfo.pageCount, pages: pinfo.pages };
+        this.docxPdfRevision = rev;
+        this.docxDisplayFailedRev = null;
+        this.pageRenderCache.clear();
+        if (prev && prev !== newPdf) { try { await fsp.rm(prev, { force: true }); } catch {} }
+        this.startDocxPrefetch();
+        trace('docx display rebuild ready rev=' + rev + ' pages=' + pinfo.pageCount);
+        return true;
+      } catch (e) {
+        console.error('[HP printer fix] 编辑后 DOCX 显示快照重建失败，回退编辑器位图：', e && e.message ? e.message : e);
+        this.docxDisplayFailedRev = rev;
+        try { await fsp.rm(newPdf, { force: true }); } catch {}
+        return false;
+      } finally {
+        try { await fsp.rm(snapshotDocx, { force: true }); } catch {}
+      }
+    })();
+    this.docxDisplayRebuild = build;
+    try { return await build; } finally { if (this.docxDisplayRebuild === build) this.docxDisplayRebuild = null; }
+  }
+
   // 用于屏幕显示的位图。返回 PNG Buffer；尺寸由调用方按缩放/清晰度给出。
   async renderPagePng(pageNumber, pixelWidth) {
     if (this.kind === 'pdf') {
@@ -580,6 +640,18 @@ class DocSession {
       if (hit) return hit;
     }
     if (this.closed || !this.editor) throw new Error('文档会话已关闭。');
+
+    if (this.fitz && this.kind === 'docx' && (!this.docxPdf || this.editor.revision !== this.docxPdfRevision)) {
+      // 编辑/撤销/改色后：先尝试用当前 revision 的快照重建 docxPdf（见 refreshDocxDisplayPdf）。
+      let rebuilt = false;
+      try { rebuilt = await this.refreshDocxDisplayPdf(); } catch (e) { console.error('[HP printer fix] 重建编辑后显示快照异常：', e && e.message ? e.message : e); }
+      if (rebuilt) {
+        if (this.docxPrefetch) { try { await this.docxPrefetch; } catch {} }
+        const hit = this.pageRenderCache.get(key);
+        if (hit) return hit;
+        if (this.closed) throw new Error('文档会话已关闭。');
+      }
+    }
 
     if (this.docxPdf) {
       if (this.editor.revision !== this.docxPdfRevision) {
@@ -607,6 +679,7 @@ class DocSession {
     if (this.editor) { try { await this.editor.close(); } catch {} }
     this.editor = null;
     await this.dropDocxPdf();
+    this.docxDisplayFailedRev = null; // 新编辑器 revision 会从 0 重新开始
     this.editor = await kit.openDocument({
       bytes, format: 'docx', writable: true, renderBackend: 'raster',
       options: {
@@ -638,6 +711,7 @@ class DocSession {
     this.closed = true;
     // 在飞的 prefetch 可能还会写 docxPngDir：先等它收尾（最多 2 秒），再删目录。
     if (this.docxPrefetch) { try { await Promise.race([this.docxPrefetch, new Promise((r) => setTimeout(r, 2000))]); } catch {} }
+    if (this.docxDisplayRebuild) { try { await Promise.race([this.docxDisplayRebuild, new Promise((r) => setTimeout(r, 2000))]); } catch {} }
     try { if (this.editor) await this.editor.close(); } catch (e) { console.error('[HP printer fix] 关闭编辑会话失败：', e.message); }
     this.editor = null;
     await this.dropDocxPdf();

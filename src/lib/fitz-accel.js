@@ -11,7 +11,9 @@ const fs = require('node:fs');
 const readline = require('node:readline');
 
 const SCRIPT = path.join(__dirname, 'fitz_sidecar.py');
-const WORKERS = Math.max(1, Math.min(8, Number(process.env.ZHIXU_FITZ_WORKERS) || 6));
+// 默认 2 个 worker：每个 Python worker 约 280MB private，2 个比 6 个少约 1.1GB 常驻内存；
+// 仍可用 ZHIXU_FITZ_WORKERS 覆盖（1..8）。
+const WORKERS = Math.max(1, Math.min(8, Number(process.env.ZHIXU_FITZ_WORKERS) || 2));
 
 let accelPromise = null;
 let liveClient = null;

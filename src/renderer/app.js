@@ -47,6 +47,8 @@ let zoom = 100;
 let zoomY = 100;
 let pageSig = '';
 let lastVersion = -1;
+let editIntentPending = false; // 本次 version 变化是否来自编辑/撤销/改色（用于推迟重渲染到输入空闲）
+const EDIT_IDLE_RENDER_DELAY_MS = 600;
 let currentPage = 1;
 let pageEls = [];
 let selection = EMPTY_SEL;
@@ -421,17 +423,21 @@ function applyState(s) {
   }
   if (s.version !== lastVersion) {
     lastVersion = s.version;
-    invalidatePageImages();
+    const fromEdit = editIntentPending;
+    editIntentPending = false;
+    invalidatePageImages(fromEdit ? EDIT_IDLE_RENDER_DELAY_MS : 50);
   }
 }
 
-function invalidatePageImages() {
+function invalidatePageImages(delay = 50) {
   for (const po of pageEls) {
     po.key = null;
     po.pendingKey = null;
     po.requestId += 1;
   }
-  scheduleRefresh(50);
+  // 编辑后不要立刻全页重渲染：等输入空闲（新编辑/undo/redo 会重新计时）再开始。
+  // 否则第一张 2.4 秒的页面渲染会占住主进程队列，把下一次按键 ack 拖到 2.5 秒。
+  scheduleRefresh(delay);
 }
 
 function scheduleRefresh(delay) {
@@ -778,6 +784,7 @@ function sendText(text) {
   queueDoc(async () => {
     r = await api.invoke('doc:type-text', { text, color });
     if (!r.ok) throw new Error(r.error);
+    editIntentPending = true;
     applyState(r.state);
     setSelection(r.selection || EMPTY_SEL);
     refreshFormatHint();
@@ -789,6 +796,7 @@ function applyCommand(name, value) {
   queueDoc(async () => {
     const r = await api.invoke('doc:command', { name, value });
     if (!r.ok) throw new Error(r.error);
+    editIntentPending = true;
     applyState(r.state);
     setSelection(r.selection || EMPTY_SEL);
     refreshFormatHint();
@@ -815,6 +823,7 @@ function applyColorAction(color) {
     let r = await api.invoke('doc:apply-color', { color: hex });
     if (!r.ok) throw new Error(r.error);
     // Important: don't call setSelection before restoring, or the anchor would be lost.
+    editIntentPending = true;
     applyState(r.state);
     pendingColor = null;
     let restored = null;
@@ -859,6 +868,7 @@ function undoAction() {
   queueDoc(async () => {
     const r = await api.invoke('doc:undo');
     if (!r.ok) throw new Error(r.error);
+    editIntentPending = true;
     applyState(r.state);
     setSelection(r.selection || EMPTY_SEL);
     refreshFormatHint();
@@ -870,6 +880,7 @@ function redoAction() {
   queueDoc(async () => {
     const r = await api.invoke('doc:redo');
     if (!r.ok) throw new Error(r.error);
+    editIntentPending = true;
     applyState(r.state);
     setSelection(r.selection || EMPTY_SEL);
     refreshFormatHint();
@@ -891,6 +902,7 @@ function cutSelection() {
   queueDoc(async () => {
     const r = await api.invoke('doc:cut');
     if (!r.ok) throw new Error(r.error);
+    editIntentPending = true;
     applyState(r.state);
     setSelection(r.selection || EMPTY_SEL);
     if (r.cut) toast('已剪切。', '', 1500);
@@ -902,6 +914,7 @@ function pasteSelection() {
   queueDoc(async () => {
     const r = await api.invoke('doc:paste');
     if (!r.ok) throw new Error(r.error);
+    editIntentPending = true;
     applyState(r.state);
     setSelection(r.selection || EMPTY_SEL);
     if (!r.pasted) toast('剪贴板里没有文本。', '', 1800);
@@ -1570,6 +1583,7 @@ function onWindowKeyDown(e) {
   queueDoc(async () => {
     const r = await api.invoke('doc:key', { key: code | mods });
     if (!r.ok) throw new Error(r.error);
+    editIntentPending = true;
     applyState(r.state);
     setSelection(r.selection || EMPTY_SEL);
     refreshFormatHint();
