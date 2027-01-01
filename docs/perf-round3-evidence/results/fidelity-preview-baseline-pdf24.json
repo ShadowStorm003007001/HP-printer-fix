@@ -1,0 +1,202 @@
+{
+  "schema": "perf-preview-audit-pixel-v1",
+  "label": "preview-baseline-pdf24",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\baseline-src",
+  "startedAt": "2027-01-01T14:38:52.387Z",
+  "git": {
+    "head": null,
+    "note": "isolated snapshot; source hash recorded in report"
+  },
+  "stages": {
+    "before": {
+      "pages": [
+        {
+          "page": 1,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page1.png",
+          "bytes": 252929,
+          "sha256": "43a3208a7bf0d019bd8518f09cb317717555aee0d64414f182cac0adfb63a161"
+        },
+        {
+          "page": 2,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page2.png",
+          "bytes": 426443,
+          "sha256": "43ed2b6c5d1737c2561b5f9ad18c086551173c9d36309884760e69aa169d8aea"
+        },
+        {
+          "page": 3,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page3.png",
+          "bytes": 650462,
+          "sha256": "e4d6e3c0a3764f3c678f6222e50c3cecd6209b34385f25f539077dd2e157e1de"
+        },
+        {
+          "page": 4,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page4.png",
+          "bytes": 513841,
+          "sha256": "1419e2638ca353d4921561a3eed544a8f5d75e0c09a1c33a48fd9d1bd2571239"
+        },
+        {
+          "page": 5,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page5.png",
+          "bytes": 424411,
+          "sha256": "a729109e0aa5055c93de285da3ac9bf291b9f95c77c213237a09f841de2a49d3"
+        },
+        {
+          "page": 6,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page6.png",
+          "bytes": 583737,
+          "sha256": "d45e1304b93b56d4d88d42d782c0cd27443409387726b651832acb501c06b007"
+        },
+        {
+          "page": 7,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page7.png",
+          "bytes": 510630,
+          "sha256": "6e7fdd095d829d1b96f670647dd47a82c453951e322150b3e5684947c38eb3fd"
+        },
+        {
+          "page": 8,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page8.png",
+          "bytes": 521117,
+          "sha256": "19437ce45a2a199b4bc291b7e1b3037cebf8771993591d34b83c9036cfcdef2f"
+        },
+        {
+          "page": 9,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page9.png",
+          "bytes": 657489,
+          "sha256": "01108b853418d12ec9eb6f9d02e05ae35fb54015dc9bc773a6435ef0b3fe663c"
+        },
+        {
+          "page": 10,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page10.png",
+          "bytes": 546853,
+          "sha256": "146ce84cfb728b26c9c4b702038e5ae1dc0d0138d361a61bb9f2832bcb0c4095"
+        },
+        {
+          "page": 11,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page11.png",
+          "bytes": 432106,
+          "sha256": "d29914def2982446b2894d2295f8f9b130cfedd1b9e0df3ef0b788d972ccba55"
+        },
+        {
+          "page": 12,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page12.png",
+          "bytes": 463092,
+          "sha256": "95a6db4ac322ab17c86d978b65df7e628eec51a07d78b03b2d9ae9b9bd328e0f"
+        },
+        {
+          "page": 13,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page13.png",
+          "bytes": 433288,
+          "sha256": "c8cb8a918bafcd09ad7bf8c7b1222bf1168d3dfdebfcdd4f84c100a79e9c6f73"
+        },
+        {
+          "page": 14,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page14.png",
+          "bytes": 409390,
+          "sha256": "15682a49cddee46510ea8b2bef090d6ad5249f532c8f2792967aee2c2bd5010a"
+        },
+        {
+          "page": 15,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page15.png",
+          "bytes": 417737,
+          "sha256": "7dfa1d28b63141952dfe0fe1a7a7da31d622d2eec66e3b42d7eb9ebffff85e12"
+        },
+        {
+          "page": 16,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page16.png",
+          "bytes": 455038,
+          "sha256": "39a2114833eaad5dd5569463aef85254617dccf67bb9d90d358d995a305d686d"
+        },
+        {
+          "page": 17,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page17.png",
+          "bytes": 435376,
+          "sha256": "894a92a2a24397cef8d721c8757448b72fb2f3ff7528bf21dbab2e69778fce02"
+        },
+        {
+          "page": 18,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page18.png",
+          "bytes": 427299,
+          "sha256": "f76852f3cbd5db5d097bfef00a640f8d3f9bb71ff46a6788d1a92794378f4f3e"
+        },
+        {
+          "page": 19,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page19.png",
+          "bytes": 400782,
+          "sha256": "8b834c52a03cb6723cce1a83e11730f71bf7a04c5d883fcfc929eac268e7b04a"
+        },
+        {
+          "page": 20,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page20.png",
+          "bytes": 455144,
+          "sha256": "1534ff1312caa2f0caea4162aed3a5f40a082ad545f6f3cb26e444ef861bc93b"
+        },
+        {
+          "page": 21,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page21.png",
+          "bytes": 499378,
+          "sha256": "75b6ea8d3e99e09b1b830bd38a4f3ef2cf0f0950da53ce3dc411d848e4e646ae"
+        },
+        {
+          "page": 22,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page22.png",
+          "bytes": 559763,
+          "sha256": "56a30abeb0112ff1ad92b7031c9b01566e26f701c3f00d4ef4f8bf8a65aaf55a"
+        },
+        {
+          "page": 23,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page23.png",
+          "bytes": 462216,
+          "sha256": "a412253c92ac5667e732240761d3b681828763ce51d1f5cabb95c9079c5bee68"
+        },
+        {
+          "page": 24,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-baseline-pdf24\\before-page24.png",
+          "bytes": 556139,
+          "sha256": "2e1acb51ad27b569023cac083be191863f575e714ed3186f4869b9a7652ec202"
+        }
+      ],
+      "openMs": 1395.2,
+      "loadedMs": 1395.6,
+      "snap": {
+        "activeTabId": "tab-1",
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "pdf24.pdf",
+            "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+            "kind": "pdf",
+            "dirty": false
+          }
+        ],
+        "version": 1,
+        "pageCount": 24,
+        "pageEls": 24,
+        "loaded": 24,
+        "natural": [
+          [
+            1654,
+            2339
+          ],
+          [
+            1654,
+            2339
+          ]
+        ],
+        "srcChars": 15326776,
+        "busy": null,
+        "refreshTimer": false,
+        "zoom": 100,
+        "zoomY": 100,
+        "canUndo": false,
+        "canRedo": false,
+        "dirty": false,
+        "missingFonts": 0
+      },
+      "missingFonts": [],
+      "version": 1
+    }
+  },
+  "checks": {},
+  "consoleErrors": [],
+  "finishedAt": "2027-01-01T14:38:58.058Z"
+}

@@ -1,0 +1,602 @@
+{
+  "schema": "perf-preview-audit-final-r5-v1",
+  "baseline": "472b885",
+  "candidate": "5582e16f24a586b77412c25418f1f2017d7ee035",
+  "verdict": "PASS_WITH_NONBLOCKING_RESIDUALS",
+  "ab": {
+    "allOk": true,
+    "consoleErrorCount": 0,
+    "sequence": [
+      "base-1",
+      "cand-1",
+      "cand-2",
+      "base-2",
+      "base-3",
+      "cand-3"
+    ],
+    "extraFiles": [
+      "results/r5docx-b4.json",
+      "results/r5docx-b5.json",
+      "results/r5docx-c4.json",
+      "results/r5docx-c5.json"
+    ],
+    "docs": {
+      "open-docx5": {
+        "openResolvedMs": {
+          "baseReps": [
+            2929.7,
+            1898.7,
+            1880.8
+          ],
+          "candReps": [
+            1771.3,
+            1802.2,
+            1749.8
+          ],
+          "baseMedian": 1898.7,
+          "candMedian": 1771.3,
+          "speedup": 1.07,
+          "deltaPct": -6.7,
+          "extended": {
+            "baseReps": [
+              2929.7,
+              1898.7,
+              1880.8,
+              2108.9,
+              1923.9
+            ],
+            "candReps": [
+              1771.3,
+              1802.2,
+              1749.8,
+              1744,
+              1702.7
+            ],
+            "baseMedian": 1923.9,
+            "candMedian": 1749.8,
+            "speedup": 1.1,
+            "deltaPct": -9,
+            "n": 5
+          }
+        },
+        "firstVisibleDomMs": {
+          "baseReps": [
+            2909.2,
+            1882.1,
+            1865.2
+          ],
+          "candReps": [
+            1877.1,
+            1903.6,
+            1870.2
+          ],
+          "baseMedian": 1882.1,
+          "candMedian": 1877.1,
+          "speedup": 1,
+          "deltaPct": -0.3,
+          "extended": {
+            "baseReps": [
+              2909.2,
+              1882.1,
+              1865.2,
+              2091,
+              1907.3
+            ],
+            "candReps": [
+              1877.1,
+              1903.6,
+              1870.2,
+              1841.7,
+              1796.1
+            ],
+            "baseMedian": 1907.3,
+            "candMedian": 1870.2,
+            "speedup": 1.02,
+            "deltaPct": -1.9,
+            "n": 5
+          }
+        },
+        "allLoadedMs": {
+          "baseReps": [
+            2929.1,
+            1898.4,
+            1880.4
+          ],
+          "candReps": [
+            2003.6,
+            2031.5,
+            2007.1
+          ],
+          "baseMedian": 1898.4,
+          "candMedian": 2007.1,
+          "speedup": 0.95,
+          "deltaPct": 5.7,
+          "extended": {
+            "baseReps": [
+              2929.1,
+              1898.4,
+              1880.4,
+              2108.3,
+              1923.5
+            ],
+            "candReps": [
+              2003.6,
+              2031.5,
+              2007.1,
+              1966.7,
+              1924.4
+            ],
+            "baseMedian": 1923.5,
+            "candMedian": 2003.6,
+            "speedup": 0.96,
+            "deltaPct": 4.2,
+            "n": 5
+          }
+        }
+      },
+      "open-pdf24": {
+        "openResolvedMs": {
+          "baseReps": [
+            1024.9,
+            1029.4,
+            955.9
+          ],
+          "candReps": [
+            90.7,
+            85.8,
+            85.9
+          ],
+          "baseMedian": 1024.9,
+          "candMedian": 85.9,
+          "speedup": 11.93,
+          "deltaPct": -91.6
+        },
+        "firstVisibleDomMs": {
+          "baseReps": [
+            737.4,
+            761.4,
+            697.4
+          ],
+          "candReps": [
+            109.4,
+            96.9,
+            101.3
+          ],
+          "baseMedian": 737.4,
+          "candMedian": 101.3,
+          "speedup": 7.28,
+          "deltaPct": -86.3
+        },
+        "allLoadedMs": {
+          "baseReps": [
+            1024.2,
+            1028.5,
+            955.4
+          ],
+          "candReps": [
+            1061.3,
+            927.5,
+            1050.5
+          ],
+          "baseMedian": 1024.2,
+          "candMedian": 1050.5,
+          "speedup": 0.97,
+          "deltaPct": 2.6
+        }
+      },
+      "open-pdf5": {
+        "openResolvedMs": {
+          "baseReps": [
+            213.8,
+            208.7,
+            182.7
+          ],
+          "candReps": [
+            61,
+            65.4,
+            68.3
+          ],
+          "baseMedian": 208.7,
+          "candMedian": 65.4,
+          "speedup": 3.19,
+          "deltaPct": -68.7
+        },
+        "firstVisibleDomMs": {
+          "baseReps": [
+            163.8,
+            159.5,
+            153.5
+          ],
+          "candReps": [
+            72.9,
+            73.8,
+            82.4
+          ],
+          "baseMedian": 159.5,
+          "candMedian": 73.8,
+          "speedup": 2.16,
+          "deltaPct": -53.7
+        },
+        "allLoadedMs": {
+          "baseReps": [
+            213.1,
+            208,
+            181.7
+          ],
+          "candReps": [
+            183.4,
+            202.1,
+            220.7
+          ],
+          "baseMedian": 208,
+          "candMedian": 202.1,
+          "speedup": 1.03,
+          "deltaPct": -2.8
+        }
+      }
+    }
+  },
+  "interactive": {
+    "n": 3,
+    "tab": {
+      "triggerAt": {
+        "base": [
+          1030.2,
+          945.3,
+          1126.3
+        ],
+        "candidate": [
+          97.8,
+          70.1,
+          89.6
+        ],
+        "baseMedian": 1030.2,
+        "candidateMedian": 89.6
+      },
+      "openResolvedAt": {
+        "base": [
+          1052,
+          1005.4,
+          1178.4
+        ],
+        "candidate": [
+          79.7,
+          56.9,
+          75.6
+        ],
+        "baseMedian": 1052,
+        "candidateMedian": 75.6
+      },
+      "switchActiveMs": {
+        "base": [
+          19.6,
+          57,
+          43.9
+        ],
+        "candidate": [
+          4.2,
+          4.7,
+          5.9
+        ],
+        "baseMedian": 43.9,
+        "candidateMedian": 4.7
+      },
+      "oldTabSettledMs": {
+        "base": [
+          107.2,
+          128.2,
+          137.1
+        ],
+        "candidate": [
+          88.4,
+          91.1,
+          89
+        ],
+        "baseMedian": 128.2,
+        "candidateMedian": 89
+      },
+      "switchBackActiveMs": {
+        "base": [
+          7.9,
+          11.1,
+          6.9
+        ],
+        "candidate": [
+          11.3,
+          11.7,
+          10.8
+        ],
+        "baseMedian": 7.9,
+        "candidateMedian": 11.3
+      },
+      "switchBackSettledMs": {
+        "base": [
+          321.5,
+          304.4,
+          289.8
+        ],
+        "candidate": [
+          304.8,
+          305.3,
+          295.6
+        ],
+        "baseMedian": 304.4,
+        "candidateMedian": 304.8
+      }
+    },
+    "scroll": {
+      "firstVisibleAt": {
+        "base": [
+          891.1,
+          892.9,
+          997.7
+        ],
+        "candidate": [
+          97.1,
+          91.1,
+          91.5
+        ],
+        "baseMedian": 892.9,
+        "candidateMedian": 91.5
+      },
+      "goPageCallMs": {
+        "base": [
+          1.3,
+          1.2,
+          0.3
+        ],
+        "candidate": [
+          0.6,
+          0.6,
+          0.6
+        ],
+        "baseMedian": 1.2,
+        "candidateMedian": 0.6
+      },
+      "nextRafMs": {
+        "base": [
+          19,
+          313.2,
+          13.3
+        ],
+        "candidate": [
+          0.6,
+          12.2,
+          1.1
+        ],
+        "baseMedian": 19,
+        "candidateMedian": 1.1
+      },
+      "targetLoadedAt": {
+        "base": [
+          1148,
+          1342.5,
+          1203
+        ],
+        "candidate": [
+          737.9,
+          724.5,
+          776.8
+        ],
+        "baseMedian": 1203,
+        "candidateMedian": 737.9
+      },
+      "afterStrictAt": {
+        "base": [
+          1321.3,
+          1447,
+          1369.1
+        ],
+        "candidate": [
+          892.8,
+          870.8,
+          896
+        ],
+        "baseMedian": 1369.1,
+        "candidateMedian": 892.8
+      },
+      "afterStrictLoaded": [
+        24,
+        24,
+        24
+      ],
+      "scrollEight": {
+        "candidate": [
+          0.6,
+          12.2,
+          1.1,
+          1.5,
+          5.7,
+          1.3,
+          349,
+          282.8
+        ],
+        "candidateMedian": 3.6,
+        "candidateHigh250": 2,
+        "base13": [
+          19,
+          313.2,
+          13.3,
+          18.1,
+          315.5,
+          0.9,
+          1.4,
+          266.5,
+          10.1,
+          10.6,
+          11.6,
+          10.2,
+          10
+        ],
+        "baseMedian": 11.6,
+        "baseHigh250": 3
+      }
+    },
+    "input": {
+      "openResolvedAt": {
+        "base": [
+          2180.7,
+          2584,
+          2614.4
+        ],
+        "candidate": [
+          1697.7,
+          1721.3,
+          1700.5
+        ],
+        "baseMedian": 2584,
+        "candidateMedian": 1700.5
+      },
+      "ackMs": {
+        "base": [
+          1711.7,
+          2611.6,
+          1674.4
+        ],
+        "candidate": [
+          1692.2,
+          1626.3,
+          1611.8
+        ],
+        "baseMedian": 1711.7,
+        "candidateMedian": 1626.3
+      },
+      "settledAt": {
+        "base": [
+          8136.6,
+          8954.7,
+          7441.2
+        ],
+        "candidate": [
+          6104.2,
+          6092.9,
+          6013.4
+        ],
+        "baseMedian": 8136.6,
+        "candidateMedian": 6092.9
+      },
+      "firstVisibleAt": {
+        "base": [
+          2179.4,
+          2569.8,
+          2601.3
+        ],
+        "candidate": [
+          6017.9,
+          5982.3,
+          5929.8
+        ],
+        "baseMedian": 2569.8,
+        "candidateMedian": 5982.3
+      }
+    }
+  },
+  "fallback": {
+    "partialFail": {
+      "openMs": 91,
+      "waitedMs": 30226.6,
+      "finalLoaded": 24,
+      "atEndStrict": true,
+      "consoleErrors": 0
+    },
+    "disabledPdf24": {
+      "openMs": 14400.6,
+      "finalLoaded": 24,
+      "atEndStrict": true,
+      "consoleErrors": 0
+    },
+    "disabledDocx5": {
+      "openMs": 3868.1,
+      "finalLoaded": 5,
+      "atEndStrict": true,
+      "consoleErrors": 0
+    },
+    "moduleNullPdf24": {
+      "openMs": 10794.5,
+      "finalLoaded": 24,
+      "atEndStrict": true,
+      "consoleErrors": 0
+    }
+  },
+  "pendingClose": {
+    "triggerAt": 109.3,
+    "closeMs": 114.3,
+    "closeErr": null,
+    "afterCloseTabs": 0,
+    "afterCloseLoaded": 0,
+    "afterCloseDocName": "—",
+    "busyAfterClose": "tab-1",
+    "busyAfter3s": null,
+    "reopenValue": true,
+    "waitStrictMs": 174.2,
+    "afterReopenLoaded": 5,
+    "consoleErrors": 0
+  },
+  "fidelity": {
+    "-docx": {
+      "pages": 5,
+      "allEqual": true
+    },
+    "-pdf24": {
+      "pages": 24,
+      "allEqual": true
+    },
+    "-pdf5": {
+      "pages": 5,
+      "allEqual": true
+    }
+  },
+  "functional": {
+    "summary": {
+      "passed": 60,
+      "failed": 2,
+      "total": 62,
+      "fatalError": null
+    },
+    "failed": [
+      "edit/undo-restores-html",
+      "edit/redo-restores-bold-html"
+    ],
+    "consoleCounts": {
+      "total": 0,
+      "errors": 0,
+      "exceptions": 0,
+      "logErrors": 0
+    },
+    "fatalError": null
+  },
+  "printOrder": {
+    "checks": {
+      "mainChangedBecauseRound3": true,
+      "duplexPlanUnchanged": true,
+      "printServiceUnchanged": true,
+      "sidecarUnchanged": true,
+      "allDuplexPlansMatchBaseline": true,
+      "preparedOrderMatchesSelected": true,
+      "preparedFilesExist": true
+    },
+    "prepared": {
+      "requested": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "count": 4,
+      "pageOrder": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "names": [
+        "docx-page-1.png",
+        "docx-page-2.png",
+        "docx-page-3.png",
+        "docx-page-5.png"
+      ],
+      "ms": 225
+    },
+    "error": null
+  }
+}

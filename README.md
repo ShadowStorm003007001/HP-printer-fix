@@ -145,3 +145,10 @@ Windows 11 中文桌面小应用：打开 `.docx` / `.pdf`，DOCX 可编辑，PD
 - 回归：功能 parity 60 PASS/2 FAIL（两个失败基线已有，textMatches=true）；undo/redo 逐页像素精确；fitz disabled/null/runtime 注入回退正常；print order/duplex 规划不变；本轮未真实打印。
 - 限制：600ms 停顿后进入重建时再输入，ack 仍 ~2.38s（基线 2.64s，同量级）；pdf24 open 948.5→986.5ms（+4%，同量级）；候选加粗后字缘与旧路径非逐像素同（SSIM 均值 .951），未 OCR。
 - 独立审计报告 docs/PERF-ROUND2.md，证据 docs/perf-round2-evidence/（results/ 与 scripts/），详细见 ACCEPTANCE §30。
+
+
+## 第三轮流式预览优化（2027-01-01 23:15）
+
+- 分支 `perf/preview-streaming-round3`：54c885c（首批页先显示/逐页 page-ready）、ca203b0（PDF 预取失败回退 + page-ready 唤醒）、5582e16（chunked prefetch 消除全载回归）。独立 perf-auditor task-12 R5 **PASS**（已测范围无阻断）。
+- R5 中位：PDF24 open 1024.9→85.9ms（11.93×）、firstVisible 737.4→101.3ms（7.28×）、allLoaded +2.6%；PDF5 open 3.19×、firstVisible 2.16×；DOCX5首图约1.0×、allLoaded +4.2–5.7%（首屏无收益）；PDF由PyMuPDF小块直出，DOCX需LibreOffice整篇转换是根本差异。
+- 未真实打印；逐页 PNG 哈希与基线一致；部分 fitz 失败回退/禁用 fitz/禁用模块均最终全载入；详见 ACCEPTANCE §31、docs/PERF-ROUND3.md、docs/perf-round3-evidence/。

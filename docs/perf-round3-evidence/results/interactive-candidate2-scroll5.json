@@ -1,0 +1,1804 @@
+{
+  "schema": "perf-preview-audit-interactive-v1",
+  "label": "candidate2-scroll5",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate2-src",
+  "startedAt": "2027-01-01T14:53:00.567Z",
+  "scenarios": {
+    "scroll": {
+      "runs": [
+        {
+          "rep": 1,
+          "status": "ok",
+          "data": {
+            "timeline": [],
+            "firstVisibleAt": 285.7,
+            "beforeScroll": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "windowTriggered": true,
+            "goPageCallMs": 2.9,
+            "scrollTopBefore": 0,
+            "scrollTopAfterCall": 21854.666015625,
+            "pageInputAfterCall": "20",
+            "nextRafMs": 358.5,
+            "afterRaf": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "targetLoadedAt": 1821.9,
+            "openResult": true,
+            "openResolvedAt": 1821.9,
+            "afterOpen": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 20,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 12556688,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 4,
+              "hasImageCount": 20,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 20,
+                "visibleImgs": 20,
+                "placeholders": 24,
+                "placeholdersShown": 4,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "allLoadedAt": null,
+            "afterStrictAt": 1986.3,
+            "afterStrict": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "afterStable600": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "scrollAfter": 21854.666015625,
+            "currentPageAfter": 20,
+            "elapsed": 2852.1
+          },
+          "consoleErrors": []
+        },
+        {
+          "rep": 2,
+          "status": "ok",
+          "data": {
+            "timeline": [],
+            "firstVisibleAt": 328.4,
+            "beforeScroll": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "windowTriggered": true,
+            "goPageCallMs": 0.8,
+            "scrollTopBefore": 0,
+            "scrollTopAfterCall": 21854.666015625,
+            "pageInputAfterCall": "20",
+            "nextRafMs": 1.7,
+            "afterRaf": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "targetLoadedAt": 1765.3,
+            "openResult": true,
+            "openResolvedAt": 1765.3,
+            "afterOpen": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 20,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 12556688,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 4,
+              "hasImageCount": 20,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 20,
+                "visibleImgs": 20,
+                "placeholders": 24,
+                "placeholdersShown": 4,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "allLoadedAt": null,
+            "afterStrictAt": 1918.3,
+            "afterStrict": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "afterStable600": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "scrollAfter": 21854.666015625,
+            "currentPageAfter": 20,
+            "elapsed": 2776.3
+          },
+          "consoleErrors": []
+        },
+        {
+          "rep": 3,
+          "status": "ok",
+          "data": {
+            "timeline": [],
+            "firstVisibleAt": 177.7,
+            "beforeScroll": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "windowTriggered": true,
+            "goPageCallMs": 2.7,
+            "scrollTopBefore": 0,
+            "scrollTopAfterCall": 21854.666015625,
+            "pageInputAfterCall": "20",
+            "nextRafMs": 442.7,
+            "afterRaf": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "targetLoadedAt": 2073.6,
+            "openResult": true,
+            "openResolvedAt": 2073.6,
+            "afterOpen": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 20,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 12556688,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 4,
+              "hasImageCount": 20,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 20,
+                "visibleImgs": 20,
+                "placeholders": 24,
+                "placeholdersShown": 4,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "allLoadedAt": null,
+            "afterStrictAt": 2238.2,
+            "afterStrict": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "afterStable600": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "scrollAfter": 21854.666015625,
+            "currentPageAfter": 20,
+            "elapsed": 3134.3
+          },
+          "consoleErrors": []
+        },
+        {
+          "rep": 4,
+          "status": "ok",
+          "data": {
+            "timeline": [],
+            "firstVisibleAt": 243.9,
+            "beforeScroll": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "windowTriggered": true,
+            "goPageCallMs": 0.6,
+            "scrollTopBefore": 0,
+            "scrollTopAfterCall": 21854.666015625,
+            "pageInputAfterCall": "20",
+            "nextRafMs": 435.7,
+            "afterRaf": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "targetLoadedAt": 1692.2,
+            "openResult": true,
+            "openResolvedAt": 1692.2,
+            "afterOpen": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 20,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 12556688,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 4,
+              "hasImageCount": 20,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 20,
+                "visibleImgs": 20,
+                "placeholders": 24,
+                "placeholdersShown": 4,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "allLoadedAt": null,
+            "afterStrictAt": 1850.5,
+            "afterStrict": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "afterStable600": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "scrollAfter": 21854.666015625,
+            "currentPageAfter": 20,
+            "elapsed": 2699.5
+          },
+          "consoleErrors": []
+        },
+        {
+          "rep": 5,
+          "status": "ok",
+          "data": {
+            "timeline": [],
+            "firstVisibleAt": 143.6,
+            "beforeScroll": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "windowTriggered": true,
+            "goPageCallMs": 1.7,
+            "scrollTopBefore": 0,
+            "scrollTopAfterCall": 21854.666015625,
+            "pageInputAfterCall": "20",
+            "nextRafMs": 0.7,
+            "afterRaf": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "targetLoadedAt": 1557,
+            "openResult": true,
+            "openResolvedAt": 1557.1,
+            "afterOpen": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 20,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 12556688,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 4,
+              "hasImageCount": 20,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 20,
+                "visibleImgs": 20,
+                "placeholders": 24,
+                "placeholdersShown": 4,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "allLoadedAt": null,
+            "afterStrictAt": 1704.5,
+            "afterStrict": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "afterStable600": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "scrollAfter": 21854.666015625,
+            "currentPageAfter": 20,
+            "elapsed": 2515.5
+          },
+          "consoleErrors": []
+        }
+      ],
+      "errors": []
+    }
+  },
+  "finishedAt": "2027-01-01T14:53:33.267Z"
+}

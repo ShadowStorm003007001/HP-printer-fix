@@ -1,0 +1,88 @@
+{
+  "schema": "perf-preview-audit-pixel-v1",
+  "label": "preview-candidate-pdf5",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src",
+  "startedAt": "2027-01-01T14:39:15.185Z",
+  "git": {
+    "head": null,
+    "note": "isolated snapshot; source hash recorded in report"
+  },
+  "stages": {
+    "before": {
+      "pages": [
+        {
+          "page": 1,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-candidate-pdf5\\before-page1.png",
+          "bytes": 197726,
+          "sha256": "967061b5ed49419e5b77cbeea7d6f40a432cd62ea29379a4212644c6eb287c57"
+        },
+        {
+          "page": 2,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-candidate-pdf5\\before-page2.png",
+          "bytes": 368138,
+          "sha256": "6a3cfa751c582d090fb3d7d58c4a00b8bb7b97aa334be3898e1c8dfa175c24be"
+        },
+        {
+          "page": 3,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-candidate-pdf5\\before-page3.png",
+          "bytes": 331588,
+          "sha256": "b68a7efbba537b5ecd046bf0db5a6b6bf312756608ab8d234e6eec664c05ddd2"
+        },
+        {
+          "page": 4,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-candidate-pdf5\\before-page4.png",
+          "bytes": 509682,
+          "sha256": "118d76869d4c76fe06da98d54e1e9214b64011d716fad4df14beae1a4b053194"
+        },
+        {
+          "page": 5,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\page-images\\preview-candidate-pdf5\\before-page5.png",
+          "bytes": 282291,
+          "sha256": "1d10a1bef7722484583be80ceddf8e47d204ab82a07e870b65379cab7e1464c0"
+        }
+      ],
+      "openMs": 73.3,
+      "loadedMs": 271.4,
+      "snap": {
+        "activeTabId": "tab-1",
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "pdf5.pdf",
+            "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+            "kind": "pdf",
+            "dirty": false
+          }
+        ],
+        "version": 1,
+        "pageCount": 5,
+        "pageEls": 5,
+        "loaded": 5,
+        "natural": [
+          [
+            1654,
+            2339
+          ],
+          [
+            1654,
+            2339
+          ]
+        ],
+        "srcChars": 2252682,
+        "busy": null,
+        "refreshTimer": false,
+        "zoom": 100,
+        "zoomY": 100,
+        "canUndo": false,
+        "canRedo": false,
+        "dirty": false,
+        "missingFonts": 0
+      },
+      "missingFonts": [],
+      "version": 1
+    }
+  },
+  "checks": {},
+  "consoleErrors": [],
+  "finishedAt": "2027-01-01T14:39:17.961Z"
+}

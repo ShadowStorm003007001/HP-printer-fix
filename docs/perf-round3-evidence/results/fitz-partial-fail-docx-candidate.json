@@ -1,0 +1,195 @@
+{
+  "schema": "perf-preview-audit-fitz-fault-v1",
+  "label": "fitz-partial-fail-docx-candidate",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src",
+  "preload": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\fitz-partial-fail-preload.cjs",
+  "waitMs": 25000,
+  "startedAt": "2027-01-01T14:30:20.817Z",
+  "scenarios": {
+    "partial-failure": {
+      "status": "ok",
+      "data": {
+        "openMs": 2712.5,
+        "openResult": true,
+        "openError": null,
+        "afterOpen": {
+          "snap": {
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "docx5.docx",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                "kind": "docx",
+                "dirty": false
+              }
+            ],
+            "version": 1,
+            "pageCount": 5,
+            "pageEls": 5,
+            "loaded": 0,
+            "natural": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "srcChars": 0,
+            "busy": "tab-1",
+            "refreshTimer": false,
+            "zoom": 100,
+            "zoomY": 100,
+            "canUndo": false,
+            "canRedo": false,
+            "dirty": false,
+            "missingFonts": 0
+          },
+          "dom": {
+            "pageDoms": 5,
+            "imgs": 5,
+            "loaded": 0,
+            "natural": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "placeholdersShown": 5,
+            "placeholderTexts": [
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…"
+            ],
+            "loadingHidden": true,
+            "docName": "docx5.docx"
+          },
+          "version": 1,
+          "activeTabId": "tab-1",
+          "metaPageCount": 5,
+          "metaEditable": true,
+          "metaRevision": 0,
+          "keysAllCurrent": false,
+          "pendingCount": 5,
+          "hasImageCount": 0,
+          "busy": "tab-1",
+          "refreshTimer": false
+        },
+        "waitedMs": 25156.9,
+        "final": {
+          "snap": {
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "docx5.docx",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                "kind": "docx",
+                "dirty": false
+              }
+            ],
+            "version": 1,
+            "pageCount": 5,
+            "pageEls": 5,
+            "loaded": 5,
+            "natural": [
+              [
+                1270,
+                1796
+              ],
+              [
+                1270,
+                1796
+              ]
+            ],
+            "srcChars": 948714,
+            "busy": null,
+            "refreshTimer": false,
+            "zoom": 100,
+            "zoomY": 100,
+            "canUndo": false,
+            "canRedo": false,
+            "dirty": false,
+            "missingFonts": 1
+          },
+          "dom": {
+            "pageDoms": 5,
+            "imgs": 5,
+            "loaded": 5,
+            "natural": [
+              [
+                1270,
+                1796
+              ],
+              [
+                1270,
+                1796
+              ],
+              [
+                1270,
+                1796
+              ],
+              [
+                1270,
+                1796
+              ],
+              [
+                1270,
+                1796
+              ]
+            ],
+            "placeholdersShown": 0,
+            "placeholderTexts": [
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…"
+            ],
+            "loadingHidden": true,
+            "docName": "docx5.docx"
+          },
+          "version": 1,
+          "activeTabId": "tab-1",
+          "metaPageCount": 5,
+          "metaEditable": true,
+          "metaRevision": 0,
+          "keysAllCurrent": true,
+          "pendingCount": 0,
+          "hasImageCount": 5,
+          "busy": null,
+          "refreshTimer": false
+        },
+        "noDomChangeForMs": 10012.6,
+        "atEndStrict": true
+      },
+      "consoleErrors": [],
+      "stdio": {
+        "stdout": "\r\n",
+        "stderr": "\r\nDevTools listening on ws://127.0.0.1:52290/devtools/browser/448862bc-4a19-4d49-98bd-9a1c73563b39\r\n[HP printer fix] PyMuPDF 页面渲染失败，回退编辑器位图： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] PyMuPDF 页面渲染失败，回退编辑器位图： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] PyMuPDF 页面渲染失败，回退编辑器位图： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] PyMuPDF 页面渲染失败，回退编辑器位图： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n"
+      }
+    }
+  },
+  "finishedAt": "2027-01-01T14:30:48.548Z"
+}

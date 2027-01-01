@@ -1,0 +1,232 @@
+{
+  "schema": "perf-preview-audit/print-order-audit/v1",
+  "finishedAt": "2027-01-01T14:39:50.785Z",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src",
+  "label": "preview-candidate",
+  "sourceHashes": {
+    "src/main.js": {
+      "candidate": "2a1a31ff52b58f633cba31374577e8229b44dca7a37a24de8ac783a99acff7d7",
+      "baseline": "b3b4231d4226cb68eb116967c771ddfbe843537ff2ed7f7e5898aa367c45d26e",
+      "equal": false
+    },
+    "src/lib/duplex-plan.js": {
+      "candidate": "a199aeccbbbaa63fa6fca201d0b07b5001b66f8b26751d978b842fc08942eeab",
+      "baseline": "a199aeccbbbaa63fa6fca201d0b07b5001b66f8b26751d978b842fc08942eeab",
+      "equal": true
+    },
+    "src/lib/print-service.js": {
+      "candidate": "9b82aaed79e1dab0c5bd502e07e1719fe8f9254c122e604ce24ef19bc130fb53",
+      "baseline": "9b82aaed79e1dab0c5bd502e07e1719fe8f9254c122e604ce24ef19bc130fb53",
+      "equal": true
+    },
+    "src/lib/fitz_sidecar.py": {
+      "candidate": "050f85767cccc56e1a147af05974c0c6ae83275848b12f071d1d47f479377a5a",
+      "baseline": "050f85767cccc56e1a147af05974c0c6ae83275848b12f071d1d47f479377a5a",
+      "equal": true
+    }
+  },
+  "cases": {
+    "5-all": {
+      "selected": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "duplexOddPass": [
+        1,
+        3,
+        5
+      ],
+      "duplexEvenDescending": [
+        4,
+        2
+      ],
+      "duplexBackPlan": [
+        0,
+        4,
+        2
+      ],
+      "duplexBackPlanMatchesBaseline": true,
+      "blankCount": 1
+    },
+    "5-range-1-3-5": {
+      "selected": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "duplexOddPass": [
+        1,
+        3,
+        5
+      ],
+      "duplexEvenDescending": [
+        2
+      ],
+      "duplexBackPlan": [
+        0,
+        0,
+        2
+      ],
+      "duplexBackPlanMatchesBaseline": true,
+      "blankCount": 2
+    },
+    "24-all": {
+      "selected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "duplexOddPass": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23
+      ],
+      "duplexEvenDescending": [
+        24,
+        22,
+        20,
+        18,
+        16,
+        14,
+        12,
+        10,
+        8,
+        6,
+        4,
+        2
+      ],
+      "duplexBackPlan": [
+        24,
+        22,
+        20,
+        18,
+        16,
+        14,
+        12,
+        10,
+        8,
+        6,
+        4,
+        2
+      ],
+      "duplexBackPlanMatchesBaseline": true,
+      "blankCount": 0
+    },
+    "odd-only-1-3-5": {
+      "selected": [
+        1,
+        3,
+        5
+      ],
+      "duplexOddPass": [
+        1,
+        3,
+        5
+      ],
+      "duplexEvenDescending": [],
+      "duplexBackPlan": [
+        0,
+        0,
+        0
+      ],
+      "duplexBackPlanMatchesBaseline": true,
+      "blankCount": 3
+    },
+    "even-only-2-4": {
+      "selected": [
+        2,
+        4
+      ],
+      "duplexOddPass": [],
+      "duplexEvenDescending": [
+        4,
+        2
+      ],
+      "duplexBackPlan": [
+        4,
+        2
+      ],
+      "duplexBackPlanMatchesBaseline": true,
+      "blankCount": 0
+    },
+    "single-3": {
+      "selected": [
+        3
+      ],
+      "duplexOddPass": [
+        3
+      ],
+      "duplexEvenDescending": [],
+      "duplexBackPlan": [
+        0
+      ],
+      "duplexBackPlanMatchesBaseline": true,
+      "blankCount": 1
+    }
+  },
+  "checks": {
+    "mainChangedBecauseRound3": true,
+    "duplexPlanUnchanged": true,
+    "printServiceUnchanged": true,
+    "sidecarUnchanged": true,
+    "allDuplexPlansMatchBaseline": true,
+    "preparedOrderMatchesSelected": true,
+    "preparedFilesExist": true
+  },
+  "prepared": {
+    "requested": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "count": 4,
+    "pageOrder": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "names": [
+      "docx-page-1.png",
+      "docx-page-2.png",
+      "docx-page-3.png",
+      "docx-page-5.png"
+    ],
+    "ms": 312
+  }
+}
