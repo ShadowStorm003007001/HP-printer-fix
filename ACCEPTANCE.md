@@ -298,3 +298,22 @@
 - 实测（生产 `src/main.js`，`--no-sandbox --remote-debugging-port=9222`，主进程 pid 2944）：先在已有窗口打开 5 页 DOCX → tab1；用第二个 Electron 进程带 5 页 PDF 路径启动 → 次进程 `WaitForExit=True, exitcode=0`，只有一个主窗口（pid 2944 且变前台），`appState.tabs=[纸序双面打印验收样张.docx, 纸序双面打印验收样张.pdf]`、active=tab-2、pageCount=5。再用第二进程带 `.tmp-test\新文档.docx` → tabs 依次为 `[纸序双面打印验收样张.docx, 纸序双面打印验收样张.pdf, 新文档.docx]`、active=tab-3、pageCount=5，仍只有一个窗口/同一组 Electron 进程。
 - 证据：`docs/screenshots/52-single-instance-new-document-new-tab.png`（2 标签）、`53-single-instance-three-tabs-appended.png`（3 标签）。
 - 说明：旧版本曾因本机 `app.getPath(userData)` 崩溃而临时移除单实例锁；把 userData 设到自定义目录后，`requestSingleInstanceLock()` 在本机正常，本轮已恢复并实测。未重跑打印/编辑（未改这些代码）。
+
+
+## 24. 打开文档不再全屏遮罩、标签内载入、全部页面一次载完（2027-01-01 11:45–12:05，用户 m03462）
+
+- 用户原话：“打开新文件时的提示弹窗不要占据整个应用，类似WPS，只在那一个任务框里加载，不影响其他文档的阅读，并且一次性把所有页面加载出来，不要翻到下面下面还没加载出来”。
+- 实现：
+  - `src/main.js`：`openPath` 在 `await candidate.init()` 之后、加入 docs 之前检查 `printInProgress`（若正在打印则关闭 candidate 并报“正在打印，完成或取消当前打印后再打开别的文档。”）；IPC `doc:open` 改为 `wrap(..., false)`，不进入全局串行 jobs 队列，后台初始化不再阻塞旧文档的翻页、切换等队列操作。其余 doc IPC 仍由原队列串行。
+  - `src/renderer/app.js`：新增 `openingTabs`、`openingSeq`、`pageLoadToken`、`pageLoadBusyTabId`、`openChain`；重写 `renderTabs`，在所有 tabs 后面渲染 `.doc-tab.doc-tab-opening` 占位（名字、DOCX/PDF、`打开中…`、aria-busy，无关闭按钮），并在活动标签上显示 `doc-tab-progress` 的“载入中…”。`openDocument` 不再 showLoading/hideLoading，不再设 app.inert；开头 addOpeningTab，成功后 removeOpeningTab→若打开的这段时间里用户仍停留在旧 tab 则再次 captureActiveTabView（保留用户刚翻到的页面）→adoptTabState→toast→await startAllPagesLoad→updateCurrentPage；失败时移除占位并 showOpError。
+  - `requestOpenPaths` 改用独立 `openChain` 串行（每项前等 opChain）；startup-file 改走 requestOpenPaths。`ensurePage` 改为可 await 的 async 单飞函数（`pendingPromise` 去重，load 事件后才算完成）；`rebuildPages` 的 po 增加 pendingPromise 并在 rAF 后 scheduleRefresh(0)；`scheduleRefresh` 现在调用 refreshVisiblePages()+startAllPagesLoad()；新增 `startAllPagesLoad`：以 token/version/tabId 保护、按从第1页到最后一页顺序 await ensurePage 全部页，期间当前标签显示“载入中…”，完成（或 token 过期）后清 busy。切标签、缩放、编辑/保存重开等令版本或 pageEls 变时，旧代次自动停止，新代次重新载全部页。
+  - `src/renderer/style.css` 追加 `.doc-tab-opening`（虚线边、浅底、默认光标）、`.doc-tab-progress`（小号棕字）。
+- 实测（生产 main 重启后 CDP 9222，5 页中文 DOCX / 5 页 PDF / 24 页《文档排版样本册》PDF）：
+  - 欢迎页：loading.hidden=true；app.inert=false。
+  - await openDocument(DOCX)：全程无全屏 loading；完成后 pageEls 5 页 hasImage 全 true、5 张 .page img naturalHeight 全 1796、无可见 placeholder；耗时约 13.9 秒（全页预载计入打开等待）。
+  - 再从 tab1 打开 5 页 PDF：调用后 6ms 即观测到 `.doc-tab-opening` 文本“纸序双面打印验收样张.pdf / PDF / 打开中…”，loading.hidden=true、app.inert=false、active 仍为 tab1；此时 goPage(3) 立即生效，旧 DOCX 正常显示第3页（截图54、55）；打开完成后 tabs=2、active=tab2、5 页 img naturalHeight 全 2339、无占位。
+  - 再打开 24 页《文档排版样本册》PDF：约 10.5 秒完成全页预载；pageCount=24、pageEls 24 页 hasImage 全 true、24 张 img naturalHeight 全 2339、不可见 placeholder 0；此前未滚动到第2页以下（截图56）。切到 tab1 后其5页也全 loaded；切回24页标签并 setZoom(50)→全24页再次 loaded，setZoom(100)→全24页 loaded。
+  - 打开期间仍可切换其他已打开标签：打开新文档占位出现后点击 tab2，active 立即变 tab2（opening 占位仍保持、loading.hidden=true）；该次打开完成后新标签（tab-5）按原逻辑成为 active，4 tabs，busy=null，全页 loaded。
+  - 视图重捕获：从24页标签 page1开始打开新文档，占位出现后在旧标签 goPage(5)；打开完成后切回该旧标签，currentPage=5、pageInput=5、zoom50，24页仍全部 loaded（修复了“打开期间旧文档翻页被丢弃”的边角）。
+- 剩余限制/未测：全页 raster 解码按页串行，打开/缩放/切换后的“载入中…”阶段仍需数秒（5页 docx 约13.9s、24页 PDF 约10.5s；因机器/字体/缓存而异），期间旧文档仍可读；未单独测“打开期间编辑并保存旧文档”的并发组合。标签内“载入中…”出现在 doc:open 返回之后的全页渲染阶段，引擎初始化阶段由“打开中…”占位标签表示。
+- 证据：docs/screenshots/54-per-tab-opening-placeholder.png、55-old-doc-navigation-during-open.png、56-all-24-pages-loaded.png、57-five-page-pdf-all-loaded.png。

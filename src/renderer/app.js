@@ -70,6 +70,11 @@ let zoomPresets = [50, 75, 100, 125, 150, 200, 300];
 let tabViews = new Map(); // 每个标签页记住自己的缩放、滚动位置、已关闭的提示状态
 let tabsSig = '';
 let pendingScrollTop = null; // 下一次 rebuildPages 的 rAF 要恢复的像素滚动位置
+let openingTabs = []; // 正在后台打开的新文档占位标签：{id,name,kind}（不占全屏遮罩）
+let openingSeq = 0;
+let pageLoadToken = 0; // 全页加载代次：切换标签/重建页面会令旧代次自动停止
+let pageLoadBusyTabId = null; // 当前正在逐页载入的标签（该标签显示“载入中…”）
+let openChain = Promise.resolve(); // 打开文档的专用队列，不阻塞当前文档的阅读/切换
 
 function errText(e) {
   if (!e) return '未知错误';
@@ -254,11 +259,12 @@ function renderTabs(s) {
   if (!ui.docTabs) return;
   const tabs = Array.isArray(s && s.tabs) ? s.tabs : [];
   const active = (s && s.activeTabId) || null;
-  const sig = JSON.stringify([active, tabs.map(t => [t.id, t.name, t.kind, !!t.dirty])]);
+  const openings = openingTabs;
+  const sig = JSON.stringify([active, tabs.map(t => [t.id, t.name, t.kind, !!t.dirty]), openings.map(o => [o.id, o.name, o.kind]), pageLoadBusyTabId]);
   if (sig === tabsSig) return;
   tabsSig = sig;
   ui.docTabs.textContent = '';
-  if (!tabs.length) { ui.docTabs.hidden = true; return; }
+  if (!tabs.length && !openings.length) { ui.docTabs.hidden = true; return; }
   ui.docTabs.hidden = false;
   for (const tab of tabs) {
     const item = document.createElement('div');
@@ -272,10 +278,23 @@ function renderTabs(s) {
     const kind = document.createElement('span'); kind.className = 'doc-tab-kind'; kind.textContent = tab.kind === 'docx' ? 'DOCX' : 'PDF';
     main.append(name, kind);
     if (tab.dirty) { const dot = document.createElement('span'); dot.className = 'doc-tab-dirty'; dot.title = '有未保存修改'; dot.setAttribute('aria-label', '有未保存修改'); main.append(dot); }
+    if (tab.id === pageLoadBusyTabId) { const ld = document.createElement('span'); ld.className = 'doc-tab-progress'; ld.textContent = '载入中…'; main.append(ld); }
     const close = document.createElement('button');
     close.type = 'button'; close.className = 'doc-tab-close'; close.dataset.tabClose = tab.id;
     close.setAttribute('aria-label', '关闭 ' + (tab.name || '文档')); close.title = '关闭标签页'; close.textContent = '×';
     item.append(main, close); ui.docTabs.append(item);
+  }
+  for (const o of openings) {
+    const item = document.createElement('div');
+    item.className = 'doc-tab doc-tab-opening';
+    item.dataset.openingId = o.id;
+    item.title = '正在打开 ' + (o.name || '文档') + '…';
+    item.setAttribute('aria-busy', 'true');
+    const main = document.createElement('div'); main.className = 'doc-tab-main';
+    const name = document.createElement('span'); name.className = 'doc-tab-name'; name.textContent = o.name || '文档';
+    const kind = document.createElement('span'); kind.className = 'doc-tab-kind'; kind.textContent = o.kind === 'docx' ? 'DOCX' : 'PDF';
+    const wait = document.createElement('span'); wait.className = 'doc-tab-progress'; wait.textContent = '打开中…';
+    main.append(name, kind, wait); item.append(main); ui.docTabs.append(item);
   }
   const add = document.createElement('button'); add.type = 'button'; add.className = 'doc-tab-new'; add.id = 'btnTabNew';
   add.textContent = '＋'; add.title = '打开另一个文档（Ctrl+O）'; add.setAttribute('aria-label', '打开另一个文档');
@@ -396,7 +415,7 @@ function invalidatePageImages() {
 
 function scheduleRefresh(delay) {
   if (refreshTimer) clearTimeout(refreshTimer);
-  refreshTimer = setTimeout(() => { refreshTimer = 0; refreshVisiblePages(); }, delay);
+  refreshTimer = setTimeout(() => { refreshTimer = 0; refreshVisiblePages(); startAllPagesLoad(); }, delay);
 }
 
 function rebuildPages(prevPage) {
@@ -428,7 +447,7 @@ function rebuildPages(prevPage) {
     const label = document.createElement('span');
     label.className = 'page-label';
     label.textContent = '第 ' + (i + 1) + ' 页';
-    const po = { el: pe, img, ph, label, index: i, key: null, pendingKey: null, requestId: 0, hasImage: false };
+    const po = { el: pe, img, ph, label, index: i, key: null, pendingKey: null, pendingPromise: null, requestId: 0, hasImage: false };
     img.addEventListener('load', () => {
       po.hasImage = true;
       img.style.visibility = 'visible';
@@ -456,37 +475,56 @@ function rebuildPages(prevPage) {
     updateCurrentPage();
     refreshVisiblePages();
   });
+  scheduleRefresh(0);
 }
 
 function ensurePage(i) {
   const po = pageEls[i];
-  if (!po || !meta) return;
+  if (!po || !meta) return Promise.resolve(false);
   const sz = (meta.pageSizesPx || [])[i] || { width: 800, height: 1000 };
   const factor = Math.max(1.6, (zoom / 100) * 1.25);
   const pw = Math.round(Math.min(2400, Math.max(800, sz.width * factor)));
   const key = appState.version + ':' + pw + ':' + meta.path;
-  if (po.key === key || po.pendingKey === key) return;
+  if (po.key === key) return Promise.resolve(true);
+  if (po.pendingKey === key && po.pendingPromise) return po.pendingPromise;
   po.pendingKey = key;
   const rid = ++po.requestId;
   const epoch = appState.version;
-  api.invoke('doc:render-page', i + 1, pw).then((r) => {
-    if (rid !== po.requestId) return;
-    if (!appState || appState.version !== epoch) return;
-    if (!r || !r.ok) throw new Error((r && r.error) || '页面渲染失败');
-    po.img.src = r.dataUrl;
-    po.key = key;
-    po.pendingKey = null;
-    po.ph.classList.remove('error');
-    if (po.hasImage) po.ph.hidden = true;
-  }).catch((e) => {
-    if (rid !== po.requestId) return;
-    po.pendingKey = null;
-    if (!po.hasImage) {
-      po.ph.hidden = false;
-      po.ph.classList.add('error');
-      po.ph.textContent = '无法显示此页：' + errText(e);
+  const promise = (async () => {
+    try {
+      const r = await api.invoke('doc:render-page', i + 1, pw);
+      if (rid !== po.requestId || !appState || appState.version !== epoch) return false;
+      if (!r || !r.ok) throw new Error((r && r.error) || '页面渲染失败');
+      po.img.src = r.dataUrl;
+      po.key = key;
+      po.pendingKey = null;
+      po.ph.classList.remove('error');
+      if (po.hasImage) po.ph.hidden = true;
+      if (!po.hasImage) {
+        await new Promise((resolve) => {
+          let done = false;
+          const finish = () => { if (done) return; done = true; resolve(); };
+          po.img.addEventListener('load', finish, { once: true });
+          po.img.addEventListener('error', finish, { once: true });
+          setTimeout(finish, 5000);
+        });
+      }
+      return !!po.hasImage;
+    } catch (e) {
+      if (rid !== po.requestId) return false;
+      po.pendingKey = null;
+      if (!po.hasImage) {
+        po.ph.hidden = false;
+        po.ph.classList.add('error');
+        po.ph.textContent = '无法显示此页：' + errText(e);
+      }
+      return false;
+    } finally {
+      if (po.pendingPromise === promise) po.pendingPromise = null;
     }
-  });
+  })();
+  po.pendingPromise = promise;
+  return promise;
 }
 
 function refreshVisiblePages() {
@@ -499,6 +537,39 @@ function refreshVisiblePages() {
     const r = po.el.getBoundingClientRect();
     if (r.bottom >= top && r.top <= bottom) ensurePage(po.index);
   }
+}
+
+// 一次把当前标签的全部页面都载出来，而不是等滚到下面才加载。
+// 返回 Promise<boolean>；任何重建/切换/新代次会让旧循环自动停止。
+function startAllPagesLoad() {
+  if (!meta || !pageEls.length) return Promise.resolve(true);
+  if (pageEls.every(po => !!po.key)) return Promise.resolve(true);
+  const token = ++pageLoadToken;
+  const list = pageEls;
+  const epoch = appState.version;
+  const tabId = appState.activeTabId || null;
+  if (pageLoadBusyTabId !== tabId) {
+    pageLoadBusyTabId = tabId;
+    tabsSig = '';
+    renderTabs(appState);
+  }
+  return (async () => {
+    let ok = true;
+    try {
+      for (let i = 0; i < list.length; i++) {
+        if (token !== pageLoadToken || list !== pageEls) return false;
+        if (!appState || appState.version !== epoch) return false;
+        if (!(await ensurePage(i))) ok = false;
+      }
+    } finally {
+      if (token === pageLoadToken) {
+        if (pageLoadBusyTabId === tabId) pageLoadBusyTabId = null;
+        tabsSig = '';
+        renderTabs(appState);
+      }
+    }
+    return ok;
+  })();
 }
 
 function updateCurrentPage() {
@@ -793,16 +864,40 @@ async function openFileDialog() {
   } catch (e) { showOpError(e); }
 }
 
-async function requestOpenPaths(paths) {
+function addOpeningTab(p) {
+  const name = baseName(p);
+  const extMatch = /\.([^./\\]+)$/.exec(name);
+  const kind = extMatch && extMatch[1].toLowerCase() === 'pdf' ? 'pdf' : 'docx';
+  const item = { id: 'opening-' + (++openingSeq), name, kind };
+  openingTabs.push(item);
+  tabsSig = '';
+  renderTabs(appState);
+  return item;
+}
+
+function removeOpeningTab(id) {
+  const i = openingTabs.findIndex(o => o.id === id);
+  if (i >= 0) { openingTabs.splice(i, 1); tabsSig = ''; renderTabs(appState); }
+}
+
+function requestOpenPaths(paths) {
   const list = (Array.isArray(paths) ? paths : [paths]).filter(Boolean);
-  if (!list.length) return false;
-  if (printActive) { toast('正在打印，暂不能打开其他文档。', 'error'); return false; }
-  let any = false;
-  for (const p of list) {
-    const ok = await queueDoc(() => openDocument(p));
-    if (ok) any = true;
-  }
-  return any;
+  if (!list.length) return Promise.resolve(false);
+  if (printActive) { toast('正在打印，暂不能打开其他文档。', 'error'); return Promise.resolve(false); }
+  const run = async () => {
+    let any = false;
+    for (const p of list) {
+      // 文档初始化不占主进程队列；等待已经排队的编辑/翻页操作先完成，避免与文档状态交错。
+      try { await opChain; } catch {}
+      if (printActive) { toast('正在打印，暂不能打开其他文档。', 'error'); break; }
+      const ok = await openDocument(p);
+      if (ok) any = true;
+    }
+    return any;
+  };
+  const p = openChain.then(run, run);
+  openChain = p.catch(() => {});
+  return p;
 }
 
 function requestOpenPath(p) {
@@ -810,22 +905,24 @@ function requestOpenPath(p) {
 }
 
 // 新文档成为新标签页；已有标签页保持不动（不用再弹“未保存修改”确认）。
+// 打开期间不再使用全屏遮罩：只在标签栏显示一个“打开中…”占位标签，旧文档仍可浏览/切换。
 async function openDocument(p) {
   const prevTabId = appState.activeTabId || null;
   captureActiveTabView();
-  showLoading('正在打开文档…', baseName(p) + ' · 正在调用本地排版引擎，首次可能需要几秒');
+  const opening = addOpeningTab(p);
   try {
     const r = await api.invoke('doc:open', p);
     if (!r.ok) throw new Error(r.error);
     const st = r.state;
+    removeOpeningTab(opening.id);
+    // 打开期间用户可能翻过旧文档：在切到新标签前再次记住它的最新视图。
+    if (appState.activeTabId === prevTabId) captureActiveTabView();
     if (r.reused && st.activeTabId === prevTabId) {
       applyState(st);
-      hideLoading();
       toast('文档已经在当前标签页中打开：' + st.meta.name, '', 2200);
       return true;
     }
     adoptTabState(st, tabViews.get(st.activeTabId) || null);
-    hideLoading();
     requestAnimationFrame(() => {
       updateCurrentPage();
       refreshVisiblePages();
@@ -833,9 +930,12 @@ async function openDocument(p) {
     });
     toast((r.reused ? '已切换到 ' : '已打开 ') + st.meta.name + '（共 ' + st.meta.pageCount + ' 页）', '', 2600);
     focusIme();
+    if (refreshTimer) { clearTimeout(refreshTimer); refreshTimer = 0; }
+    await startAllPagesLoad();
+    updateCurrentPage();
     return true;
   } catch (e) {
-    hideLoading();
+    removeOpeningTab(opening.id);
     showOpError(e);
     return false;
   }
@@ -1681,7 +1781,7 @@ async function init() {
 
   try {
     const sf = await api.invoke('app:startup-file');
-    if (sf && sf.ok && sf.path) await queueDoc(() => openDocument(sf.path));
+    if (sf && sf.ok && sf.path) await requestOpenPaths([sf.path]);
   } catch (e) { showOpError(e); }
   loadFonts();
 }

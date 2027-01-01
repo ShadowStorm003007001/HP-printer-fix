@@ -275,3 +275,8 @@ input[aria-invalid="true"] { border-color: #a53128; }
   background: transparent; font-size: 20px; line-height: 1; color: #506a7e; padding: 0; }
 .doc-tab-new:hover { background: #f4f8fb; border-color: #6f8ba1; }
 @media (max-width: 960px) { .doc-tabs { padding-left: 6px; } .doc-tab { flex-basis: 180px; } }
+
+/* 每标签载入中：只在对应标签上显示，不用全屏遮罩 */
+.doc-tab-opening { background: #f2f5f8; border-style: dashed; opacity: .95; }
+.doc-tab-opening .doc-tab-main { cursor: default; color: #65798b; }
+.doc-tab-progress { flex: 0 0 auto; white-space: nowrap; font-size: 11px; line-height: 1.2; color: #8a6a1c; }

@@ -217,6 +217,11 @@ async function openPath(filePath) {
   }
   const candidate = new DocSession(p, ext === '.docx' ? 'docx' : 'pdf');
   await candidate.init();
+  // 后台打开期间用户可能已开始打印；此时不要让新文档顶掉当前打印文档。
+  if (printInProgress) {
+    try { await candidate.close(); } catch {}
+    throw new Error('正在打印，完成或取消当前打印后再打开别的文档。');
+  }
   // 多文档：新文件成为新标签页，已打开文档（包括未保存的）保持不动。
   const tab = { id: 'tab-' + (++tabSeq), session: candidate, snap: makeSnapState(), needsReset: false };
   docs.push(tab);
@@ -634,7 +639,9 @@ function askContinue(info) {
 
 function registerIpc() {
 ipcMain.handle('doc:state', wrap(async () => stateReply()));
-ipcMain.handle('doc:open', wrap(async (e, filePath) => openPath(filePath)));
+// doc:open 不进入全局 jobs 队列：初始化新文档只在后台进行，不阻塞已经在读的文档的切换、滚动或编辑。
+// 打开期间它的候选 DocSession 尚未加入 docs；真正切换时仍是普通同步的 activateTabRecord。
+ipcMain.handle('doc:open', wrap(async (e, filePath) => openPath(filePath), false));
 ipcMain.handle('doc:switch-tab', wrap(async (e, tabId) => switchDocTab(String(tabId || ''))));
 ipcMain.handle('doc:close-tab', wrap(async (e, payload) => {
   const o = (payload && typeof payload === 'object') ? payload : { tabId: payload };
