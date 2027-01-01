@@ -531,6 +531,17 @@ class DocSession {
     return fsp.readFile(out);
   }
 
+  // 延迟编辑器打开失败并回退标准编辑器期间，this.editor 会短暂为 null。并发的
+  // doc:render-page 必须等回退完成，不能把 TypeError 抛给渲染器（否则会永远停在占位）。
+  async waitForEditor() {
+    if (this.editor) return this.editor;
+    if (this.closed) throw new Error('文档会话已关闭。');
+    if (this._editorReady) { try { await this._editorReady; } catch {} }
+    if (this.closed) throw new Error('文档会话已关闭。');
+    if (!this.editor) throw new Error('编辑器尚未就绪。');
+    return this.editor;
+  }
+
   // 用于屏幕显示的位图。返回 PNG Buffer；尺寸由调用方按缩放/清晰度给出。
   async renderPagePng(pageNumber, pixelWidth) {
     if (this.kind === 'pdf') {
@@ -538,6 +549,7 @@ class DocSession {
       if (!img) throw new Error('页码超出范围。');
       return fsp.readFile(path.resolve(this.pdfDir, img.path));
     }
+    if (!this.editor) await this.waitForEditor();
     const r = this.pages[pageNumber - 1];
     if (!r) throw new Error('页码超出范围。');
     let pw = Math.max(16, Math.round(Number(pixelWidth) || 1200));
