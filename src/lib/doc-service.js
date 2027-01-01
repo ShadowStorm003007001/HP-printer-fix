@@ -164,17 +164,16 @@ class DocSession {
 
   async initDocx() {
     trace('initDocx before fitz');
-    const fitz = await getFitzAccelerator();
-    trace('initDocx after fitz ' + !!fitz);
-    if (fitz) {
-      try {
-        this.fitz = fitz;
-        await this.initDocxFast(fitz);
-        return;
-      } catch (e) {
-        console.error('[HP printer fix] DOCX 加速初始化失败，回退内置渲染：', e && e.stack ? e.stack : e);
-        await this.discardDocxAccel();
-      }
+    // 启动 worker 池预热但先不 await：initDocxFast 会先开始 Writer→PDF 转换，
+    // 只在真正需要 fitz.info/render 时才 await 这个 promise，预热与转换并行。
+    // 首次打开不再先空等 worker 池启动（报告里 0.59–1.07s）再开始转换。
+    const fitzPromise = getFitzAccelerator();
+    try {
+      const fast = await this.initDocxFast(fitzPromise);
+      if (fast) return;
+    } catch (e) {
+      console.error('[HP printer fix] DOCX 加速初始化失败，回退内置渲染：', e && e.stack ? e.stack : e);
+      await this.discardDocxAccel();
     }
     await this.initDocxStandard();
   }
@@ -206,7 +205,9 @@ class DocSession {
   // 从转换出的 PDF 快照渲染屏幕位图，并把文档元数据立刻返回给渲染器。Writer 编辑器
   // （编辑/撤销/打印要用）继续在后台打开：this.editor 是一个延迟代理，任何编辑器调用都会
   // 排到打开完成之后，因此主进程/渲染器无需改动。转换失败则回退原来的 editor.render 路径。
-  async initDocxFast(fitz) {
+  // fitzPromise 是尚未 await 的 getFitzAccelerator()：转换先跑，避免空等 worker 池预热。
+  // 返回 true 表示快速路径已就绪；false 表示调用方应走 initDocxStandard 回退。
+  async initDocxFast(fitzPromise) {
     trace('initDocxFast start (deferred editor)');
     const kit = await getKit();
     trace('kit loaded');
@@ -221,32 +222,36 @@ class DocSession {
     catch (e) { console.error('[HP printer fix] DOCX→PDF 转换失败，本会话回退编辑器位图：', e && e.message ? e.message : e); }
     trace('convert awaited, converted=' + converted);
     if (converted) {
-      try {
-        const pinfo = await fitz.info(pdfPath);
-        if (pinfo.pageCount > 0 && pinfo.pages && pinfo.pages.length === pinfo.pageCount) {
-          // 页面几何先取自 PDF（与编辑器 getInfo().rectangles 的宽高逐位一致，见 perf 文档）；
-          // 编辑器稍后打开时再用它自己的 rectangles 覆盖 x/y 偏移并核对页数。
-          this.pages = pinfo.pages.map((p) => ({
-            x: 0, y: 0,
-            width: Math.round(p.width * 96 / 72 * 15),
-            height: Math.round(p.height * 96 / 72 * 15),
-          }));
-          this.docxPdf = { path: pdfPath, pageCount: pinfo.pageCount, pages: pinfo.pages };
-          this.docxPdfRevision = 0;
-          this.startDeferredEditor(kit, bytes);
-          this.startDocxPrefetch();
-          trace('docx fast path ready pages=' + pinfo.pageCount);
-          return;
+      let fitz = null;
+      try { fitz = await fitzPromise; } catch (e) { trace('initDocx fitz rejected ' + (e && e.message ? e.message : e)); }
+      trace('initDocx after fitz ' + !!fitz);
+      if (fitz) {
+        this.fitz = fitz;
+        try {
+          const pinfo = await fitz.info(pdfPath);
+          if (pinfo.pageCount > 0 && pinfo.pages && pinfo.pages.length === pinfo.pageCount) {
+            // 页面几何先取自 PDF（与编辑器 getInfo().rectangles 的宽高逐位一致，见 perf 文档）；
+            // 编辑器稍后打开时再用它自己的 rectangles 覆盖 x/y 偏移并核对页数。
+            this.pages = pinfo.pages.map((p) => ({
+              x: 0, y: 0,
+              width: Math.round(p.width * 96 / 72 * 15),
+              height: Math.round(p.height * 96 / 72 * 15),
+            }));
+            this.docxPdf = { path: pdfPath, pageCount: pinfo.pageCount, pages: pinfo.pages };
+            this.docxPdfRevision = 0;
+            this.startDeferredEditor(kit, bytes);
+            this.startDocxPrefetch();
+            trace('docx fast path ready pages=' + pinfo.pageCount);
+            return true;
+          }
+          console.error('[HP printer fix] DOCX→PDF 页数为空，回退编辑器位图：', pinfo.pageCount);
+        } catch (e) {
+          console.error('[HP printer fix] 读取 DOCX→PDF 页信息失败：', e && e.message ? e.message : e);
         }
-        console.error('[HP printer fix] DOCX→PDF 页数为空，回退编辑器位图：', pinfo.pageCount);
-      } catch (e) {
-        console.error('[HP printer fix] 读取 DOCX→PDF 页信息失败：', e && e.message ? e.message : e);
       }
-      try { await fsp.rm(pdfPath, { force: true }); } catch {}
-    } else {
-      try { await fsp.rm(pdfPath, { force: true }); } catch {}
     }
-    await this.initDocxStandard();
+    try { await fsp.rm(pdfPath, { force: true }); } catch {}
+    return false;
   }
 
   // 后台打开 Writer 编辑器；this.editor 先替换为延迟代理。打开完成后核对页面几何，
