@@ -403,3 +403,17 @@
 - **review 子智能体还报告的主要未改项**：print guard silent、拖放/多选不测、标签 roving keyboard 未实现等；详见两份报告。
 
 - **app-perf-review 结论（仅报告，尚未实施这些性能改动）**：在 a7288ea 上指示性测得：编辑/撤销/重做后 5 页全量重新走 editor.render+PNG.sync.write 串行要 12.3–12.45s；主进程 jobQueue 非抢占使连续输入第 2/3 字 ack 2.54–2.56s；默认 6-worker fitz 池 idle private 2143MB，ZHIXU_FITZ_WORKERS=2 为 1027MB（−52%），但冷启动首次开 DOCX 的 warm 0.59–1.07s 与 convert 1.93–2.35s 串行（tSettled 4.01s）。建议 P0：编辑后走 snapshot→convert→fitz，并让整页预渲染可取消/延后；P1：worker 默认 2–3，warm 与 convert 并行。本轮已做的是上述正确性/UX修复，这些性能建议留待用户确认后再做。详见报告原文、results 和 logs。
+
+
+## 30. 第二轮性能优化：编辑快照重建 / 连续输入让路 / fitz 内存与并行预热（2027-01-01 20:56–21:20）
+
+- 用户 m04797 要求“你认为可以提升性能的都检查一遍，你认为可以实施的都做一遍，用子代理和Git”；m04811 明确“能不实际打印的就不要实际打印”。本轮全程未调用 printStart/printPass/ZhixuPrint/系统打印 API（仅 DocSession.preparePrintImages 内存/临时文件级验证）。
+- 分支 perf/review-round2，基线 tag perf-review-baseline-e185b99 = e185b99；候选 ba2fd6f4c31bdff7c094aaa705f68eaba51d9511。提交：60a1e2e（fitz 默认 worker 6→2，getFitzAccelerator() 的 await 后移到 convert 之后以便与转换并行）、61c550b（编辑/撤销/重做后 editor.revision 失配时，exportSnapshot→convert→fitz 重建 docxPdf 并预取，失败按 revision 回退 editor.render）、f54ca1d（编辑意图后 invalidatePageImages 延迟 600ms，等输入空闲才重渲染；applyState version 变化才生效）、ba2fd6f（round2 基准脚本）。已 merge --no-ff 到 main，merge commit 22971e0。
+- 独立审计（perf-auditor，n=3 fresh Electron/profile；结果 docs/perf-round2-evidence/results/baseline.json 与 candidate.json；报告 docs/PERF-ROUND2.md 与原 perf-round2-audit/REPORT.md）：
+  · P0a 编辑后全页 settle-after-ack：12220.1–12329.4 → 2563.2–2726.2 ms（4.48–4.78×）；含 ack 的 total：type-1 12593.6→3094.2（4.07×）、type-2 12361.9→2776.3（4.45×）、undo-1 13779.4→4024.5（3.42×）、redo-1 13694.1→4021.2（3.41×）、undo-2 13638.1→4055.6（3.36×）、redo-2 13699.8→3999.1（3.43×）。ack 本身基本不变（type1 373.5→366.8，undo/redo 约 1450ms 两侧同量级），不是把工作藏到 ack 前。
+  · P0b rapidtype：bAck 2535.1→219.1 ms（11.57×），cAck 2464.3→201 ms（12.26×），totalToSettled 17827.3→3757.6 ms（4.74×）；aAck 339→362.5（无改善、区间重叠）。
+  · P1 内存：idle private 2142.5→1026.9MB（−52.1%），WS 751.6→532.3MB（−29.2%），进程 12→8；reopen/reclose 3 次稳定无增长。附带：open docx resolve 3576.8→1973.4（1.81×）、startup doc tReady 1078→685、tSettled 5170→2815（1.84×）、close 1466.3→1159.8；pdf24 open 948.5→986.5（+4.0%，小幅同量级回退）。
+  · 全部 30 个正式 run consoleErrors 为空；严格 settle 校验（每页 naturalWidth、current version key、busy清空、无 placeholder）均满足。
+- 回归：functional candidate/baseline 都 60 PASS/2 FAIL/62，两失败同名（undo/redo 严格 HTML 字符串差异，textMatches=true，基线已有）；before 5 页 candidate 与 baseline 像素相同；candidate undo 逐页 SHA 精确回 before，redo 精确回 bold（baseline 旧路径 undo 图 SSIM .9609 ≠ before 的旧问题已消失）。candidate bold vs baseline bold SSIM 均值 .9512（内容/分页/加粗正确，非逐像素同，未 OCR）；candidate bold vs before .9824；“MuPDF 屏幕路径 vs editor.render”本就有像素差异。fitz disabled（0）、module-null、runtime render 注入三路径均回退 loaded 全页、console0；print-order/duplex planner 6个与基线全等，preparePrintImages([1,2,3,5]) 顺序 [1,2,3,5] 一致；未真实打印。
+- 残余限制：600ms 停顿后恰进入 rebuild 时再打字，bAck=2381.8ms（baseline 2640.7，同量级）—debounce 只覆盖连续敲击；runtime fallback 第1页 31px 偏移为基线已有；pdf24 +4%；未做真实打印/OCR/其它文档。
+- 证据复制：docs/PERF-ROUND2.md（原 perf-round2-audit/REPORT.md），docs/perf-round2-evidence/results（基线/候选/像素/fallback/print-order/targeted/manifest）与 scripts（独立审计脚本）。外部完整目录 C:\Users\Shadow\Documents\deepseek-harness\default-workspace\perf-round2-audit 保留。

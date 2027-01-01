@@ -1,0 +1,158 @@
+{
+  "label": "baseline-disabled",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\baseline-src",
+  "startedAt": "2027-01-01T13:14:10.799Z",
+  "pages": [
+    {
+      "page": 1,
+      "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\fallback-baseline-disabled\\page1.png",
+      "bytes": 82880,
+      "sha256": "38513e239727e0fd88cadcfecd650d913daa875c16a00d4a49726fd6d2d0bcd5"
+    },
+    {
+      "page": 2,
+      "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\fallback-baseline-disabled\\page2.png",
+      "bytes": 198893,
+      "sha256": "6a7e890d0af3eb31d6979d128f8e81aa41f72545c77ee027af620ed4cd1a1b19"
+    },
+    {
+      "page": 3,
+      "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\fallback-baseline-disabled\\page3.png",
+      "bytes": 176516,
+      "sha256": "3a823a8c757a92eee268dbf1c473e669b5c5b90e2e1b1e5ff8661fad141754b5"
+    },
+    {
+      "page": 4,
+      "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\fallback-baseline-disabled\\page4.png",
+      "bytes": 189947,
+      "sha256": "2a686e2b12518e70dd555734c5311a9f7b0228cbc6355f764c3ef943fcbc6b1b"
+    },
+    {
+      "page": 5,
+      "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\fallback-baseline-disabled\\page5.png",
+      "bytes": 131237,
+      "sha256": "2ea2c033595437571613d28392773600f1d10180a1a88edd83a1a8154d00975d"
+    }
+  ],
+  "errors": [],
+  "open": {
+    "value": true,
+    "ms": 13472.2,
+    "detail": {
+      "snap": {
+        "activeTabId": "tab-1",
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "docx5.docx",
+            "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+            "kind": "docx",
+            "dirty": false
+          }
+        ],
+        "version": 1,
+        "pageCount": 5,
+        "pageEls": 5,
+        "loaded": 5,
+        "natural": [
+          [
+            1270,
+            1796
+          ],
+          [
+            1270,
+            1796
+          ]
+        ],
+        "srcChars": 1039414,
+        "busy": null,
+        "refreshTimer": false,
+        "zoom": 100,
+        "zoomY": 100,
+        "canUndo": false,
+        "canRedo": false,
+        "dirty": false,
+        "missingFonts": 1
+      },
+      "version": 1,
+      "activeTabId": "tab-1",
+      "metaEditable": true,
+      "metaPageCount": 5,
+      "metaRevision": 0,
+      "metaMissingFonts": [
+        "Courier"
+      ],
+      "keysAllCurrent": true,
+      "pendingCount": 0,
+      "hasImageCount": 5,
+      "dom": {
+        "docName": "docx5.docx",
+        "pageDoms": 5,
+        "imgDoms": 5,
+        "loaded": 5,
+        "placeholders": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "visibility": "visible",
+        "documentHidden": false,
+        "inner": [
+          1266,
+          635
+        ]
+      }
+    }
+  },
+  "ready": {
+    "launchToReadyMs": 680,
+    "base": {
+      "now": 234.30000001192093,
+      "timeOrigin": 1798809251257.3,
+      "dcl": 196.2000000178814,
+      "load": 198.2000000178814,
+      "responseEnd": 25,
+      "startTime": 0
+    },
+    "fontOptions": 158,
+    "launchToFontsReadyMs": 1104,
+    "readyToFontsMs": 424
+  },
+  "consoleErrors": [],
+  "snapshot": {
+    "activeTabId": "tab-1",
+    "tabs": [
+      {
+        "id": "tab-1",
+        "name": "docx5.docx",
+        "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+        "kind": "docx",
+        "dirty": false
+      }
+    ],
+    "version": 1,
+    "pageCount": 5,
+    "pageEls": 5,
+    "loaded": 5,
+    "natural": [
+      [
+        1270,
+        1796
+      ],
+      [
+        1270,
+        1796
+      ]
+    ],
+    "srcChars": 1039414,
+    "busy": null,
+    "refreshTimer": false,
+    "zoom": 100,
+    "zoomY": 100,
+    "canUndo": false,
+    "canRedo": false,
+    "dirty": false,
+    "missingFonts": 1
+  },
+  "finishedAt": "2027-01-01T13:14:26.133Z"
+}

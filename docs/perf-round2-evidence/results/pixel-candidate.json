@@ -1,0 +1,1030 @@
+{
+  "schema": "perf-round2-audit/pixel-fidelity/v1",
+  "label": "candidate",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\zhixu",
+  "startedAt": "2027-01-01T13:01:05.951Z",
+  "finishedAt": "2027-01-01T13:01:22.609Z",
+  "gitHead": null,
+  "gitStatus": null,
+  "stages": {
+    "before": {
+      "pages": [
+        {
+          "page": 1,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\before-page1.png",
+          "bytes": 131091,
+          "sha256": "a4d83849af54ce9d9ef502837f54b8a4b4c7443604abbc2a7b0fd33979921af1"
+        },
+        {
+          "page": 2,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\before-page2.png",
+          "bytes": 265016,
+          "sha256": "b2c69704ba5daf99e849c895ae68e4e261cd29fa712637e2b9e425d86a412322"
+        },
+        {
+          "page": 3,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\before-page3.png",
+          "bytes": 235782,
+          "sha256": "b3501258c50841cfaaa6686a21e515251aa6303e2c806f7351ae5238d364b4ff"
+        },
+        {
+          "page": 4,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\before-page4.png",
+          "bytes": 393230,
+          "sha256": "291e5b376a4c560214674cc07398ddc1ed18cd9c7f4fda5aee5cdf3247f7eea9"
+        },
+        {
+          "page": 5,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\before-page5.png",
+          "bytes": 196648,
+          "sha256": "b273ab98d30bc599b24ad41c5e18e3ee98f72fbda9d6accfafd4746cea9da598"
+        }
+      ],
+      "snap": {
+        "snap": {
+          "activeTabId": "tab-1",
+          "tabs": [
+            {
+              "id": "tab-1",
+              "name": "docx5.docx",
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+              "kind": "docx",
+              "dirty": false
+            }
+          ],
+          "version": 1,
+          "pageCount": 5,
+          "pageEls": 5,
+          "loaded": 5,
+          "natural": [
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ]
+          ],
+          "srcChars": 1629138,
+          "busy": null,
+          "refreshTimer": false,
+          "zoom": 100,
+          "zoomY": 100,
+          "canUndo": false,
+          "canRedo": false,
+          "dirty": false,
+          "missingFonts": 1
+        },
+        "detail": {
+          "snap": {
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "docx5.docx",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                "kind": "docx",
+                "dirty": false
+              }
+            ],
+            "version": 1,
+            "pageCount": 5,
+            "pageEls": 5,
+            "loaded": 5,
+            "natural": [
+              [
+                1270,
+                1796
+              ],
+              [
+                1270,
+                1796
+              ]
+            ],
+            "srcChars": 1629138,
+            "busy": null,
+            "refreshTimer": false,
+            "zoom": 100,
+            "zoomY": 100,
+            "canUndo": false,
+            "canRedo": false,
+            "dirty": false,
+            "missingFonts": 1
+          },
+          "version": 1,
+          "activeTabId": "tab-1",
+          "metaEditable": true,
+          "metaPageCount": 5,
+          "metaRevision": 0,
+          "metaMissingFonts": [
+            "Courier"
+          ],
+          "keysAllCurrent": true,
+          "pendingCount": 0,
+          "hasImageCount": 5,
+          "dom": {
+            "docName": "docx5.docx",
+            "pageDoms": 5,
+            "imgDoms": 5,
+            "loaded": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "visibility": "visible",
+            "documentHidden": false,
+            "inner": [
+              1266,
+              635
+            ]
+          }
+        },
+        "version": 1,
+        "metaPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+        "metaName": "docx5.docx"
+      },
+      "detail": {
+        "snap": {
+          "activeTabId": "tab-1",
+          "tabs": [
+            {
+              "id": "tab-1",
+              "name": "docx5.docx",
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+              "kind": "docx",
+              "dirty": false
+            }
+          ],
+          "version": 1,
+          "pageCount": 5,
+          "pageEls": 5,
+          "loaded": 5,
+          "natural": [
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ]
+          ],
+          "srcChars": 1629138,
+          "busy": null,
+          "refreshTimer": false,
+          "zoom": 100,
+          "zoomY": 100,
+          "canUndo": false,
+          "canRedo": false,
+          "dirty": false,
+          "missingFonts": 1
+        },
+        "version": 1,
+        "activeTabId": "tab-1",
+        "metaEditable": true,
+        "metaPageCount": 5,
+        "metaRevision": 0,
+        "metaMissingFonts": [
+          "Courier"
+        ],
+        "keysAllCurrent": true,
+        "pendingCount": 0,
+        "hasImageCount": 5,
+        "dom": {
+          "docName": "docx5.docx",
+          "pageDoms": 5,
+          "imgDoms": 5,
+          "loaded": 5,
+          "placeholders": 5,
+          "placeholdersShown": 0,
+          "opening": 0,
+          "progress": 0,
+          "loadingHidden": true,
+          "visibility": "visible",
+          "documentHidden": false,
+          "inner": [
+            1266,
+            635
+          ]
+        }
+      },
+      "version": 1
+    },
+    "bold": {
+      "pages": [
+        {
+          "page": 1,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\bold-page1.png",
+          "bytes": 135281,
+          "sha256": "97dbc47e333cd094219584d4b4634c292a6ceeb0d5253392d4a234135df65ce0"
+        },
+        {
+          "page": 2,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\bold-page2.png",
+          "bytes": 291830,
+          "sha256": "fee8ea7943af6ced9df5eaa821922be80f34c04478a85b9bd6b96ad62b0ac332"
+        },
+        {
+          "page": 3,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\bold-page3.png",
+          "bytes": 250936,
+          "sha256": "fa4180080e453743bd54cfd1c2e4cfa41c5c259cb80d6867a7107bb259969841"
+        },
+        {
+          "page": 4,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\bold-page4.png",
+          "bytes": 415934,
+          "sha256": "c3bb241073e0fe850a330f148d5450ec1c411f1ffd879db62b0f84d1cb214f2b"
+        },
+        {
+          "page": 5,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\bold-page5.png",
+          "bytes": 209206,
+          "sha256": "a60b85c0ba43521828064ece27950573f5359160d8ad376a7644df8cd02d0c2e"
+        }
+      ],
+      "snap": {
+        "snap": {
+          "activeTabId": "tab-1",
+          "tabs": [
+            {
+              "id": "tab-1",
+              "name": "docx5.docx",
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+              "kind": "docx",
+              "dirty": true
+            }
+          ],
+          "version": 2,
+          "pageCount": 5,
+          "pageEls": 5,
+          "loaded": 5,
+          "natural": [
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ]
+          ],
+          "srcChars": 1737702,
+          "busy": null,
+          "refreshTimer": false,
+          "zoom": 100,
+          "zoomY": 100,
+          "canUndo": true,
+          "canRedo": false,
+          "dirty": true,
+          "missingFonts": 1
+        },
+        "detail": {
+          "snap": {
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "docx5.docx",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                "kind": "docx",
+                "dirty": true
+              }
+            ],
+            "version": 2,
+            "pageCount": 5,
+            "pageEls": 5,
+            "loaded": 5,
+            "natural": [
+              [
+                1270,
+                1796
+              ],
+              [
+                1270,
+                1796
+              ]
+            ],
+            "srcChars": 1737702,
+            "busy": null,
+            "refreshTimer": false,
+            "zoom": 100,
+            "zoomY": 100,
+            "canUndo": true,
+            "canRedo": false,
+            "dirty": true,
+            "missingFonts": 1
+          },
+          "version": 2,
+          "activeTabId": "tab-1",
+          "metaEditable": true,
+          "metaPageCount": 5,
+          "metaRevision": 1,
+          "metaMissingFonts": [
+            "Courier"
+          ],
+          "keysAllCurrent": true,
+          "pendingCount": 0,
+          "hasImageCount": 5,
+          "dom": {
+            "docName": "docx5.docx",
+            "pageDoms": 5,
+            "imgDoms": 5,
+            "loaded": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "visibility": "visible",
+            "documentHidden": false,
+            "inner": [
+              1266,
+              635
+            ]
+          }
+        },
+        "version": 2,
+        "metaPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+        "metaName": "docx5.docx"
+      },
+      "detail": {
+        "snap": {
+          "activeTabId": "tab-1",
+          "tabs": [
+            {
+              "id": "tab-1",
+              "name": "docx5.docx",
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+              "kind": "docx",
+              "dirty": true
+            }
+          ],
+          "version": 2,
+          "pageCount": 5,
+          "pageEls": 5,
+          "loaded": 5,
+          "natural": [
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ]
+          ],
+          "srcChars": 1737702,
+          "busy": null,
+          "refreshTimer": false,
+          "zoom": 100,
+          "zoomY": 100,
+          "canUndo": true,
+          "canRedo": false,
+          "dirty": true,
+          "missingFonts": 1
+        },
+        "version": 2,
+        "activeTabId": "tab-1",
+        "metaEditable": true,
+        "metaPageCount": 5,
+        "metaRevision": 1,
+        "metaMissingFonts": [
+          "Courier"
+        ],
+        "keysAllCurrent": true,
+        "pendingCount": 0,
+        "hasImageCount": 5,
+        "dom": {
+          "docName": "docx5.docx",
+          "pageDoms": 5,
+          "imgDoms": 5,
+          "loaded": 5,
+          "placeholders": 5,
+          "placeholdersShown": 0,
+          "opening": 0,
+          "progress": 0,
+          "loadingHidden": true,
+          "visibility": "visible",
+          "documentHidden": false,
+          "inner": [
+            1266,
+            635
+          ]
+        }
+      },
+      "version": 2
+    },
+    "undo": {
+      "pages": [
+        {
+          "page": 1,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\undo-page1.png",
+          "bytes": 131091,
+          "sha256": "a4d83849af54ce9d9ef502837f54b8a4b4c7443604abbc2a7b0fd33979921af1"
+        },
+        {
+          "page": 2,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\undo-page2.png",
+          "bytes": 265016,
+          "sha256": "b2c69704ba5daf99e849c895ae68e4e261cd29fa712637e2b9e425d86a412322"
+        },
+        {
+          "page": 3,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\undo-page3.png",
+          "bytes": 235782,
+          "sha256": "b3501258c50841cfaaa6686a21e515251aa6303e2c806f7351ae5238d364b4ff"
+        },
+        {
+          "page": 4,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\undo-page4.png",
+          "bytes": 393230,
+          "sha256": "291e5b376a4c560214674cc07398ddc1ed18cd9c7f4fda5aee5cdf3247f7eea9"
+        },
+        {
+          "page": 5,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\undo-page5.png",
+          "bytes": 196648,
+          "sha256": "b273ab98d30bc599b24ad41c5e18e3ee98f72fbda9d6accfafd4746cea9da598"
+        }
+      ],
+      "snap": {
+        "snap": {
+          "activeTabId": "tab-1",
+          "tabs": [
+            {
+              "id": "tab-1",
+              "name": "docx5.docx",
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+              "kind": "docx",
+              "dirty": false
+            }
+          ],
+          "version": 3,
+          "pageCount": 5,
+          "pageEls": 5,
+          "loaded": 5,
+          "natural": [
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ]
+          ],
+          "srcChars": 1629138,
+          "busy": null,
+          "refreshTimer": false,
+          "zoom": 100,
+          "zoomY": 100,
+          "canUndo": false,
+          "canRedo": true,
+          "dirty": false,
+          "missingFonts": 2
+        },
+        "detail": {
+          "snap": {
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "docx5.docx",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                "kind": "docx",
+                "dirty": false
+              }
+            ],
+            "version": 3,
+            "pageCount": 5,
+            "pageEls": 5,
+            "loaded": 5,
+            "natural": [
+              [
+                1270,
+                1796
+              ],
+              [
+                1270,
+                1796
+              ]
+            ],
+            "srcChars": 1629138,
+            "busy": null,
+            "refreshTimer": false,
+            "zoom": 100,
+            "zoomY": 100,
+            "canUndo": false,
+            "canRedo": true,
+            "dirty": false,
+            "missingFonts": 2
+          },
+          "version": 3,
+          "activeTabId": "tab-1",
+          "metaEditable": true,
+          "metaPageCount": 5,
+          "metaRevision": 0,
+          "metaMissingFonts": [
+            "ＭＳ 明朝",
+            "Courier"
+          ],
+          "keysAllCurrent": true,
+          "pendingCount": 0,
+          "hasImageCount": 5,
+          "dom": {
+            "docName": "docx5.docx",
+            "pageDoms": 5,
+            "imgDoms": 5,
+            "loaded": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "visibility": "visible",
+            "documentHidden": false,
+            "inner": [
+              1266,
+              635
+            ]
+          }
+        },
+        "version": 3,
+        "metaPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+        "metaName": "docx5.docx"
+      },
+      "detail": {
+        "snap": {
+          "activeTabId": "tab-1",
+          "tabs": [
+            {
+              "id": "tab-1",
+              "name": "docx5.docx",
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+              "kind": "docx",
+              "dirty": false
+            }
+          ],
+          "version": 3,
+          "pageCount": 5,
+          "pageEls": 5,
+          "loaded": 5,
+          "natural": [
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ]
+          ],
+          "srcChars": 1629138,
+          "busy": null,
+          "refreshTimer": false,
+          "zoom": 100,
+          "zoomY": 100,
+          "canUndo": false,
+          "canRedo": true,
+          "dirty": false,
+          "missingFonts": 2
+        },
+        "version": 3,
+        "activeTabId": "tab-1",
+        "metaEditable": true,
+        "metaPageCount": 5,
+        "metaRevision": 0,
+        "metaMissingFonts": [
+          "ＭＳ 明朝",
+          "Courier"
+        ],
+        "keysAllCurrent": true,
+        "pendingCount": 0,
+        "hasImageCount": 5,
+        "dom": {
+          "docName": "docx5.docx",
+          "pageDoms": 5,
+          "imgDoms": 5,
+          "loaded": 5,
+          "placeholders": 5,
+          "placeholdersShown": 0,
+          "opening": 0,
+          "progress": 0,
+          "loadingHidden": true,
+          "visibility": "visible",
+          "documentHidden": false,
+          "inner": [
+            1266,
+            635
+          ]
+        }
+      },
+      "version": 3
+    },
+    "redo": {
+      "pages": [
+        {
+          "page": 1,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\redo-page1.png",
+          "bytes": 135281,
+          "sha256": "97dbc47e333cd094219584d4b4634c292a6ceeb0d5253392d4a234135df65ce0"
+        },
+        {
+          "page": 2,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\redo-page2.png",
+          "bytes": 291830,
+          "sha256": "fee8ea7943af6ced9df5eaa821922be80f34c04478a85b9bd6b96ad62b0ac332"
+        },
+        {
+          "page": 3,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\redo-page3.png",
+          "bytes": 250936,
+          "sha256": "fa4180080e453743bd54cfd1c2e4cfa41c5c259cb80d6867a7107bb259969841"
+        },
+        {
+          "page": 4,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\redo-page4.png",
+          "bytes": 415934,
+          "sha256": "c3bb241073e0fe850a330f148d5450ec1c411f1ffd879db62b0f84d1cb214f2b"
+        },
+        {
+          "page": 5,
+          "file": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\page-images\\candidate\\redo-page5.png",
+          "bytes": 209206,
+          "sha256": "a60b85c0ba43521828064ece27950573f5359160d8ad376a7644df8cd02d0c2e"
+        }
+      ],
+      "snap": {
+        "snap": {
+          "activeTabId": "tab-1",
+          "tabs": [
+            {
+              "id": "tab-1",
+              "name": "docx5.docx",
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+              "kind": "docx",
+              "dirty": true
+            }
+          ],
+          "version": 4,
+          "pageCount": 5,
+          "pageEls": 5,
+          "loaded": 5,
+          "natural": [
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ]
+          ],
+          "srcChars": 1737702,
+          "busy": null,
+          "refreshTimer": false,
+          "zoom": 100,
+          "zoomY": 100,
+          "canUndo": true,
+          "canRedo": false,
+          "dirty": true,
+          "missingFonts": 2
+        },
+        "detail": {
+          "snap": {
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "docx5.docx",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                "kind": "docx",
+                "dirty": true
+              }
+            ],
+            "version": 4,
+            "pageCount": 5,
+            "pageEls": 5,
+            "loaded": 5,
+            "natural": [
+              [
+                1270,
+                1796
+              ],
+              [
+                1270,
+                1796
+              ]
+            ],
+            "srcChars": 1737702,
+            "busy": null,
+            "refreshTimer": false,
+            "zoom": 100,
+            "zoomY": 100,
+            "canUndo": true,
+            "canRedo": false,
+            "dirty": true,
+            "missingFonts": 2
+          },
+          "version": 4,
+          "activeTabId": "tab-1",
+          "metaEditable": true,
+          "metaPageCount": 5,
+          "metaRevision": 0,
+          "metaMissingFonts": [
+            "ＭＳ 明朝",
+            "Courier"
+          ],
+          "keysAllCurrent": true,
+          "pendingCount": 0,
+          "hasImageCount": 5,
+          "dom": {
+            "docName": "docx5.docx",
+            "pageDoms": 5,
+            "imgDoms": 5,
+            "loaded": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "visibility": "visible",
+            "documentHidden": false,
+            "inner": [
+              1266,
+              635
+            ]
+          }
+        },
+        "version": 4,
+        "metaPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+        "metaName": "docx5.docx"
+      },
+      "detail": {
+        "snap": {
+          "activeTabId": "tab-1",
+          "tabs": [
+            {
+              "id": "tab-1",
+              "name": "docx5.docx",
+              "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+              "kind": "docx",
+              "dirty": true
+            }
+          ],
+          "version": 4,
+          "pageCount": 5,
+          "pageEls": 5,
+          "loaded": 5,
+          "natural": [
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ]
+          ],
+          "srcChars": 1737702,
+          "busy": null,
+          "refreshTimer": false,
+          "zoom": 100,
+          "zoomY": 100,
+          "canUndo": true,
+          "canRedo": false,
+          "dirty": true,
+          "missingFonts": 2
+        },
+        "version": 4,
+        "activeTabId": "tab-1",
+        "metaEditable": true,
+        "metaPageCount": 5,
+        "metaRevision": 0,
+        "metaMissingFonts": [
+          "ＭＳ 明朝",
+          "Courier"
+        ],
+        "keysAllCurrent": true,
+        "pendingCount": 0,
+        "hasImageCount": 5,
+        "dom": {
+          "docName": "docx5.docx",
+          "pageDoms": 5,
+          "imgDoms": 5,
+          "loaded": 5,
+          "placeholders": 5,
+          "placeholdersShown": 0,
+          "opening": 0,
+          "progress": 0,
+          "loadingHidden": true,
+          "visibility": "visible",
+          "documentHidden": false,
+          "inner": [
+            1266,
+            635
+          ]
+        }
+      },
+      "version": 4
+    }
+  },
+  "checks": {
+    "undoPageHashesEqualBefore": true,
+    "redoPageHashesEqualBold": true,
+    "boldPageHashesDifferBefore": true
+  },
+  "consoleErrors": [],
+  "open": {
+    "value": true,
+    "ms": 2964.2,
+    "detail": {
+      "snap": {
+        "activeTabId": "tab-1",
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "docx5.docx",
+            "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+            "kind": "docx",
+            "dirty": false
+          }
+        ],
+        "version": 1,
+        "pageCount": 5,
+        "pageEls": 5,
+        "loaded": 5,
+        "natural": [
+          [
+            1270,
+            1796
+          ],
+          [
+            1270,
+            1796
+          ]
+        ],
+        "srcChars": 1629138,
+        "busy": null,
+        "refreshTimer": false,
+        "zoom": 100,
+        "zoomY": 100,
+        "canUndo": false,
+        "canRedo": false,
+        "dirty": false,
+        "missingFonts": 1
+      },
+      "version": 1,
+      "activeTabId": "tab-1",
+      "metaEditable": true,
+      "metaPageCount": 5,
+      "metaRevision": 0,
+      "metaMissingFonts": [
+        "Courier"
+      ],
+      "keysAllCurrent": true,
+      "pendingCount": 0,
+      "hasImageCount": 5,
+      "dom": {
+        "docName": "docx5.docx",
+        "pageDoms": 5,
+        "imgDoms": 5,
+        "loaded": 5,
+        "placeholders": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "visibility": "visible",
+        "documentHidden": false,
+        "inner": [
+          1266,
+          635
+        ]
+      }
+    }
+  },
+  "ready": {
+    "launchToReadyMs": 745,
+    "base": {
+      "now": 288.60000002384186,
+      "timeOrigin": 1798808466430.8,
+      "dcl": 250,
+      "load": 252.5,
+      "responseEnd": 26.200000017881393,
+      "startTime": 0
+    },
+    "fontOptions": 158,
+    "launchToFontsReadyMs": 1299,
+    "readyToFontsMs": 554
+  },
+  "selectionBefore": {
+    "len": 1855,
+    "head": "\r\n\r\n\r\n\r\n纸  序\r\n本地文档阅读与双面打印\r\n双面打印验收样张\r\nDOCX / PDF  ·",
+    "htmlLen": 43356
+  },
+  "finalDetail": {
+    "snap": {
+      "activeTabId": "tab-1",
+      "tabs": [
+        {
+          "id": "tab-1",
+          "name": "docx5.docx",
+          "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+          "kind": "docx",
+          "dirty": true
+        }
+      ],
+      "version": 4,
+      "pageCount": 5,
+      "pageEls": 5,
+      "loaded": 5,
+      "natural": [
+        [
+          1270,
+          1796
+        ],
+        [
+          1270,
+          1796
+        ]
+      ],
+      "srcChars": 1737702,
+      "busy": null,
+      "refreshTimer": false,
+      "zoom": 100,
+      "zoomY": 100,
+      "canUndo": true,
+      "canRedo": false,
+      "dirty": true,
+      "missingFonts": 2
+    },
+    "version": 4,
+    "activeTabId": "tab-1",
+    "metaEditable": true,
+    "metaPageCount": 5,
+    "metaRevision": 0,
+    "metaMissingFonts": [
+      "ＭＳ 明朝",
+      "Courier"
+    ],
+    "keysAllCurrent": true,
+    "pendingCount": 0,
+    "hasImageCount": 5,
+    "dom": {
+      "docName": "docx5.docx",
+      "pageDoms": 5,
+      "imgDoms": 5,
+      "loaded": 5,
+      "placeholders": 5,
+      "placeholdersShown": 0,
+      "opening": 0,
+      "progress": 0,
+      "loadingHidden": true,
+      "visibility": "visible",
+      "documentHidden": false,
+      "inner": [
+        1266,
+        635
+      ]
+    }
+  },
+  "finalSnapshot": {
+    "activeTabId": "tab-1",
+    "tabs": [
+      {
+        "id": "tab-1",
+        "name": "docx5.docx",
+        "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+        "kind": "docx",
+        "dirty": true
+      }
+    ],
+    "version": 4,
+    "pageCount": 5,
+    "pageEls": 5,
+    "loaded": 5,
+    "natural": [
+      [
+        1270,
+        1796
+      ],
+      [
+        1270,
+        1796
+      ]
+    ],
+    "srcChars": 1737702,
+    "busy": null,
+    "refreshTimer": false,
+    "zoom": 100,
+    "zoomY": 100,
+    "canUndo": true,
+    "canRedo": false,
+    "dirty": true,
+    "missingFonts": 2
+  }
+}

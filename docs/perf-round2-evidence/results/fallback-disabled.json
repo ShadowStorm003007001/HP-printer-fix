@@ -1,0 +1,418 @@
+{
+  "schema": "perf-round2-audit/v1",
+  "label": "fallback-disabled",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\zhixu",
+  "startedAt": "2027-01-01T13:09:34.533Z",
+  "finishedAt": "2027-01-01T13:10:02.633Z",
+  "host": {
+    "hostname": "KKSK",
+    "platform": "win32",
+    "release": "10.0.26300",
+    "cpus": 8,
+    "cpuModel": "Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz",
+    "totalMemGB": 7.76,
+    "node": "v26.15.1",
+    "electronExeBytes": 210896896
+  },
+  "git": {
+    "head": "ba2fd6f4c31bdff7c094aaa705f68eaba51d9511",
+    "branch": "perf/review-round2",
+    "statusPorcelain": "",
+    "describe": "perf-review-baseline-e185b99-4-gba2fd6f"
+  },
+  "sourceHashes": {
+    "src/lib/doc-service.js": "4464a5ed447f0459d013dd808d6b9806f3f79b08df59c12aa735c949824416d7",
+    "src/lib/duplex-plan.js": "a199aeccbbbaa63fa6fca201d0b07b5001b66f8b26751d978b842fc08942eeab",
+    "src/lib/fitz-accel.js": "dc8a73f5f8c18aeafe6830ee80b293b28b2bfb403ac54783494d2edfcfc1fc3e",
+    "src/lib/fitz_sidecar.py": "050f85767cccc56e1a147af05974c0c6ae83275848b12f071d1d47f479377a5a",
+    "src/lib/print-service.js": "9b82aaed79e1dab0c5bd502e07e1719fe8f9254c122e604ce24ef19bc130fb53",
+    "src/lib/registry.js": "275b09aa44662920ca8fe73b884614dc255f31951906d030911cf0851e80ffc5",
+    "src/main.js": "b3b4231d4226cb68eb116967c771ddfbe843537ff2ed7f7e5898aa367c45d26e",
+    "src/preload.js": "22ba2b01d840491d00a4fe879884a33a6fa0f547984467f7149c91fec4ab688b",
+    "src/print/ZhixuPrint.cs": "42fdf523bf3ce59bd5b2444abd0b510b54310dccc62136665d8abbaa66311c81",
+    "src/renderer/app-icon.png": "f4a9184073b3ac1f4934404955c0cbbcf67dff4d9660d4d59c1c199958e39c94",
+    "src/renderer/app.js": "43ce9b068b6b96c9e0a10de41beccf7bee199ac968184c29b9555bffdde08200",
+    "src/renderer/index.html": "42c4c4a568971c89c382007127bbaead5435fdc7ddda9368fa64218e69cf44ce",
+    "src/renderer/style.css": "5034c33229cad9ecd650d0bbddf437285a66717347e7cb4c70988267c9ae7f1f"
+  },
+  "config": {
+    "reps": 1,
+    "scenarios": [
+      "open"
+    ],
+    "workers": null,
+    "inputHashes": {
+      "docx5": "e03f49529d16ece1da5257960ea42fa2ad69a01a49ef401df35073f96a759f26",
+      "pdf24": "a4605b2b4fa94724ddd415940fa7bd82589c146d932823692a8cf067e8933dae"
+    },
+    "flags": [
+      "--disable-background-timer-throttling",
+      "--disable-renderer-backgrounding",
+      "--disable-backgrounding-occluded-windows"
+    ],
+    "definition": {
+      "installDelayMs": 400,
+      "background": "fresh Electron per scenario per rep; fresh ZHIXU_USER_DATA; waitReady fonts loaded; open via window.openDocument; waitSettledStrict requires active tab, meta pageCount == pageEls length, every img loaded/image present, no placeholder shown, opening/progress=0, loading.hidden=true, busy=null, refreshTimer=0 and every page key begins current version:",
+      "editAck": "sendText/undoAction/redoAction to appState.version increase",
+      "editSettle": "waitSettledStrict immediately after ack; totalMs includes ack",
+      "rapidtype": "a; wait ack; sleep150; b; wait ack; sleep150; c; wait ack; waitSettledStrict; total from first send",
+      "memory": "fresh process; waitReady; HeapProfiler.collectGarbage; sleep250; PowerShell tree sums WorkingSet64/PrivateMemorySize64; sequence per prior review"
+    }
+  },
+  "processesAtStart": [
+    {
+      "pid": 9672,
+      "ppid": 15788,
+      "name": "node.exe",
+      "wsMB": 461.2,
+      "cmd": "\"C:\\Program Files\\nodejs\\node.exe\" C:\\Users\\Shadow\\.dsh\\profiles\\desktop\\node_modules\\billion-context\\dist\\index.js start --host 127.0.0.1 --port 18787"
+    },
+    {
+      "pid": 16920,
+      "ppid": 18304,
+      "name": "node.exe",
+      "wsMB": 51.7,
+      "cmd": "\"C:\\Program Files\\nodejs\\node.exe\" run.mjs --root ../zhixu --label fallback-disabled --reps 1 --scenarios open --out results/fallback-disabled.json"
+    }
+  ],
+  "scenarios": {
+    "open": {
+      "reps": [
+        {
+          "ready": {
+            "launchToReadyMs": 594,
+            "base": {
+              "now": 196.5,
+              "timeOrigin": 1798808975805.7,
+              "dcl": 130.80000001192093,
+              "load": 171.90000000596046,
+              "responseEnd": 28,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1035,
+            "readyToFontsMs": 441
+          },
+          "docx": {
+            "openResult": true,
+            "openResolvedMs": 15304.2,
+            "settleWaitMs": 0.5,
+            "totalMs": 15304.8,
+            "detail": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1039414,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 1
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "metaEditable": true,
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "metaMissingFonts": [
+                "Courier"
+              ],
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            }
+          },
+          "docxDetailed": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                  "kind": "docx",
+                  "dirty": false
+                }
+              ],
+              "version": 1,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "srcChars": 1039414,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": false,
+              "canRedo": false,
+              "dirty": false,
+              "missingFonts": 1
+            },
+            "version": 1,
+            "activeTabId": "tab-1",
+            "metaEditable": true,
+            "metaPageCount": 5,
+            "metaRevision": 0,
+            "metaMissingFonts": [
+              "Courier"
+            ],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "dom": {
+              "docName": "docx5.docx",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "close": {
+            "closeMs": 51,
+            "tabs": 0
+          },
+          "pdf24": {
+            "openResult": true,
+            "openResolvedMs": 10092.9,
+            "settleWaitMs": 0.3,
+            "totalMs": 10093.2,
+            "detail": {
+              "snap": {
+                "activeTabId": "tab-2",
+                "tabs": [
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 3,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 12464816,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 3,
+              "activeTabId": "tab-2",
+              "metaEditable": false,
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "metaMissingFonts": [],
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            }
+          },
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:54226/devtools/browser/6634a710-5daa-4b78-9804-2b2087e01c0a\r\n",
+            "stdoutBytes": 2,
+            "stderrBytes": 100
+          },
+          "rep": 1,
+          "durationMs": 27235
+        }
+      ],
+      "errors": []
+    }
+  },
+  "summary": {
+    "open.docxResolvedMs": {
+      "n": 1,
+      "min": 15304.2,
+      "median": 15304.2,
+      "max": 15304.2,
+      "mean": 15304.2,
+      "all": [
+        15304.2
+      ]
+    },
+    "open.docxResolvedTotalMs": {
+      "n": 1,
+      "min": 15304.2,
+      "median": 15304.2,
+      "max": 15304.2,
+      "mean": 15304.2,
+      "all": [
+        15304.2
+      ]
+    },
+    "open.docxTotalMs": {
+      "n": 1,
+      "min": 15304.8,
+      "median": 15304.8,
+      "max": 15304.8,
+      "mean": 15304.8,
+      "all": [
+        15304.8
+      ]
+    },
+    "open.pdf24TotalMs": {
+      "n": 1,
+      "min": 10092.9,
+      "median": 10092.9,
+      "max": 10092.9,
+      "mean": 10092.9,
+      "all": [
+        10092.9
+      ]
+    },
+    "open.closeMs": {
+      "n": 1,
+      "min": 51,
+      "median": 51,
+      "max": 51,
+      "mean": 51,
+      "all": [
+        51
+      ]
+    },
+    "open.ready.launchToReadyMs": {
+      "n": 1,
+      "min": 594,
+      "median": 594,
+      "max": 594,
+      "mean": 594,
+      "all": [
+        594
+      ]
+    }
+  },
+  "processesAtEnd": [
+    {
+      "pid": 9672,
+      "ppid": 15788,
+      "name": "node.exe",
+      "wsMB": 313.2,
+      "cmd": "\"C:\\Program Files\\nodejs\\node.exe\" C:\\Users\\Shadow\\.dsh\\profiles\\desktop\\node_modules\\billion-context\\dist\\index.js start --host 127.0.0.1 --port 18787"
+    },
+    {
+      "pid": 16920,
+      "ppid": 18304,
+      "name": "node.exe",
+      "wsMB": 63.3,
+      "cmd": "\"C:\\Program Files\\nodejs\\node.exe\" run.mjs --root ../zhixu --label fallback-disabled --reps 1 --scenarios open --out results/fallback-disabled.json"
+    }
+  ],
+  "sourceHashesAfter": {
+    "src/lib/doc-service.js": "4464a5ed447f0459d013dd808d6b9806f3f79b08df59c12aa735c949824416d7",
+    "src/lib/duplex-plan.js": "a199aeccbbbaa63fa6fca201d0b07b5001b66f8b26751d978b842fc08942eeab",
+    "src/lib/fitz-accel.js": "dc8a73f5f8c18aeafe6830ee80b293b28b2bfb403ac54783494d2edfcfc1fc3e",
+    "src/lib/fitz_sidecar.py": "050f85767cccc56e1a147af05974c0c6ae83275848b12f071d1d47f479377a5a",
+    "src/lib/print-service.js": "9b82aaed79e1dab0c5bd502e07e1719fe8f9254c122e604ce24ef19bc130fb53",
+    "src/lib/registry.js": "275b09aa44662920ca8fe73b884614dc255f31951906d030911cf0851e80ffc5",
+    "src/main.js": "b3b4231d4226cb68eb116967c771ddfbe843537ff2ed7f7e5898aa367c45d26e",
+    "src/preload.js": "22ba2b01d840491d00a4fe879884a33a6fa0f547984467f7149c91fec4ab688b",
+    "src/print/ZhixuPrint.cs": "42fdf523bf3ce59bd5b2444abd0b510b54310dccc62136665d8abbaa66311c81",
+    "src/renderer/app-icon.png": "f4a9184073b3ac1f4934404955c0cbbcf67dff4d9660d4d59c1c199958e39c94",
+    "src/renderer/app.js": "43ce9b068b6b96c9e0a10de41beccf7bee199ac968184c29b9555bffdde08200",
+    "src/renderer/index.html": "42c4c4a568971c89c382007127bbaead5435fdc7ddda9368fa64218e69cf44ce",
+    "src/renderer/style.css": "5034c33229cad9ecd650d0bbddf437285a66717347e7cb4c70988267c9ae7f1f"
+  },
+  "gitAfter": {
+    "head": "ba2fd6f4c31bdff7c094aaa705f68eaba51d9511",
+    "branch": "perf/review-round2",
+    "statusPorcelain": "",
+    "describe": "perf-review-baseline-e185b99-4-gba2fd6f"
+  }
+}

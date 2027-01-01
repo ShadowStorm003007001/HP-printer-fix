@@ -1,0 +1,5413 @@
+{
+  "schema": "perf-round2-audit/v1",
+  "label": "candidate",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\zhixu",
+  "startedAt": "2027-01-01T12:52:28.701Z",
+  "finishedAt": "2027-01-01T12:56:17.134Z",
+  "host": {
+    "hostname": "KKSK",
+    "platform": "win32",
+    "release": "10.0.26300",
+    "cpus": 8,
+    "cpuModel": "Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz",
+    "totalMemGB": 7.76,
+    "node": "v26.15.1",
+    "electronExeBytes": 210896896
+  },
+  "git": {
+    "head": "ba2fd6f4c31bdff7c094aaa705f68eaba51d9511",
+    "branch": "perf/review-round2",
+    "statusPorcelain": "",
+    "describe": "perf-review-baseline-e185b99-4-gba2fd6f"
+  },
+  "sourceHashes": {
+    "src/lib/doc-service.js": "4464a5ed447f0459d013dd808d6b9806f3f79b08df59c12aa735c949824416d7",
+    "src/lib/duplex-plan.js": "a199aeccbbbaa63fa6fca201d0b07b5001b66f8b26751d978b842fc08942eeab",
+    "src/lib/fitz-accel.js": "dc8a73f5f8c18aeafe6830ee80b293b28b2bfb403ac54783494d2edfcfc1fc3e",
+    "src/lib/fitz_sidecar.py": "050f85767cccc56e1a147af05974c0c6ae83275848b12f071d1d47f479377a5a",
+    "src/lib/print-service.js": "9b82aaed79e1dab0c5bd502e07e1719fe8f9254c122e604ce24ef19bc130fb53",
+    "src/lib/registry.js": "275b09aa44662920ca8fe73b884614dc255f31951906d030911cf0851e80ffc5",
+    "src/main.js": "b3b4231d4226cb68eb116967c771ddfbe843537ff2ed7f7e5898aa367c45d26e",
+    "src/preload.js": "22ba2b01d840491d00a4fe879884a33a6fa0f547984467f7149c91fec4ab688b",
+    "src/print/ZhixuPrint.cs": "42fdf523bf3ce59bd5b2444abd0b510b54310dccc62136665d8abbaa66311c81",
+    "src/renderer/app-icon.png": "f4a9184073b3ac1f4934404955c0cbbcf67dff4d9660d4d59c1c199958e39c94",
+    "src/renderer/app.js": "43ce9b068b6b96c9e0a10de41beccf7bee199ac968184c29b9555bffdde08200",
+    "src/renderer/index.html": "42c4c4a568971c89c382007127bbaead5435fdc7ddda9368fa64218e69cf44ce",
+    "src/renderer/style.css": "5034c33229cad9ecd650d0bbddf437285a66717347e7cb4c70988267c9ae7f1f"
+  },
+  "config": {
+    "reps": 3,
+    "scenarios": [
+      "open",
+      "startupdoc",
+      "edit",
+      "rapidtype",
+      "memory"
+    ],
+    "workers": null,
+    "inputHashes": {
+      "docx5": "e03f49529d16ece1da5257960ea42fa2ad69a01a49ef401df35073f96a759f26",
+      "pdf24": "a4605b2b4fa94724ddd415940fa7bd82589c146d932823692a8cf067e8933dae"
+    },
+    "flags": [
+      "--disable-background-timer-throttling",
+      "--disable-renderer-backgrounding",
+      "--disable-backgrounding-occluded-windows"
+    ],
+    "definition": {
+      "installDelayMs": 400,
+      "background": "fresh Electron per scenario per rep; fresh ZHIXU_USER_DATA; waitReady fonts loaded; open via window.openDocument; waitSettledStrict requires active tab, meta pageCount == pageEls length, every img loaded/image present, no placeholder shown, opening/progress=0, loading.hidden=true, busy=null, refreshTimer=0 and every page key begins current version:",
+      "editAck": "sendText/undoAction/redoAction to appState.version increase",
+      "editSettle": "waitSettledStrict immediately after ack; totalMs includes ack",
+      "rapidtype": "a; wait ack; sleep150; b; wait ack; sleep150; c; wait ack; waitSettledStrict; total from first send",
+      "memory": "fresh process; waitReady; HeapProfiler.collectGarbage; sleep250; PowerShell tree sums WorkingSet64/PrivateMemorySize64; sequence per prior review"
+    }
+  },
+  "processesAtStart": [
+    {
+      "pid": 9672,
+      "ppid": 15788,
+      "name": "node.exe",
+      "wsMB": 560.7,
+      "cmd": "\"C:\\Program Files\\nodejs\\node.exe\" C:\\Users\\Shadow\\.dsh\\profiles\\desktop\\node_modules\\billion-context\\dist\\index.js start --host 127.0.0.1 --port 18787"
+    },
+    {
+      "pid": 16380,
+      "ppid": 17624,
+      "name": "node.exe",
+      "wsMB": 51.6,
+      "cmd": "\"C:\\Program Files\\nodejs\\node.exe\" run.mjs --root ../zhixu --label candidate --reps 3 --scenarios open,startupdoc,edit,rapidtype,memory --out results/candidate.json"
+    }
+  ],
+  "scenarios": {
+    "open": {
+      "reps": [
+        {
+          "ready": {
+            "launchToReadyMs": 722,
+            "base": {
+              "now": 275.30000001192093,
+              "timeOrigin": 1798807950034.1,
+              "dcl": 239.5,
+              "load": 242.80000001192093,
+              "responseEnd": 28.69999998807907,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1325,
+            "readyToFontsMs": 603
+          },
+          "docx": {
+            "openResult": true,
+            "openResolvedMs": 2065.6,
+            "settleWaitMs": 2.2,
+            "totalMs": 2067.9,
+            "detail": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1629138,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "metaEditable": true,
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "metaMissingFonts": [],
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            }
+          },
+          "docxDetailed": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                  "kind": "docx",
+                  "dirty": false
+                }
+              ],
+              "version": 1,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "srcChars": 1629138,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": false,
+              "canRedo": false,
+              "dirty": false,
+              "missingFonts": 0
+            },
+            "version": 1,
+            "activeTabId": "tab-1",
+            "metaEditable": true,
+            "metaPageCount": 5,
+            "metaRevision": 0,
+            "metaMissingFonts": [],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "dom": {
+              "docName": "docx5.docx",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "close": {
+            "closeMs": 1160.2,
+            "tabs": 0
+          },
+          "pdf24": {
+            "openResult": true,
+            "openResolvedMs": 972.3,
+            "settleWaitMs": 0.1,
+            "totalMs": 972.4,
+            "detail": {
+              "snap": {
+                "activeTabId": "tab-2",
+                "tabs": [
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 3,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 3,
+              "activeTabId": "tab-2",
+              "metaEditable": false,
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "metaMissingFonts": [],
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            }
+          },
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:60165/devtools/browser/9167e649-f717-4ed9-b8b8-08761020d274\r\n",
+            "stdoutBytes": 2,
+            "stderrBytes": 100
+          },
+          "rep": 1,
+          "durationMs": 6326
+        },
+        {
+          "ready": {
+            "launchToReadyMs": 698,
+            "base": {
+              "now": 268.69999998807907,
+              "timeOrigin": 1798807956336.1,
+              "dcl": 232.2999999821186,
+              "load": 234.69999998807907,
+              "responseEnd": 29,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1213,
+            "readyToFontsMs": 515
+          },
+          "docx": {
+            "openResult": true,
+            "openResolvedMs": 1973.4,
+            "settleWaitMs": 0.3,
+            "totalMs": 1973.9,
+            "detail": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1629138,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "metaEditable": true,
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "metaMissingFonts": [],
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            }
+          },
+          "docxDetailed": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                  "kind": "docx",
+                  "dirty": false
+                }
+              ],
+              "version": 1,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "srcChars": 1629138,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": false,
+              "canRedo": false,
+              "dirty": false,
+              "missingFonts": 0
+            },
+            "version": 1,
+            "activeTabId": "tab-1",
+            "metaEditable": true,
+            "metaPageCount": 5,
+            "metaRevision": 0,
+            "metaMissingFonts": [],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "dom": {
+              "docName": "docx5.docx",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "close": {
+            "closeMs": 1159.8,
+            "tabs": 0
+          },
+          "pdf24": {
+            "openResult": true,
+            "openResolvedMs": 986.5,
+            "settleWaitMs": 0.3,
+            "totalMs": 986.8,
+            "detail": {
+              "snap": {
+                "activeTabId": "tab-2",
+                "tabs": [
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 3,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 3,
+              "activeTabId": "tab-2",
+              "metaEditable": false,
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "metaMissingFonts": [],
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            }
+          },
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:60738/devtools/browser/b2d108c3-934b-44b6-8d0e-0683e1c1800b\r\n",
+            "stdoutBytes": 2,
+            "stderrBytes": 100
+          },
+          "rep": 2,
+          "durationMs": 6136
+        },
+        {
+          "ready": {
+            "launchToReadyMs": 653,
+            "base": {
+              "now": 235.40000000596046,
+              "timeOrigin": 1798807962460.5,
+              "dcl": 201.40000000596046,
+              "load": 204,
+              "responseEnd": 33.19999998807907,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1145,
+            "readyToFontsMs": 492
+          },
+          "docx": {
+            "openResult": true,
+            "openResolvedMs": 1872,
+            "settleWaitMs": 0.3,
+            "totalMs": 1872.4,
+            "detail": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1629138,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "metaEditable": true,
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "metaMissingFonts": [],
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            }
+          },
+          "docxDetailed": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                  "kind": "docx",
+                  "dirty": false
+                }
+              ],
+              "version": 1,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "srcChars": 1629138,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": false,
+              "canRedo": false,
+              "dirty": false,
+              "missingFonts": 0
+            },
+            "version": 1,
+            "activeTabId": "tab-1",
+            "metaEditable": true,
+            "metaPageCount": 5,
+            "metaRevision": 0,
+            "metaMissingFonts": [],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "dom": {
+              "docName": "docx5.docx",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "close": {
+            "closeMs": 1097.4,
+            "tabs": 0
+          },
+          "pdf24": {
+            "openResult": true,
+            "openResolvedMs": 1027.3,
+            "settleWaitMs": 0.2,
+            "totalMs": 1027.5,
+            "detail": {
+              "snap": {
+                "activeTabId": "tab-2",
+                "tabs": [
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 3,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 3,
+              "activeTabId": "tab-2",
+              "metaEditable": false,
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "metaMissingFonts": [],
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            }
+          },
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:56041/devtools/browser/3f2b34f2-9377-4d48-a047-05f7cbef1b69\r\n",
+            "stdoutBytes": 2,
+            "stderrBytes": 100
+          },
+          "rep": 3,
+          "durationMs": 5953
+        }
+      ],
+      "errors": []
+    },
+    "startupdoc": {
+      "reps": [
+        {
+          "ready": {
+            "launchToReadyMs": 679,
+            "base": {
+              "now": 255.40000000596046,
+              "timeOrigin": 1798807968419.7,
+              "dcl": 220.09999999403954,
+              "load": 223.09999999403954,
+              "responseEnd": 20.19999998807907,
+              "startTime": 0
+            }
+          },
+          "tReady": 679,
+          "tTab": 2739,
+          "tSettled": 2832,
+          "settleWaitMs": 80.8,
+          "tFonts": 3373,
+          "detail": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                  "kind": "docx",
+                  "dirty": false
+                }
+              ],
+              "version": 1,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "srcChars": 1629138,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": false,
+              "canRedo": false,
+              "dirty": false,
+              "missingFonts": 0
+            },
+            "version": 1,
+            "activeTabId": "tab-1",
+            "metaEditable": true,
+            "metaPageCount": 5,
+            "metaRevision": 0,
+            "metaMissingFonts": [],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "dom": {
+              "docName": "docx5.docx",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:61299/devtools/browser/a067b7ad-18c5-4d10-86ae-e27e0e974447\r\n",
+            "stdoutBytes": 2,
+            "stderrBytes": 100
+          },
+          "rep": 1,
+          "durationMs": 3855
+        },
+        {
+          "ready": {
+            "launchToReadyMs": 685,
+            "base": {
+              "now": 248,
+              "timeOrigin": 1798807972288.9,
+              "dcl": 209.09999999403954,
+              "load": 213,
+              "responseEnd": 29.599999994039536,
+              "startTime": 0
+            }
+          },
+          "tReady": 685,
+          "tTab": 2722,
+          "tSettled": 2805,
+          "settleWaitMs": 72.4,
+          "tFonts": 3376,
+          "detail": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                  "kind": "docx",
+                  "dirty": false
+                }
+              ],
+              "version": 1,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "srcChars": 1629138,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": false,
+              "canRedo": false,
+              "dirty": false,
+              "missingFonts": 0
+            },
+            "version": 1,
+            "activeTabId": "tab-1",
+            "metaEditable": true,
+            "metaPageCount": 5,
+            "metaRevision": 0,
+            "metaMissingFonts": [],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "dom": {
+              "docName": "docx5.docx",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:62868/devtools/browser/7acfff53-03cb-4097-9efa-74581e9bf5ba\r\n",
+            "stdoutBytes": 2,
+            "stderrBytes": 100
+          },
+          "rep": 2,
+          "durationMs": 3861
+        },
+        {
+          "ready": {
+            "launchToReadyMs": 686,
+            "base": {
+              "now": 264.10000002384186,
+              "timeOrigin": 1798807976134.9,
+              "dcl": 235.2000000178814,
+              "load": 240.10000002384186,
+              "responseEnd": 29.80000001192093,
+              "startTime": 0
+            }
+          },
+          "tReady": 686,
+          "tTab": 2719,
+          "tSettled": 2815,
+          "settleWaitMs": 85.7,
+          "tFonts": 3332,
+          "detail": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                  "kind": "docx",
+                  "dirty": false
+                }
+              ],
+              "version": 1,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "srcChars": 1629138,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": false,
+              "canRedo": false,
+              "dirty": false,
+              "missingFonts": 0
+            },
+            "version": 1,
+            "activeTabId": "tab-1",
+            "metaEditable": true,
+            "metaPageCount": 5,
+            "metaRevision": 0,
+            "metaMissingFonts": [],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "dom": {
+              "docName": "docx5.docx",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:50658/devtools/browser/479a78ac-30b0-4ca1-a287-01250eeb7508\r\n",
+            "stdoutBytes": 2,
+            "stderrBytes": 100
+          },
+          "rep": 3,
+          "durationMs": 3831
+        }
+      ],
+      "errors": []
+    },
+    "edit": {
+      "reps": [
+        {
+          "ready": {
+            "launchToReadyMs": 684,
+            "base": {
+              "now": 246.09999999403954,
+              "timeOrigin": 1798807979984,
+              "dcl": 214.7999999821186,
+              "load": 215.2999999821186,
+              "responseEnd": 28.299999982118607,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1250,
+            "readyToFontsMs": 566
+          },
+          "prep": {
+            "m0": 0,
+            "open": {
+              "ms": 1989.5999999940395,
+              "state": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1629138,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              }
+            },
+            "settleWaitMs": 0.3,
+            "detail": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1629138,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 1
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "metaEditable": true,
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "metaMissingFonts": [
+                "Courier"
+              ],
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            }
+          },
+          "steps": [
+            {
+              "name": "type-1",
+              "ackMs": 368,
+              "settleMs": 2726.2,
+              "totalMs": 3094.2,
+              "version": 2,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "canUndo": true,
+              "canRedo": false,
+              "dirty": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            },
+            {
+              "name": "type-2",
+              "ackMs": 204.6,
+              "settleMs": 2614,
+              "totalMs": 2818.6,
+              "version": 3,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "canUndo": true,
+              "canRedo": false,
+              "dirty": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            },
+            {
+              "name": "undo-1",
+              "ackMs": 1457.6,
+              "settleMs": 2537.3,
+              "totalMs": 3994.9,
+              "version": 4,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "canUndo": true,
+              "canRedo": true,
+              "dirty": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            },
+            {
+              "name": "redo-1",
+              "ackMs": 1435.5,
+              "settleMs": 2585.7,
+              "totalMs": 4021.2,
+              "version": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "canUndo": true,
+              "canRedo": false,
+              "dirty": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            },
+            {
+              "name": "undo-2",
+              "ackMs": 1426,
+              "settleMs": 2583.7,
+              "totalMs": 4009.7,
+              "version": 6,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "canUndo": true,
+              "canRedo": true,
+              "dirty": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            },
+            {
+              "name": "redo-2",
+              "ackMs": 1423.1,
+              "settleMs": 2576,
+              "totalMs": 3999.1,
+              "version": 7,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "canUndo": true,
+              "canRedo": false,
+              "dirty": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            }
+          ],
+          "final": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                  "kind": "docx",
+                  "dirty": true
+                }
+              ],
+              "version": 7,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "srcChars": 1629926,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": true,
+              "canRedo": false,
+              "dirty": true,
+              "missingFonts": 2
+            },
+            "version": 7,
+            "activeTabId": "tab-1",
+            "metaEditable": true,
+            "metaPageCount": 5,
+            "metaRevision": 0,
+            "metaMissingFonts": [
+              "ＭＳ 明朝",
+              "Courier"
+            ],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "dom": {
+              "docName": "docx5.docx",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "visibility": "visible",
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:54365/devtools/browser/d851d797-4fe0-488e-8a54-c41feb8d9af6\r\n",
+            "stdoutBytes": 2,
+            "stderrBytes": 100
+          },
+          "rep": 1,
+          "durationMs": 27534
+        },
+        {
+          "ready": {
+            "launchToReadyMs": 723,
+            "base": {
+              "now": 259.40000000596046,
+              "timeOrigin": 1798808007545.6,
+              "dcl": 226.19999998807907,
+              "load": 229,
+              "responseEnd": 29.80000001192093,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1258,
+            "readyToFontsMs": 535
+          },
+          "prep": {
+            "m0": 0,
+            "open": {
+              "ms": 1884.199999988079,
+              "state": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1629138,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              }
+            },
+            "settleWaitMs": 0.3,
+            "detail": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1629138,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 1
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "metaEditable": true,
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "metaMissingFonts": [
+                "Courier"
+              ],
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            }
+          },
+          "steps": [
+            {
+              "name": "type-1",
+              "ackMs": 329,
+              "settleMs": 2681.1,
+              "totalMs": 3010.1,
+              "version": 2,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "canUndo": true,
+              "canRedo": false,
+              "dirty": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            },
+            {
+              "name": "type-2",
+              "ackMs": 210.8,
+              "settleMs": 2565.5,
+              "totalMs": 2776.3,
+              "version": 3,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "canUndo": true,
+              "canRedo": false,
+              "dirty": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            },
+            {
+              "name": "undo-1",
+              "ackMs": 1446.1,
+              "settleMs": 2578.4,
+              "totalMs": 4024.5,
+              "version": 4,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "canUndo": true,
+              "canRedo": true,
+              "dirty": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            },
+            {
+              "name": "redo-1",
+              "ackMs": 1443.4,
+              "settleMs": 2551.2,
+              "totalMs": 3994.6,
+              "version": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "canUndo": true,
+              "canRedo": false,
+              "dirty": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            },
+            {
+              "name": "undo-2",
+              "ackMs": 1439.1,
+              "settleMs": 2616.5,
+              "totalMs": 4055.6,
+              "version": 6,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "canUndo": true,
+              "canRedo": true,
+              "dirty": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            },
+            {
+              "name": "redo-2",
+              "ackMs": 1432.2,
+              "settleMs": 2606.3,
+              "totalMs": 4038.5,
+              "version": 7,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "canUndo": true,
+              "canRedo": false,
+              "dirty": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            }
+          ],
+          "final": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                  "kind": "docx",
+                  "dirty": true
+                }
+              ],
+              "version": 7,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "srcChars": 1629926,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": true,
+              "canRedo": false,
+              "dirty": true,
+              "missingFonts": 2
+            },
+            "version": 7,
+            "activeTabId": "tab-1",
+            "metaEditable": true,
+            "metaPageCount": 5,
+            "metaRevision": 0,
+            "metaMissingFonts": [
+              "ＭＳ 明朝",
+              "Courier"
+            ],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "dom": {
+              "docName": "docx5.docx",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "visibility": "visible",
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:59467/devtools/browser/29fe8192-6901-483a-942c-b82ef0d5b65c\r\n",
+            "stdoutBytes": 2,
+            "stderrBytes": 100
+          },
+          "rep": 2,
+          "durationMs": 27421
+        },
+        {
+          "ready": {
+            "launchToReadyMs": 680,
+            "base": {
+              "now": 241.69999998807907,
+              "timeOrigin": 1798808034940.5,
+              "dcl": 202.69999998807907,
+              "load": 204.89999997615814,
+              "responseEnd": 30.299999982118607,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1242,
+            "readyToFontsMs": 562
+          },
+          "prep": {
+            "m0": 0,
+            "open": {
+              "ms": 1957.5,
+              "state": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1629138,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              }
+            },
+            "settleWaitMs": 0.3,
+            "detail": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1629138,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 1
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "metaEditable": true,
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "metaMissingFonts": [
+                "Courier"
+              ],
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            }
+          },
+          "steps": [
+            {
+              "name": "type-1",
+              "ackMs": 366.8,
+              "settleMs": 2745.7,
+              "totalMs": 3112.5,
+              "version": 2,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "canUndo": true,
+              "canRedo": false,
+              "dirty": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            },
+            {
+              "name": "type-2",
+              "ackMs": 227.1,
+              "settleMs": 2545.2,
+              "totalMs": 2772.3,
+              "version": 3,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "canUndo": true,
+              "canRedo": false,
+              "dirty": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            },
+            {
+              "name": "undo-1",
+              "ackMs": 1450.7,
+              "settleMs": 2636.6,
+              "totalMs": 4087.3,
+              "version": 4,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "canUndo": true,
+              "canRedo": true,
+              "dirty": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            },
+            {
+              "name": "redo-1",
+              "ackMs": 1458.3,
+              "settleMs": 2563.2,
+              "totalMs": 4021.5,
+              "version": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "canUndo": true,
+              "canRedo": false,
+              "dirty": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            },
+            {
+              "name": "undo-2",
+              "ackMs": 1581,
+              "settleMs": 2540.1,
+              "totalMs": 4121.1,
+              "version": 6,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "canUndo": true,
+              "canRedo": true,
+              "dirty": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            },
+            {
+              "name": "redo-2",
+              "ackMs": 1443.5,
+              "settleMs": 2539.1,
+              "totalMs": 3982.7,
+              "version": 7,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "canUndo": true,
+              "canRedo": false,
+              "dirty": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            }
+          ],
+          "final": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                  "kind": "docx",
+                  "dirty": true
+                }
+              ],
+              "version": 7,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "srcChars": 1629926,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": true,
+              "canRedo": false,
+              "dirty": true,
+              "missingFonts": 2
+            },
+            "version": 7,
+            "activeTabId": "tab-1",
+            "metaEditable": true,
+            "metaPageCount": 5,
+            "metaRevision": 0,
+            "metaMissingFonts": [
+              "ＭＳ 明朝",
+              "Courier"
+            ],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "dom": {
+              "docName": "docx5.docx",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "visibility": "visible",
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:53108/devtools/browser/ac4376cc-e420-4985-836b-72ca2cc5f69a\r\n",
+            "stdoutBytes": 2,
+            "stderrBytes": 100
+          },
+          "rep": 3,
+          "durationMs": 27683
+        }
+      ],
+      "errors": []
+    },
+    "rapidtype": {
+      "reps": [
+        {
+          "ready": {
+            "launchToReadyMs": 718,
+            "base": {
+              "now": 257.7999999821186,
+              "timeOrigin": 1798808062648,
+              "dcl": 226.40000000596046,
+              "load": 229.69999998807907,
+              "responseEnd": 29,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1253,
+            "readyToFontsMs": 535
+          },
+          "prep": {
+            "m0": 0,
+            "open": {
+              "ms": 1987.5,
+              "state": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1629138,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              }
+            },
+            "settleWaitMs": 0.4,
+            "detail": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1629138,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 1
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "metaEditable": true,
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "metaMissingFonts": [
+                "Courier"
+              ],
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            }
+          },
+          "aAckMs": 362.5,
+          "bAckMs": 219.8,
+          "bEffectiveAckSinceStartMs": 738.2,
+          "cAckMs": 201,
+          "totalToSettledMs": 3757.6,
+          "settleWaitMs": 2662.7,
+          "snapshot": {
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "docx5.docx",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                "kind": "docx",
+                "dirty": true
+              }
+            ],
+            "version": 4,
+            "pageCount": 5,
+            "pageEls": 5,
+            "loaded": 5,
+            "natural": [
+              [
+                1270,
+                1796
+              ],
+              [
+                1270,
+                1796
+              ]
+            ],
+            "srcChars": 1630170,
+            "busy": null,
+            "refreshTimer": false,
+            "zoom": 100,
+            "zoomY": 100,
+            "canUndo": true,
+            "canRedo": false,
+            "dirty": true,
+            "missingFonts": 1
+          },
+          "detail": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                  "kind": "docx",
+                  "dirty": true
+                }
+              ],
+              "version": 4,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "srcChars": 1630170,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": true,
+              "canRedo": false,
+              "dirty": true,
+              "missingFonts": 1
+            },
+            "version": 4,
+            "activeTabId": "tab-1",
+            "metaEditable": true,
+            "metaPageCount": 5,
+            "metaRevision": 4,
+            "metaMissingFonts": [
+              "Courier"
+            ],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "dom": {
+              "docName": "docx5.docx",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "marks": [
+            {
+              "phase": "after-150ms",
+              "timer": true,
+              "busy": null,
+              "version": 2
+            },
+            {
+              "phase": "after-b-150ms",
+              "timer": true,
+              "busy": null,
+              "version": 3
+            }
+          ],
+          "visibility": "visible",
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:59368/devtools/browser/270302b1-abf2-4ccb-b524-e0b6a4d435f9\r\n",
+            "stdoutBytes": 2,
+            "stderrBytes": 100
+          },
+          "rep": 1,
+          "durationMs": 9293
+        },
+        {
+          "ready": {
+            "launchToReadyMs": 733,
+            "base": {
+              "now": 263.80000001192093,
+              "timeOrigin": 1798808071950.7,
+              "dcl": 233.5,
+              "load": 236.09999999403954,
+              "responseEnd": 31.099999994039536,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1287,
+            "readyToFontsMs": 554
+          },
+          "prep": {
+            "m0": 0,
+            "open": {
+              "ms": 1939.4000000059605,
+              "state": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1629138,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              }
+            },
+            "settleWaitMs": 0.3,
+            "detail": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1629138,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 1
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "metaEditable": true,
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "metaMissingFonts": [
+                "Courier"
+              ],
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            }
+          },
+          "aAckMs": 334.9,
+          "bAckMs": 219.1,
+          "bEffectiveAckSinceStartMs": 709.1,
+          "cAckMs": 206.8,
+          "totalToSettledMs": 3782.2,
+          "settleWaitMs": 2711.5,
+          "snapshot": {
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "docx5.docx",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                "kind": "docx",
+                "dirty": true
+              }
+            ],
+            "version": 4,
+            "pageCount": 5,
+            "pageEls": 5,
+            "loaded": 5,
+            "natural": [
+              [
+                1270,
+                1796
+              ],
+              [
+                1270,
+                1796
+              ]
+            ],
+            "srcChars": 1630170,
+            "busy": null,
+            "refreshTimer": false,
+            "zoom": 100,
+            "zoomY": 100,
+            "canUndo": true,
+            "canRedo": false,
+            "dirty": true,
+            "missingFonts": 1
+          },
+          "detail": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                  "kind": "docx",
+                  "dirty": true
+                }
+              ],
+              "version": 4,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "srcChars": 1630170,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": true,
+              "canRedo": false,
+              "dirty": true,
+              "missingFonts": 1
+            },
+            "version": 4,
+            "activeTabId": "tab-1",
+            "metaEditable": true,
+            "metaPageCount": 5,
+            "metaRevision": 4,
+            "metaMissingFonts": [
+              "Courier"
+            ],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "dom": {
+              "docName": "docx5.docx",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "marks": [
+            {
+              "phase": "after-150ms",
+              "timer": true,
+              "busy": null,
+              "version": 2
+            },
+            {
+              "phase": "after-b-150ms",
+              "timer": true,
+              "busy": null,
+              "version": 3
+            }
+          ],
+          "visibility": "visible",
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:60809/devtools/browser/758bb85c-74d2-41dd-9b86-ac0d4934d508\r\n",
+            "stdoutBytes": 2,
+            "stderrBytes": 100
+          },
+          "rep": 2,
+          "durationMs": 9311
+        },
+        {
+          "ready": {
+            "launchToReadyMs": 660,
+            "base": {
+              "now": 228.80000001192093,
+              "timeOrigin": 1798808081224.3,
+              "dcl": 200.2000000178814,
+              "load": 203.40000000596046,
+              "responseEnd": 28.400000005960464,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1186,
+            "readyToFontsMs": 526
+          },
+          "prep": {
+            "m0": 0,
+            "open": {
+              "ms": 1936,
+              "state": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1629138,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              }
+            },
+            "settleWaitMs": 1,
+            "detail": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1629138,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 1
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "metaEditable": true,
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "metaMissingFonts": [
+                "Courier"
+              ],
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible",
+                "documentHidden": false,
+                "inner": [
+                  1266,
+                  635
+                ]
+              }
+            }
+          },
+          "aAckMs": 363,
+          "bAckMs": 203.4,
+          "bEffectiveAckSinceStartMs": 723.8,
+          "cAckMs": 178,
+          "totalToSettledMs": 3756.4,
+          "settleWaitMs": 2702.3,
+          "snapshot": {
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "docx5.docx",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                "kind": "docx",
+                "dirty": true
+              }
+            ],
+            "version": 4,
+            "pageCount": 5,
+            "pageEls": 5,
+            "loaded": 5,
+            "natural": [
+              [
+                1270,
+                1796
+              ],
+              [
+                1270,
+                1796
+              ]
+            ],
+            "srcChars": 1630170,
+            "busy": null,
+            "refreshTimer": false,
+            "zoom": 100,
+            "zoomY": 100,
+            "canUndo": true,
+            "canRedo": false,
+            "dirty": true,
+            "missingFonts": 1
+          },
+          "detail": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-round2-audit\\inputs\\docx5.docx",
+                  "kind": "docx",
+                  "dirty": true
+                }
+              ],
+              "version": 4,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "srcChars": 1630170,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": true,
+              "canRedo": false,
+              "dirty": true,
+              "missingFonts": 1
+            },
+            "version": 4,
+            "activeTabId": "tab-1",
+            "metaEditable": true,
+            "metaPageCount": 5,
+            "metaRevision": 4,
+            "metaMissingFonts": [
+              "Courier"
+            ],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "dom": {
+              "docName": "docx5.docx",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "marks": [
+            {
+              "phase": "after-150ms",
+              "timer": true,
+              "busy": null,
+              "version": 2
+            },
+            {
+              "phase": "after-b-150ms",
+              "timer": true,
+              "busy": null,
+              "version": 3
+            }
+          ],
+          "visibility": "visible",
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:51222/devtools/browser/659f4d3e-18ef-40cb-9c5c-cbcff4d49fbe\r\n",
+            "stdoutBytes": 2,
+            "stderrBytes": 100
+          },
+          "rep": 3,
+          "durationMs": 9277
+        }
+      ],
+      "errors": []
+    },
+    "memory": {
+      "reps": [
+        {
+          "ready": {
+            "launchToReadyMs": 721,
+            "base": {
+              "now": 266,
+              "timeOrigin": 1798808090527.3,
+              "dcl": 230.30000001192093,
+              "load": 233.09999999403954,
+              "responseEnd": 29.599999994039536,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1276,
+            "readyToFontsMs": 555
+          },
+          "out": [
+            {
+              "mark": "idle",
+              "count": 8,
+              "workingSetMB": 532.3,
+              "privateMB": 1027.3,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.2
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 360,
+                  "privMB": 189.6
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 165,
+                  "privMB": 836.5
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 0,
+              "loaded": 0,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-open",
+              "count": 10,
+              "workingSetMB": 821.7,
+              "privateMB": 1232.8,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 2,
+                  "wsMB": 17,
+                  "privMB": 2.8
+                },
+                {
+                  "name": "dsoffice",
+                  "n": 1,
+                  "wsMB": 145.2,
+                  "privMB": 100.5
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 487.9,
+                  "privMB": 291.1
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 171.5,
+                  "privMB": 838.5
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 5,
+              "loaded": 5,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-zoom-150",
+              "count": 10,
+              "workingSetMB": 891.1,
+              "privateMB": 1266.8,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 2,
+                  "wsMB": 17,
+                  "privMB": 2.8
+                },
+                {
+                  "name": "dsoffice",
+                  "n": 1,
+                  "wsMB": 145.7,
+                  "privMB": 100.5
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 555.7,
+                  "privMB": 324.5
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 172.7,
+                  "privMB": 839.1
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 5,
+              "loaded": 5,
+              "zoom": 150
+            },
+            {
+              "mark": "docx-zoom-100",
+              "count": 10,
+              "workingSetMB": 896.7,
+              "privateMB": 1275,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 2,
+                  "wsMB": 17,
+                  "privMB": 2.8
+                },
+                {
+                  "name": "dsoffice",
+                  "n": 1,
+                  "wsMB": 145.7,
+                  "privMB": 100.5
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 561.3,
+                  "privMB": 332.6
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 172.7,
+                  "privMB": 839.1
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 5,
+              "loaded": 5,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-closed",
+              "count": 8,
+              "workingSetMB": 719.1,
+              "privateMB": 1170.7,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.2
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 539.1,
+                  "privMB": 330.4
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 172.7,
+                  "privMB": 839.1
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 0,
+              "loaded": 0,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-reopen-1",
+              "count": 10,
+              "workingSetMB": 845.9,
+              "privateMB": 1263.5,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 2,
+                  "wsMB": 17,
+                  "privMB": 2.7
+                },
+                {
+                  "name": "dsoffice",
+                  "n": 1,
+                  "wsMB": 145.5,
+                  "privMB": 100.8
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 509.5,
+                  "privMB": 318.8
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 173.9,
+                  "privMB": 841.3
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 5,
+              "loaded": 5,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-reclose-1",
+              "count": 8,
+              "workingSetMB": 690.9,
+              "privateMB": 1161.5,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.2
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 509.7,
+                  "privMB": 319
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 173.9,
+                  "privMB": 841.3
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 0,
+              "loaded": 0,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-reopen-2",
+              "count": 10,
+              "workingSetMB": 843.5,
+              "privateMB": 1260.3,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 2,
+                  "wsMB": 17,
+                  "privMB": 2.8
+                },
+                {
+                  "name": "dsoffice",
+                  "n": 1,
+                  "wsMB": 145,
+                  "privMB": 100.3
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 506.8,
+                  "privMB": 315.6
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 174.6,
+                  "privMB": 841.6
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 5,
+              "loaded": 5,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-reclose-2",
+              "count": 8,
+              "workingSetMB": 687.6,
+              "privateMB": 1157.7,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.2
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 505.6,
+                  "privMB": 314.9
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 174.6,
+                  "privMB": 841.6
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 0,
+              "loaded": 0,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-reopen-3",
+              "count": 10,
+              "workingSetMB": 849.4,
+              "privateMB": 1265.9,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 2,
+                  "wsMB": 17,
+                  "privMB": 2.8
+                },
+                {
+                  "name": "dsoffice",
+                  "n": 1,
+                  "wsMB": 145.3,
+                  "privMB": 100.5
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 511.5,
+                  "privMB": 320.6
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 175.6,
+                  "privMB": 842
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 5,
+              "loaded": 5,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-reclose-3",
+              "count": 8,
+              "workingSetMB": 694.1,
+              "privateMB": 1163.5,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.2
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 511.2,
+                  "privMB": 320.4
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 175.6,
+                  "privMB": 842
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 0,
+              "loaded": 0,
+              "zoom": 100
+            },
+            {
+              "mark": "pdf24-open",
+              "count": 8,
+              "workingSetMB": 792.1,
+              "privateMB": 1250.6,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.2
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 607.6,
+                  "privMB": 406.4
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 177.2,
+                  "privMB": 843
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 24,
+              "loaded": 24,
+              "zoom": 100
+            },
+            {
+              "mark": "pdf24-closed",
+              "count": 8,
+              "workingSetMB": 787.6,
+              "privateMB": 1245.1,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.2
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 603.1,
+                  "privMB": 400.9
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 177.2,
+                  "privMB": 843
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 0,
+              "loaded": 0,
+              "zoom": 100
+            }
+          ],
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:59962/devtools/browser/6c6e15f1-e6e0-4d29-b420-e3e89a95ae20\r\n",
+            "stdoutBytes": 2,
+            "stderrBytes": 100
+          },
+          "rep": 1,
+          "durationMs": 29058
+        },
+        {
+          "ready": {
+            "launchToReadyMs": 678,
+            "base": {
+              "now": 238.19999998807907,
+              "timeOrigin": 1798808119569.5,
+              "dcl": 203.2999999821186,
+              "load": 205.89999997615814,
+              "responseEnd": 29.19999998807907,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1207,
+            "readyToFontsMs": 529
+          },
+          "out": [
+            {
+              "mark": "idle",
+              "count": 8,
+              "workingSetMB": 530.5,
+              "privateMB": 1025.7,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.2
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 358.1,
+                  "privMB": 187.6
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 165.1,
+                  "privMB": 837
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 0,
+              "loaded": 0,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-open",
+              "count": 10,
+              "workingSetMB": 832.1,
+              "privateMB": 1244.4,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 2,
+                  "wsMB": 17.1,
+                  "privMB": 2.8
+                },
+                {
+                  "name": "dsoffice",
+                  "n": 1,
+                  "wsMB": 145.6,
+                  "privMB": 100.8
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 497.7,
+                  "privMB": 302
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 171.7,
+                  "privMB": 838.8
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 5,
+              "loaded": 5,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-zoom-150",
+              "count": 10,
+              "workingSetMB": 902.7,
+              "privateMB": 1277.3,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 2,
+                  "wsMB": 17.1,
+                  "privMB": 2.8
+                },
+                {
+                  "name": "dsoffice",
+                  "n": 1,
+                  "wsMB": 146.1,
+                  "privMB": 100.8
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 566.7,
+                  "privMB": 335
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 172.8,
+                  "privMB": 838.7
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 5,
+              "loaded": 5,
+              "zoom": 150
+            },
+            {
+              "mark": "docx-zoom-100",
+              "count": 10,
+              "workingSetMB": 908.2,
+              "privateMB": 1285.3,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 2,
+                  "wsMB": 17.1,
+                  "privMB": 2.8
+                },
+                {
+                  "name": "dsoffice",
+                  "n": 1,
+                  "wsMB": 146.1,
+                  "privMB": 100.8
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 572.2,
+                  "privMB": 343
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 172.8,
+                  "privMB": 838.7
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 5,
+              "loaded": 5,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-closed",
+              "count": 8,
+              "workingSetMB": 753,
+              "privateMB": 1183.3,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.2
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 572.9,
+                  "privMB": 343.4
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 172.8,
+                  "privMB": 838.7
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 0,
+              "loaded": 0,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-reopen-1",
+              "count": 10,
+              "workingSetMB": 853.2,
+              "privateMB": 1270.2,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 2,
+                  "wsMB": 17.1,
+                  "privMB": 2.7
+                },
+                {
+                  "name": "dsoffice",
+                  "n": 1,
+                  "wsMB": 145.1,
+                  "privMB": 100.4
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 516.9,
+                  "privMB": 326.3
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 174.2,
+                  "privMB": 840.9
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 5,
+              "loaded": 5,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-reclose-1",
+              "count": 8,
+              "workingSetMB": 698,
+              "privateMB": 1167.3,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.2
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 516.5,
+                  "privMB": 325.3
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 174.2,
+                  "privMB": 840.9
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 0,
+              "loaded": 0,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-reopen-2",
+              "count": 10,
+              "workingSetMB": 848.7,
+              "privateMB": 1264.9,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 2,
+                  "wsMB": 17.1,
+                  "privMB": 2.8
+                },
+                {
+                  "name": "dsoffice",
+                  "n": 1,
+                  "wsMB": 145.2,
+                  "privMB": 100.5
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 511.5,
+                  "privMB": 320.3
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 175,
+                  "privMB": 841.4
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 5,
+              "loaded": 5,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-reclose-2",
+              "count": 8,
+              "workingSetMB": 689.2,
+              "privateMB": 1158.2,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.2
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 506.9,
+                  "privMB": 315.7
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 175,
+                  "privMB": 841.4
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 0,
+              "loaded": 0,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-reopen-3",
+              "count": 10,
+              "workingSetMB": 855.2,
+              "privateMB": 1272,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 2,
+                  "wsMB": 17.1,
+                  "privMB": 2.8
+                },
+                {
+                  "name": "dsoffice",
+                  "n": 1,
+                  "wsMB": 145,
+                  "privMB": 100.3
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 517.3,
+                  "privMB": 326.5
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 175.8,
+                  "privMB": 842.4
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 5,
+              "loaded": 5,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-reclose-3",
+              "count": 8,
+              "workingSetMB": 700.5,
+              "privateMB": 1170.1,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.2
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 517.3,
+                  "privMB": 326.6
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 175.8,
+                  "privMB": 842.4
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 0,
+              "loaded": 0,
+              "zoom": 100
+            },
+            {
+              "mark": "pdf24-open",
+              "count": 8,
+              "workingSetMB": 792.7,
+              "privateMB": 1249.6,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.2
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 608.9,
+                  "privMB": 407.3
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 176.5,
+                  "privMB": 841.1
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 24,
+              "loaded": 24,
+              "zoom": 100
+            },
+            {
+              "mark": "pdf24-closed",
+              "count": 8,
+              "workingSetMB": 788.2,
+              "privateMB": 1244.2,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.2
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 604.4,
+                  "privMB": 401.9
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 176.5,
+                  "privMB": 841.1
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 0,
+              "loaded": 0,
+              "zoom": 100
+            }
+          ],
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:61178/devtools/browser/e2e0a1a8-2e22-4cf8-8785-07e3c4b9f1c9\r\n",
+            "stdoutBytes": 2,
+            "stderrBytes": 100
+          },
+          "rep": 2,
+          "durationMs": 28988
+        },
+        {
+          "ready": {
+            "launchToReadyMs": 697,
+            "base": {
+              "now": 259.7000000178814,
+              "timeOrigin": 1798808148555.7,
+              "dcl": 220.7000000178814,
+              "load": 223.80000001192093,
+              "responseEnd": 30.30000001192093,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1208,
+            "readyToFontsMs": 511
+          },
+          "out": [
+            {
+              "mark": "idle",
+              "count": 8,
+              "workingSetMB": 532.5,
+              "privateMB": 1026.9,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.1
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 360.3,
+                  "privMB": 188.8
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 164.8,
+                  "privMB": 836.9
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 0,
+              "loaded": 0,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-open",
+              "count": 10,
+              "workingSetMB": 823.5,
+              "privateMB": 1232.7,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 2,
+                  "wsMB": 17,
+                  "privMB": 2.8
+                },
+                {
+                  "name": "dsoffice",
+                  "n": 1,
+                  "wsMB": 145.1,
+                  "privMB": 100.3
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 489.8,
+                  "privMB": 291
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 171.6,
+                  "privMB": 838.5
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 5,
+              "loaded": 5,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-zoom-150",
+              "count": 10,
+              "workingSetMB": 892.6,
+              "privateMB": 1265.5,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 2,
+                  "wsMB": 17,
+                  "privMB": 2.8
+                },
+                {
+                  "name": "dsoffice",
+                  "n": 1,
+                  "wsMB": 145.7,
+                  "privMB": 100.4
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 557.1,
+                  "privMB": 323.8
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 172.8,
+                  "privMB": 838.6
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 5,
+              "loaded": 5,
+              "zoom": 150
+            },
+            {
+              "mark": "docx-zoom-100",
+              "count": 10,
+              "workingSetMB": 898.7,
+              "privateMB": 1274,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 2,
+                  "wsMB": 17,
+                  "privMB": 2.8
+                },
+                {
+                  "name": "dsoffice",
+                  "n": 1,
+                  "wsMB": 145.7,
+                  "privMB": 100.4
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 563.2,
+                  "privMB": 332.3
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 172.8,
+                  "privMB": 838.6
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 5,
+              "loaded": 5,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-closed",
+              "count": 8,
+              "workingSetMB": 744.4,
+              "privateMB": 1172.7,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.1
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 564.3,
+                  "privMB": 333
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 172.8,
+                  "privMB": 838.6
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 0,
+              "loaded": 0,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-reopen-1",
+              "count": 10,
+              "workingSetMB": 853.9,
+              "privateMB": 1268.1,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 2,
+                  "wsMB": 17.1,
+                  "privMB": 2.7
+                },
+                {
+                  "name": "dsoffice",
+                  "n": 1,
+                  "wsMB": 145.2,
+                  "privMB": 100.4
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 518,
+                  "privMB": 323.7
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 173.7,
+                  "privMB": 841.4
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 5,
+              "loaded": 5,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-reclose-1",
+              "count": 8,
+              "workingSetMB": 699.2,
+              "privateMB": 1166.8,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.1
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 518.2,
+                  "privMB": 324.3
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 173.7,
+                  "privMB": 841.4
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 0,
+              "loaded": 0,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-reopen-2",
+              "count": 10,
+              "workingSetMB": 849.3,
+              "privateMB": 1263.9,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 2,
+                  "wsMB": 17.1,
+                  "privMB": 2.8
+                },
+                {
+                  "name": "dsoffice",
+                  "n": 1,
+                  "wsMB": 145.5,
+                  "privMB": 100.7
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 512.1,
+                  "privMB": 318
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 174.7,
+                  "privMB": 842.4
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 5,
+              "loaded": 5,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-reclose-2",
+              "count": 8,
+              "workingSetMB": 686.6,
+              "privateMB": 1154.1,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.1
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 504.6,
+                  "privMB": 310.6
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 174.7,
+                  "privMB": 842.4
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 0,
+              "loaded": 0,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-reopen-3",
+              "count": 10,
+              "workingSetMB": 842.2,
+              "privateMB": 1257,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 2,
+                  "wsMB": 17.1,
+                  "privMB": 2.8
+                },
+                {
+                  "name": "dsoffice",
+                  "n": 1,
+                  "wsMB": 145.2,
+                  "privMB": 100.4
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 504.2,
+                  "privMB": 310.7
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 175.7,
+                  "privMB": 843.1
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 5,
+              "loaded": 5,
+              "zoom": 100
+            },
+            {
+              "mark": "docx-reclose-3",
+              "count": 8,
+              "workingSetMB": 687.3,
+              "privateMB": 1155.1,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.1
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 504.3,
+                  "privMB": 310.8
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 175.7,
+                  "privMB": 843.1
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 0,
+              "loaded": 0,
+              "zoom": 100
+            },
+            {
+              "mark": "pdf24-open",
+              "count": 8,
+              "workingSetMB": 781,
+              "privateMB": 1238.1,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.1
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 596.7,
+                  "privMB": 394.5
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 177,
+                  "privMB": 842.4
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 24,
+              "loaded": 24,
+              "zoom": 100
+            },
+            {
+              "mark": "pdf24-closed",
+              "count": 8,
+              "workingSetMB": 777.1,
+              "privateMB": 1233.2,
+              "byName": [
+                {
+                  "name": "conhost",
+                  "n": 1,
+                  "wsMB": 7.3,
+                  "privMB": 1.1
+                },
+                {
+                  "name": "electron",
+                  "n": 4,
+                  "wsMB": 592.9,
+                  "privMB": 389.7
+                },
+                {
+                  "name": "python",
+                  "n": 3,
+                  "wsMB": 177,
+                  "privMB": 842.4
+                }
+              ],
+              "jsHeapMB": 9.5,
+              "pageCount": 0,
+              "loaded": 0,
+              "zoom": 100
+            }
+          ],
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:55034/devtools/browser/7f14a8d7-6002-428c-b8ec-e2364eb3280b\r\n",
+            "stdoutBytes": 2,
+            "stderrBytes": 100
+          },
+          "rep": 3,
+          "durationMs": 29017
+        }
+      ],
+      "errors": []
+    }
+  },
+  "summary": {
+    "open.docxResolvedMs": {
+      "n": 3,
+      "min": 1872,
+      "median": 1973.4,
+      "max": 2065.6,
+      "mean": 1970.3,
+      "all": [
+        1872,
+        1973.4,
+        2065.6
+      ]
+    },
+    "open.docxResolvedTotalMs": {
+      "n": 3,
+      "min": 1872,
+      "median": 1973.4,
+      "max": 2065.6,
+      "mean": 1970.3,
+      "all": [
+        1872,
+        1973.4,
+        2065.6
+      ]
+    },
+    "open.docxTotalMs": {
+      "n": 3,
+      "min": 1872.4,
+      "median": 1973.9,
+      "max": 2067.9,
+      "mean": 1971.4,
+      "all": [
+        1872.4,
+        1973.9,
+        2067.9
+      ]
+    },
+    "open.pdf24TotalMs": {
+      "n": 3,
+      "min": 972.3,
+      "median": 986.5,
+      "max": 1027.3,
+      "mean": 995.4,
+      "all": [
+        972.3,
+        986.5,
+        1027.3
+      ]
+    },
+    "open.closeMs": {
+      "n": 3,
+      "min": 1097.4,
+      "median": 1159.8,
+      "max": 1160.2,
+      "mean": 1139.1,
+      "all": [
+        1097.4,
+        1159.8,
+        1160.2
+      ]
+    },
+    "open.ready.launchToReadyMs": {
+      "n": 3,
+      "min": 653,
+      "median": 698,
+      "max": 722,
+      "mean": 691,
+      "all": [
+        653,
+        698,
+        722
+      ]
+    },
+    "startupdoc.tReady": {
+      "n": 3,
+      "min": 679,
+      "median": 685,
+      "max": 686,
+      "mean": 683.3,
+      "all": [
+        679,
+        685,
+        686
+      ]
+    },
+    "startupdoc.tTab": {
+      "n": 3,
+      "min": 2719,
+      "median": 2722,
+      "max": 2739,
+      "mean": 2726.7,
+      "all": [
+        2719,
+        2722,
+        2739
+      ]
+    },
+    "startupdoc.tSettled": {
+      "n": 3,
+      "min": 2805,
+      "median": 2815,
+      "max": 2832,
+      "mean": 2817.3,
+      "all": [
+        2805,
+        2815,
+        2832
+      ]
+    },
+    "startupdoc.tFonts": {
+      "n": 3,
+      "min": 3332,
+      "median": 3373,
+      "max": 3376,
+      "mean": 3360.3,
+      "all": [
+        3332,
+        3373,
+        3376
+      ]
+    },
+    "edit.type-1.ackMs": {
+      "n": 3,
+      "min": 329,
+      "median": 366.8,
+      "max": 368,
+      "mean": 354.6,
+      "all": [
+        329,
+        366.8,
+        368
+      ]
+    },
+    "edit.type-1.settleMs": {
+      "n": 3,
+      "min": 2681.1,
+      "median": 2726.2,
+      "max": 2745.7,
+      "mean": 2717.7,
+      "all": [
+        2681.1,
+        2726.2,
+        2745.7
+      ]
+    },
+    "edit.type-1.totalMs": {
+      "n": 3,
+      "min": 3010.1,
+      "median": 3094.2,
+      "max": 3112.5,
+      "mean": 3072.3,
+      "all": [
+        3010.1,
+        3094.2,
+        3112.5
+      ]
+    },
+    "edit.type-2.ackMs": {
+      "n": 3,
+      "min": 204.6,
+      "median": 210.8,
+      "max": 227.1,
+      "mean": 214.2,
+      "all": [
+        204.6,
+        210.8,
+        227.1
+      ]
+    },
+    "edit.type-2.settleMs": {
+      "n": 3,
+      "min": 2545.2,
+      "median": 2565.5,
+      "max": 2614,
+      "mean": 2574.9,
+      "all": [
+        2545.2,
+        2565.5,
+        2614
+      ]
+    },
+    "edit.type-2.totalMs": {
+      "n": 3,
+      "min": 2772.3,
+      "median": 2776.3,
+      "max": 2818.6,
+      "mean": 2789.1,
+      "all": [
+        2772.3,
+        2776.3,
+        2818.6
+      ]
+    },
+    "edit.undo-1.ackMs": {
+      "n": 3,
+      "min": 1446.1,
+      "median": 1450.7,
+      "max": 1457.6,
+      "mean": 1451.5,
+      "all": [
+        1446.1,
+        1450.7,
+        1457.6
+      ]
+    },
+    "edit.undo-1.settleMs": {
+      "n": 3,
+      "min": 2537.3,
+      "median": 2578.4,
+      "max": 2636.6,
+      "mean": 2584.1,
+      "all": [
+        2537.3,
+        2578.4,
+        2636.6
+      ]
+    },
+    "edit.undo-1.totalMs": {
+      "n": 3,
+      "min": 3994.9,
+      "median": 4024.5,
+      "max": 4087.3,
+      "mean": 4035.6,
+      "all": [
+        3994.9,
+        4024.5,
+        4087.3
+      ]
+    },
+    "edit.redo-1.ackMs": {
+      "n": 3,
+      "min": 1435.5,
+      "median": 1443.4,
+      "max": 1458.3,
+      "mean": 1445.7,
+      "all": [
+        1435.5,
+        1443.4,
+        1458.3
+      ]
+    },
+    "edit.redo-1.settleMs": {
+      "n": 3,
+      "min": 2551.2,
+      "median": 2563.2,
+      "max": 2585.7,
+      "mean": 2566.7,
+      "all": [
+        2551.2,
+        2563.2,
+        2585.7
+      ]
+    },
+    "edit.redo-1.totalMs": {
+      "n": 3,
+      "min": 3994.6,
+      "median": 4021.2,
+      "max": 4021.5,
+      "mean": 4012.4,
+      "all": [
+        3994.6,
+        4021.2,
+        4021.5
+      ]
+    },
+    "edit.undo-2.ackMs": {
+      "n": 3,
+      "min": 1426,
+      "median": 1439.1,
+      "max": 1581,
+      "mean": 1482,
+      "all": [
+        1426,
+        1439.1,
+        1581
+      ]
+    },
+    "edit.undo-2.settleMs": {
+      "n": 3,
+      "min": 2540.1,
+      "median": 2583.7,
+      "max": 2616.5,
+      "mean": 2580.1,
+      "all": [
+        2540.1,
+        2583.7,
+        2616.5
+      ]
+    },
+    "edit.undo-2.totalMs": {
+      "n": 3,
+      "min": 4009.7,
+      "median": 4055.6,
+      "max": 4121.1,
+      "mean": 4062.1,
+      "all": [
+        4009.7,
+        4055.6,
+        4121.1
+      ]
+    },
+    "edit.redo-2.ackMs": {
+      "n": 3,
+      "min": 1423.1,
+      "median": 1432.2,
+      "max": 1443.5,
+      "mean": 1432.9,
+      "all": [
+        1423.1,
+        1432.2,
+        1443.5
+      ]
+    },
+    "edit.redo-2.settleMs": {
+      "n": 3,
+      "min": 2539.1,
+      "median": 2576,
+      "max": 2606.3,
+      "mean": 2573.8,
+      "all": [
+        2539.1,
+        2576,
+        2606.3
+      ]
+    },
+    "edit.redo-2.totalMs": {
+      "n": 3,
+      "min": 3982.7,
+      "median": 3999.1,
+      "max": 4038.5,
+      "mean": 4006.8,
+      "all": [
+        3982.7,
+        3999.1,
+        4038.5
+      ]
+    },
+    "edit.prepOpenMs": {
+      "n": 3,
+      "min": 1884.2,
+      "median": 1957.5,
+      "max": 1989.6,
+      "mean": 1943.8,
+      "all": [
+        1884.2,
+        1957.5,
+        1989.6
+      ]
+    },
+    "rapidtype.aAckMs": {
+      "n": 3,
+      "min": 334.9,
+      "median": 362.5,
+      "max": 363,
+      "mean": 353.5,
+      "all": [
+        334.9,
+        362.5,
+        363
+      ]
+    },
+    "rapidtype.bAckMs": {
+      "n": 3,
+      "min": 203.4,
+      "median": 219.1,
+      "max": 219.8,
+      "mean": 214.1,
+      "all": [
+        203.4,
+        219.1,
+        219.8
+      ]
+    },
+    "rapidtype.bEffectiveAckSinceStartMs": {
+      "n": 3,
+      "min": 709.1,
+      "median": 723.8,
+      "max": 738.2,
+      "mean": 723.7,
+      "all": [
+        709.1,
+        723.8,
+        738.2
+      ]
+    },
+    "rapidtype.cAckMs": {
+      "n": 3,
+      "min": 178,
+      "median": 201,
+      "max": 206.8,
+      "mean": 195.3,
+      "all": [
+        178,
+        201,
+        206.8
+      ]
+    },
+    "rapidtype.settleWaitMs": {
+      "n": 3,
+      "min": 2662.7,
+      "median": 2702.3,
+      "max": 2711.5,
+      "mean": 2692.2,
+      "all": [
+        2662.7,
+        2702.3,
+        2711.5
+      ]
+    },
+    "rapidtype.totalToSettledMs": {
+      "n": 3,
+      "min": 3756.4,
+      "median": 3757.6,
+      "max": 3782.2,
+      "mean": 3765.4,
+      "all": [
+        3756.4,
+        3757.6,
+        3782.2
+      ]
+    },
+    "rapidtype.prepOpenMs": {
+      "n": 3,
+      "min": 1936,
+      "median": 1939.4,
+      "max": 1987.5,
+      "mean": 1954.3,
+      "all": [
+        1936,
+        1939.4,
+        1987.5
+      ]
+    },
+    "memory.idle.privateMB": {
+      "n": 3,
+      "min": 1025.7,
+      "median": 1026.9,
+      "max": 1027.3,
+      "mean": 1026.6,
+      "all": [
+        1025.7,
+        1026.9,
+        1027.3
+      ]
+    },
+    "memory.idle.workingSetMB": {
+      "n": 3,
+      "min": 530.5,
+      "median": 532.3,
+      "max": 532.5,
+      "mean": 531.8,
+      "all": [
+        530.5,
+        532.3,
+        532.5
+      ]
+    },
+    "memory.idle.count": {
+      "n": 3,
+      "min": 8,
+      "median": 8,
+      "max": 8,
+      "mean": 8,
+      "all": [
+        8,
+        8,
+        8
+      ]
+    },
+    "memory.docx-open.privateMB": {
+      "n": 3,
+      "min": 1232.7,
+      "median": 1232.8,
+      "max": 1244.4,
+      "mean": 1236.6,
+      "all": [
+        1232.7,
+        1232.8,
+        1244.4
+      ]
+    },
+    "memory.docx-open.workingSetMB": {
+      "n": 3,
+      "min": 821.7,
+      "median": 823.5,
+      "max": 832.1,
+      "mean": 825.8,
+      "all": [
+        821.7,
+        823.5,
+        832.1
+      ]
+    },
+    "memory.docx-open.count": {
+      "n": 3,
+      "min": 10,
+      "median": 10,
+      "max": 10,
+      "mean": 10,
+      "all": [
+        10,
+        10,
+        10
+      ]
+    },
+    "memory.docx-zoom-150.privateMB": {
+      "n": 3,
+      "min": 1265.5,
+      "median": 1266.8,
+      "max": 1277.3,
+      "mean": 1269.9,
+      "all": [
+        1265.5,
+        1266.8,
+        1277.3
+      ]
+    },
+    "memory.docx-zoom-150.workingSetMB": {
+      "n": 3,
+      "min": 891.1,
+      "median": 892.6,
+      "max": 902.7,
+      "mean": 895.5,
+      "all": [
+        891.1,
+        892.6,
+        902.7
+      ]
+    },
+    "memory.docx-zoom-150.count": {
+      "n": 3,
+      "min": 10,
+      "median": 10,
+      "max": 10,
+      "mean": 10,
+      "all": [
+        10,
+        10,
+        10
+      ]
+    },
+    "memory.docx-zoom-100.privateMB": {
+      "n": 3,
+      "min": 1274,
+      "median": 1275,
+      "max": 1285.3,
+      "mean": 1278.1,
+      "all": [
+        1274,
+        1275,
+        1285.3
+      ]
+    },
+    "memory.docx-zoom-100.workingSetMB": {
+      "n": 3,
+      "min": 896.7,
+      "median": 898.7,
+      "max": 908.2,
+      "mean": 901.2,
+      "all": [
+        896.7,
+        898.7,
+        908.2
+      ]
+    },
+    "memory.docx-zoom-100.count": {
+      "n": 3,
+      "min": 10,
+      "median": 10,
+      "max": 10,
+      "mean": 10,
+      "all": [
+        10,
+        10,
+        10
+      ]
+    },
+    "memory.docx-closed.privateMB": {
+      "n": 3,
+      "min": 1170.7,
+      "median": 1172.7,
+      "max": 1183.3,
+      "mean": 1175.6,
+      "all": [
+        1170.7,
+        1172.7,
+        1183.3
+      ]
+    },
+    "memory.docx-closed.workingSetMB": {
+      "n": 3,
+      "min": 719.1,
+      "median": 744.4,
+      "max": 753,
+      "mean": 738.8,
+      "all": [
+        719.1,
+        744.4,
+        753
+      ]
+    },
+    "memory.docx-closed.count": {
+      "n": 3,
+      "min": 8,
+      "median": 8,
+      "max": 8,
+      "mean": 8,
+      "all": [
+        8,
+        8,
+        8
+      ]
+    },
+    "memory.docx-reopen-1.privateMB": {
+      "n": 3,
+      "min": 1263.5,
+      "median": 1268.1,
+      "max": 1270.2,
+      "mean": 1267.3,
+      "all": [
+        1263.5,
+        1268.1,
+        1270.2
+      ]
+    },
+    "memory.docx-reopen-1.workingSetMB": {
+      "n": 3,
+      "min": 845.9,
+      "median": 853.2,
+      "max": 853.9,
+      "mean": 851,
+      "all": [
+        845.9,
+        853.2,
+        853.9
+      ]
+    },
+    "memory.docx-reopen-1.count": {
+      "n": 3,
+      "min": 10,
+      "median": 10,
+      "max": 10,
+      "mean": 10,
+      "all": [
+        10,
+        10,
+        10
+      ]
+    },
+    "memory.docx-reclose-1.privateMB": {
+      "n": 3,
+      "min": 1161.5,
+      "median": 1166.8,
+      "max": 1167.3,
+      "mean": 1165.2,
+      "all": [
+        1161.5,
+        1166.8,
+        1167.3
+      ]
+    },
+    "memory.docx-reclose-1.workingSetMB": {
+      "n": 3,
+      "min": 690.9,
+      "median": 698,
+      "max": 699.2,
+      "mean": 696,
+      "all": [
+        690.9,
+        698,
+        699.2
+      ]
+    },
+    "memory.docx-reclose-1.count": {
+      "n": 3,
+      "min": 8,
+      "median": 8,
+      "max": 8,
+      "mean": 8,
+      "all": [
+        8,
+        8,
+        8
+      ]
+    },
+    "memory.docx-reopen-2.privateMB": {
+      "n": 3,
+      "min": 1260.3,
+      "median": 1263.9,
+      "max": 1264.9,
+      "mean": 1263,
+      "all": [
+        1260.3,
+        1263.9,
+        1264.9
+      ]
+    },
+    "memory.docx-reopen-2.workingSetMB": {
+      "n": 3,
+      "min": 843.5,
+      "median": 848.7,
+      "max": 849.3,
+      "mean": 847.2,
+      "all": [
+        843.5,
+        848.7,
+        849.3
+      ]
+    },
+    "memory.docx-reopen-2.count": {
+      "n": 3,
+      "min": 10,
+      "median": 10,
+      "max": 10,
+      "mean": 10,
+      "all": [
+        10,
+        10,
+        10
+      ]
+    },
+    "memory.docx-reclose-2.privateMB": {
+      "n": 3,
+      "min": 1154.1,
+      "median": 1157.7,
+      "max": 1158.2,
+      "mean": 1156.7,
+      "all": [
+        1154.1,
+        1157.7,
+        1158.2
+      ]
+    },
+    "memory.docx-reclose-2.workingSetMB": {
+      "n": 3,
+      "min": 686.6,
+      "median": 687.6,
+      "max": 689.2,
+      "mean": 687.8,
+      "all": [
+        686.6,
+        687.6,
+        689.2
+      ]
+    },
+    "memory.docx-reclose-2.count": {
+      "n": 3,
+      "min": 8,
+      "median": 8,
+      "max": 8,
+      "mean": 8,
+      "all": [
+        8,
+        8,
+        8
+      ]
+    },
+    "memory.docx-reopen-3.privateMB": {
+      "n": 3,
+      "min": 1257,
+      "median": 1265.9,
+      "max": 1272,
+      "mean": 1265,
+      "all": [
+        1257,
+        1265.9,
+        1272
+      ]
+    },
+    "memory.docx-reopen-3.workingSetMB": {
+      "n": 3,
+      "min": 842.2,
+      "median": 849.4,
+      "max": 855.2,
+      "mean": 848.9,
+      "all": [
+        842.2,
+        849.4,
+        855.2
+      ]
+    },
+    "memory.docx-reopen-3.count": {
+      "n": 3,
+      "min": 10,
+      "median": 10,
+      "max": 10,
+      "mean": 10,
+      "all": [
+        10,
+        10,
+        10
+      ]
+    },
+    "memory.docx-reclose-3.privateMB": {
+      "n": 3,
+      "min": 1155.1,
+      "median": 1163.5,
+      "max": 1170.1,
+      "mean": 1162.9,
+      "all": [
+        1155.1,
+        1163.5,
+        1170.1
+      ]
+    },
+    "memory.docx-reclose-3.workingSetMB": {
+      "n": 3,
+      "min": 687.3,
+      "median": 694.1,
+      "max": 700.5,
+      "mean": 694,
+      "all": [
+        687.3,
+        694.1,
+        700.5
+      ]
+    },
+    "memory.docx-reclose-3.count": {
+      "n": 3,
+      "min": 8,
+      "median": 8,
+      "max": 8,
+      "mean": 8,
+      "all": [
+        8,
+        8,
+        8
+      ]
+    },
+    "memory.pdf24-open.privateMB": {
+      "n": 3,
+      "min": 1238.1,
+      "median": 1249.6,
+      "max": 1250.6,
+      "mean": 1246.1,
+      "all": [
+        1238.1,
+        1249.6,
+        1250.6
+      ]
+    },
+    "memory.pdf24-open.workingSetMB": {
+      "n": 3,
+      "min": 781,
+      "median": 792.1,
+      "max": 792.7,
+      "mean": 788.6,
+      "all": [
+        781,
+        792.1,
+        792.7
+      ]
+    },
+    "memory.pdf24-open.count": {
+      "n": 3,
+      "min": 8,
+      "median": 8,
+      "max": 8,
+      "mean": 8,
+      "all": [
+        8,
+        8,
+        8
+      ]
+    },
+    "memory.pdf24-closed.privateMB": {
+      "n": 3,
+      "min": 1233.2,
+      "median": 1244.2,
+      "max": 1245.1,
+      "mean": 1240.8,
+      "all": [
+        1233.2,
+        1244.2,
+        1245.1
+      ]
+    },
+    "memory.pdf24-closed.workingSetMB": {
+      "n": 3,
+      "min": 777.1,
+      "median": 787.6,
+      "max": 788.2,
+      "mean": 784.3,
+      "all": [
+        777.1,
+        787.6,
+        788.2
+      ]
+    },
+    "memory.pdf24-closed.count": {
+      "n": 3,
+      "min": 8,
+      "median": 8,
+      "max": 8,
+      "mean": 8,
+      "all": [
+        8,
+        8,
+        8
+      ]
+    }
+  },
+  "processesAtEnd": [
+    {
+      "pid": 9672,
+      "ppid": 15788,
+      "name": "node.exe",
+      "wsMB": 71.8,
+      "cmd": "\"C:\\Program Files\\nodejs\\node.exe\" C:\\Users\\Shadow\\.dsh\\profiles\\desktop\\node_modules\\billion-context\\dist\\index.js start --host 127.0.0.1 --port 18787"
+    },
+    {
+      "pid": 16380,
+      "ppid": 17624,
+      "name": "node.exe",
+      "wsMB": 59.3,
+      "cmd": "\"C:\\Program Files\\nodejs\\node.exe\" run.mjs --root ../zhixu --label candidate --reps 3 --scenarios open,startupdoc,edit,rapidtype,memory --out results/candidate.json"
+    }
+  ],
+  "sourceHashesAfter": {
+    "src/lib/doc-service.js": "4464a5ed447f0459d013dd808d6b9806f3f79b08df59c12aa735c949824416d7",
+    "src/lib/duplex-plan.js": "a199aeccbbbaa63fa6fca201d0b07b5001b66f8b26751d978b842fc08942eeab",
+    "src/lib/fitz-accel.js": "dc8a73f5f8c18aeafe6830ee80b293b28b2bfb403ac54783494d2edfcfc1fc3e",
+    "src/lib/fitz_sidecar.py": "050f85767cccc56e1a147af05974c0c6ae83275848b12f071d1d47f479377a5a",
+    "src/lib/print-service.js": "9b82aaed79e1dab0c5bd502e07e1719fe8f9254c122e604ce24ef19bc130fb53",
+    "src/lib/registry.js": "275b09aa44662920ca8fe73b884614dc255f31951906d030911cf0851e80ffc5",
+    "src/main.js": "b3b4231d4226cb68eb116967c771ddfbe843537ff2ed7f7e5898aa367c45d26e",
+    "src/preload.js": "22ba2b01d840491d00a4fe879884a33a6fa0f547984467f7149c91fec4ab688b",
+    "src/print/ZhixuPrint.cs": "42fdf523bf3ce59bd5b2444abd0b510b54310dccc62136665d8abbaa66311c81",
+    "src/renderer/app-icon.png": "f4a9184073b3ac1f4934404955c0cbbcf67dff4d9660d4d59c1c199958e39c94",
+    "src/renderer/app.js": "43ce9b068b6b96c9e0a10de41beccf7bee199ac968184c29b9555bffdde08200",
+    "src/renderer/index.html": "42c4c4a568971c89c382007127bbaead5435fdc7ddda9368fa64218e69cf44ce",
+    "src/renderer/style.css": "5034c33229cad9ecd650d0bbddf437285a66717347e7cb4c70988267c9ae7f1f"
+  },
+  "gitAfter": {
+    "head": "ba2fd6f4c31bdff7c094aaa705f68eaba51d9511",
+    "branch": "perf/review-round2",
+    "statusPorcelain": "",
+    "describe": "perf-review-baseline-e185b99-4-gba2fd6f"
+  }
+}

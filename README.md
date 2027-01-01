@@ -136,3 +136,12 @@ Windows 11 中文桌面小应用：打开 `.docx` / `.pdf`，DOCX 可编辑，PD
 - 三个只读复查子智能体（correctness/UX/perf）后，按发现修复了：跨标签选区恢复（以前 UI 看不见但原生选区仍会作用）、窗口关闭未保存点“不保存并退出”会循环的 bug、undo/redo 非原子、另存到另一个已打开标签的路径、printPass 超时假成功、Shift+Enter 漏记 dirty/undo、ensurePage 失败不再重试、300px 窄窗缩放输入被裁、opening 标签不在视口里、打印对话框异步抢焦点，以及单面措辞陈旧等。
 - 实测：选区切回恢复 1855 字、关闭 dirty 窗口正常退出、undo/redo、另存冲突中文拒绝、300×600 两轴字段在窗内。细节与未修项见 ACCEPTANCE §29，报告 docs/reviews/。
 - 更正上一节：300×200 极小窗的固定栏会占满高度，需要拉大才能阅读；300×600 已修复横向溢出。
+
+
+## 第二轮性能优化：编辑后重渲染、连续输入与内存（2027-01-01）
+
+- 分支 perf/review-round2：60a1e2e（fitz worker 默认 6→2，warm 与 DOCX 转换并行）、61c550b（编辑/撤销/重做后改走 snapshot→convert→fitz 重建 DOCX 显示快照，失败回退 editor.render）、f54ca1d（编辑后页面重渲染延后 600ms 等输入空闲）、ba2fd6f（round2 基准脚本）；已 merge 到 main（22971e0）。
+- 独立审计 n=3（fresh Electron/profile）：编辑/undo/redo 六步总时长 12361.9–13799.4 → 2776.3–4055.6 ms（3.36–4.45×，全部 ≥3×）；连续输入 b/c ack 2.54s/2.46s → 219/201ms（11.57×/12.26×），三字后 settle 17.83s→3.76s（4.74×）；idle private 2142.5→1026.9MB（−52.1%），WS 751.6→532.3MB；首次开 DOCX 1.81×，启动到全页稳定 1.84×。
+- 回归：功能 parity 60 PASS/2 FAIL（两个失败基线已有，textMatches=true）；undo/redo 逐页像素精确；fitz disabled/null/runtime 注入回退正常；print order/duplex 规划不变；本轮未真实打印。
+- 限制：600ms 停顿后进入重建时再输入，ack 仍 ~2.38s（基线 2.64s，同量级）；pdf24 open 948.5→986.5ms（+4%，同量级）；候选加粗后字缘与旧路径非逐像素同（SSIM 均值 .951），未 OCR。
+- 独立审计报告 docs/PERF-ROUND2.md，证据 docs/perf-round2-evidence/（results/ 与 scripts/），详细见 ACCEPTANCE §30。
