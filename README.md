@@ -111,3 +111,11 @@ Windows 11 中文桌面小应用：打开 `.docx` / `.pdf`，DOCX 可编辑，PD
 - 回退/依赖：未装 Python/PyMuPDF 自动退回原路径；ZHIXU_DISABLE_FITZ=1 可强制回退；依赖与 AGPL-3.0/商业许可见 THIRD_PARTY_NOTICES.md。
 - 代价与限制：启动 readyMs 中位约 +0.5 s（1141→1615 等），totalMs 只 1.78–4.10×；最坏配对仅 9.75×（边缘通过，不稳健）；仅 3 个合成输入、3 次；全页像素/OCR 保真未逐页全跑（PDF5 第1页 PDFium vs MuPDF SSIM 0.9837）；>24 页 DOCX 未测；编辑/撤销/重做后回 editor.render 较慢（baseline 同样有约 10.9 s 尾耗时）；字体提示会比全页就绪晚约 0.8 s。详见 ACCEPTANCE §25。
 - 独立审计报告：docs/PERFORMANCE.md（原 perf-audit/REPORT.md）；原始数据在仓库外 perf-audit/results/optimized-final.json 等。
+
+
+## 横向 / 竖向独立无级缩放（2027-01-01 最新）
+
+- 底部缩放区新增“横向 %”“竖向 %”两个数字输入框：两轴各自可输入任意大于 0 的数值，不再受旧的 30%–300% 上下限；只拒绝空值、非数字、0、负数。
+- 两轴相等时显示单一百分比；不等时显示“自定义”和“横向 60% · 竖向 140%”。点预设/适合宽度/Ctrl+0 会同时设置两轴；已非等比时 +/- 按同一倍率作用于两轴。每标签与 localStorage 记住各自两个轴的比例。
+- 页面宽高分别乘以两轴比例，文档页图改为 object-fit: fill 自动铺满新页面（会按用户要求拉伸/压扁，不再保持等比留白）；选区、命中仍用相对坐标，缩放后拖选正常。
+- 实测详见 ACCEPTANCE §26 与 docs/screenshots/58、59：50%×200% 的页面为 396.87×2245.07px；400%、8% 均可用；非法 0 有提示并回滚；切标签保持独立比例。

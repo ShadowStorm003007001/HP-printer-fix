@@ -328,3 +328,21 @@
 - 审计发现并修复的 3 个 blocker（均独立复验关闭）：(1) 延迟 editor 就绪后 missingFonts 提示丢失 → doc:meta-updated 自动 push，readiness 后约 0.8s 黄条出现（比全页就绪稍晚，非阻断残余）；(2) immediate select→Bold→undo→redo 中旧 epoch 5 个 render 请求阻塞队列，redoMs 13702.4→1532.9（baseline 3788.3，快2.47×；undo/redo 后仍有约10.9s 的 busy 重载尾巴，baseline 同样存在）→ priority queue + stateVersion stale 拦截；(3) fault-injected deferred editor open 失败时 originally 无真实 fallback；a3ef4a5 回退标准 editor 后页面空白（this.editor.revision null）→ 5e7265f waitForEditor 后 15.2s 打开、5页 loaded、editable、warning、selectAll、Bold、save 全 OK、console 0。正常快路径与 convert-fail 回退对照也通过。
 - 功能回归：auditor 的 functional-final 56/58，fatalError=null，console 0；剩余2项为 undo/redo 后严格HTML字符串不等，baseline 同样 fail（text 相同、bold tag 已恢复），判为既有 Writer 序列化差异非新回归；其余含多标签/编辑/撤销/保存/备份/打印设置均通过。全页 fidelity 未全跑：仅 PDF5 第1页 PDFium vs MuPDF 做过对照（meanAbs 0.2835/255，SSIM 0.9837，>64 差异0.128%，仅文字边缘AA）；>24页DOCX未实测；未做真实打印（打印代码未改）。
 - 证据：docs/PERFORMANCE.md（auditor REPORT.md 全文）、docs/perf-evidence/{baseline,optimized-final,compare-optimized-final,functional-final,deferred-final-warning,deferred-final-imm1..3,fallback-rereview-fixed}.json；仓库外 perf-audit/REPORT.md 与 perf-audit/results 原件。测试：tests/perf/bench.mjs、tests/perf/profile.mjs、tests/perf/results。
+
+
+## 26. 横向 / 竖向独立无限缩放 + 页面内文档自动适配（2027-01-01 14:38–14:46）
+
+- 用户要求：“应用的页面无法一直横向压缩或竖向压缩，把他改成可以无限制横向和竖向放大或缩小”，并补充“同时页面内的文档自动适配”。
+- 实现：
+  - src/renderer/index.html：缩放区新增“横向”输入框 #zoomX 与“竖向”输入框 #zoomY（type=number step=any，无数值 min/max）。
+  - src/renderer/app.js：新增第二轴向 zoomY（原有的 zoom 作为横向轴）。setZoomAxes(zx,zy) 只拒绝空值、NaN、0、负数；不再像旧 setZoom 一样 clamp 30–300。横向/竖向分别独立参与 rebuildPages 的 width/height：width=page.width×zoom/100，height=page.height×zoomY/100。缩放选择框在两轴相等时正常显示百分比，两轴不等时显示“自定义”；状态栏显示“横向 60% · 竖向 140%”。Ctrl+加/减、按钮 +/- 与“适合宽度”继续可用：两轴相等时按原预设/按宽；两轴不等时 +/- 同倍率作用于两轴；Ctrl+0 两轴归 100%。输入 0/空/负/非数字显示 toast 并回滚到当前值。tabViews 与 localStorage 同时保存 zoom 与 zoomY，切换标签保持各标签独立的横竖向比例。
+  - src/renderer/style.css：新增缩放输入框布局，并把 .page-img 的 object-fit 从 contain 改为 fill：当横竖比例被手动拉伸/压扁时，该页的文档图像会随页面宽高自动铺满（不再因等比 contain 留白）；页面命中/选区仍用相对坐标，选区 overlay 的线宽按 zoomY 换算，文本格式读取正常。
+- 本机实测（Electron CDP，5 页验收 DOCX，100% 时页面 793.73×1122.53px）：
+  - 输入横向 50 / 竖向 200 → 页面 396.87×2245.07px，状态栏“横向 50% · 竖向 200%”，object-fit 计算为 fill，5 张页图全部 hasImage。
+  - 输入 400/400 → 3174.93×4490.13px（越过旧的 300% 上限）；输入 8/8 → 63.5×89.8px（越过旧的 30% 下限）；均无报错。
+  - 输入 0 → toast“横向、竖向缩放百分比必须为大于 0 的数字。”，字段与比例回滚（随后其它轴输入仍可单独生效）。
+  - 50×200 时点放大按钮 → 62.5×250；再点缩小 → 50×200（等比倍率作用于两轴）。300% 后再放大 → 375%。Ctrl+0 → 100/100。适合宽度 → 148/148（viewer.clientWidth=1251）。
+  - 多标签：DOCX 设 50×200，打开 PDF 后设 80×120；点击来回切换标签分别恢复 50×200 与 80×120，状态栏与输入框一致。
+  - 非等比下页面内文档随页面自动拉伸：设 60×140 并跳第2页后截图可见整页文字随页面压窄/拉高（非等比留白不存在）；在拉伸页上拖选得到“已选择 14 字：一页用来检查中英文混排、字号”，字号 10、宋体，1 个 selection-overlay 正常跟随（截图58、59）。
+- 限制：只要求输入为有限且 >0 的数值；超大百分比会令页面尺寸/内存急剧增大，极端值可能卡顿（未设人为上限）。屏幕位图按 max(zoom,zoomY) 取清晰度，pw 仍封顶 2400px、主进程上限 4096px；超过后是 CSS 放大，可能变糊。打印位图与打印页序完全未改。
+- 证据：docs/screenshots/58-independent-zoom-60x140.png、59-independent-zoom-selection-60x140.png。

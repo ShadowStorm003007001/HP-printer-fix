@@ -20,6 +20,7 @@ const ui = {
   pageTotal: el('pageTotal'), btnNextPage: el('btnNextPage'), docName: el('docName'),
   docTitle: el('docTitle'), dirtyBadge: el('dirtyBadge'),
   btnZoomOut: el('btnZoomOut'), zoomSelect: el('zoomSelect'), btnZoomIn: el('btnZoomIn'), btnFitWidth: el('btnFitWidth'),
+  zoomX: el('zoomX'), zoomY: el('zoomY'),
   viewer: el('viewer'), pages: el('pages'), docState: el('docState'),
   selectionStatus: el('selectionStatus'), zoomStatus: el('zoomStatus'),
   loading: el('loading'), loadingText: el('loadingText'), loadingDetail: el('loadingDetail'),
@@ -43,6 +44,7 @@ const EMPTY_SEL = { text: '', html: '' };
 let appState = { meta: null, dirty: false, canUndo: false, canRedo: false, version: 0 };
 let meta = null;
 let zoom = 100;
+let zoomY = 100;
 let pageSig = '';
 let lastVersion = -1;
 let currentPage = 1;
@@ -312,7 +314,7 @@ function renderTabs(s) {
 function captureActiveTabView() {
   const id = appState && appState.activeTabId;
   if (!id || !appState.meta) return;
-  tabViews.set(id, { zoom, currentPage, scrollTop: ui.viewer.scrollTop, warningDismissed, saveNoticeAcknowledged });
+  tabViews.set(id, { zoom, zoomY, currentPage, scrollTop: ui.viewer.scrollTop, warningDismissed, saveNoticeAcknowledged });
 }
 
 function adoptTabState(s, view) {
@@ -322,10 +324,13 @@ function adoptTabState(s, view) {
   warningDismissed = !!(view && view.warningDismissed);
   saveNoticeAcknowledged = !!(view && view.saveNoticeAcknowledged);
   if (view && Number.isFinite(Number(view.zoom))) {
-    zoom = Math.round(clamp(Number(view.zoom), 30, 300));
-    ui.zoomStatus.textContent = zoom + '%';
-    if (!Array.from(ui.zoomSelect.options).some(o => Number(o.value) === zoom)) ui.zoomSelect.add(new Option(zoom + '%', String(zoom)));
-    ui.zoomSelect.value = String(zoom);
+    const zx = Math.round(Number(view.zoom) * 100) / 100;
+    const zy = view.zoomY !== undefined && Number.isFinite(Number(view.zoomY)) ? Math.round(Number(view.zoomY) * 100) / 100 : zx;
+    if (zx > 0 && zy > 0) {
+      zoom = zx;
+      zoomY = zy;
+      updateZoomUi();
+    }
   }
   const vp = view && Number.isFinite(Number(view.currentPage)) ? Math.round(Number(view.currentPage)) : 1;
   currentPage = s && s.meta ? clamp(vp, 1, s.meta.pageCount) : 1;
@@ -423,7 +428,8 @@ function rebuildPages(prevPage) {
   ui.pages.textContent = '';
   pageEls = [];
   const sizes = meta.pageSizesPx || [];
-  const z = zoom / 100;
+  const zx = zoom / 100;
+  const zy = zoomY / 100;
   const firstSizes = sizes[0] || { width: meta.pages[0].width / 15, height: meta.pages[0].height / 15 };
   const startPage = clamp(Math.round(Number(prevPage) || 1), 1, meta.pageCount);
   currentPage = startPage;
@@ -433,8 +439,8 @@ function rebuildPages(prevPage) {
     const pe = document.createElement('div');
     pe.className = 'page';
     pe.dataset.page = String(i + 1);
-    pe.style.width = (Math.round(sz.width * z * 100) / 100) + 'px';
-    pe.style.height = (Math.round(sz.height * z * 100) / 100) + 'px';
+    pe.style.width = (Math.round(sz.width * zx * 100) / 100) + 'px';
+    pe.style.height = (Math.round(sz.height * zy * 100) / 100) + 'px';
     const ph = document.createElement('div');
     ph.className = 'page-placeholder';
     ph.textContent = '正在载入页面…';
@@ -482,7 +488,7 @@ function ensurePage(i) {
   const po = pageEls[i];
   if (!po || !meta) return Promise.resolve(false);
   const sz = (meta.pageSizesPx || [])[i] || { width: 800, height: 1000 };
-  const factor = Math.max(1.6, (zoom / 100) * 1.25);
+  const factor = Math.max(1.6, (Math.max(zoom, zoomY) / 100) * 1.25);
   const pw = Math.round(Math.min(2400, Math.max(800, sz.width * factor)));
   const key = appState.version + ':' + pw + ':' + meta.path;
   if (po.key === key) return Promise.resolve(true);
@@ -601,27 +607,64 @@ function goPage(n) {
   requestAnimationFrame(() => { updateCurrentPage(); refreshVisiblePages(); });
 }
 
-function stepZoom(dir) {
-  if (!meta) return;
-  let best = zoomPresets[0];
-  if (dir > 0) { best = zoomPresets.find(z => z > zoom) || zoomPresets[zoomPresets.length - 1]; }
-  else { for (const z of zoomPresets) if (z < zoom) best = z; }
-  setZoom(best);
+function zoomPercent(z) { return (Math.round(z * 100) / 100) + '%'; }
+
+// 横向(zoom)与竖向(zoomY)是两个独立、无 30–300% 上下限的百分比；
+// 只拒绝空值、非数字、0 和负数，因为 0 或负数不可能组成页面。
+function updateZoomUi() {
+  ui.zoomStatus.textContent = zoom === zoomY
+    ? zoomPercent(zoom)
+    : '横向 ' + zoomPercent(zoom) + ' · 竖向 ' + zoomPercent(zoomY);
+  ui.zoomX.value = String(zoom);
+  ui.zoomY.value = String(zoomY);
+  if (zoom === zoomY) {
+    if (!Array.from(ui.zoomSelect.options).some(o => Number(o.value) === zoom)) {
+      ui.zoomSelect.add(new Option(zoomPercent(zoom), String(zoom)));
+    }
+    ui.zoomSelect.value = String(zoom);
+  } else {
+    let custom = ui.zoomSelect.querySelector('option[value="custom"]');
+    if (!custom) {
+      custom = new Option('自定义', 'custom');
+      custom.disabled = true;
+      ui.zoomSelect.add(custom);
+    }
+    ui.zoomSelect.value = 'custom';
+  }
+}
+
+function setZoomAxes(zx, zy) {
+  zx = Number(zx); zy = Number(zy);
+  if (!Number.isFinite(zx) || !Number.isFinite(zy) || zx <= 0 || zy <= 0) return false;
+  const anchorPage = currentPage;
+  zoom = Math.round(zx * 100) / 100;
+  zoomY = Math.round(zy * 100) / 100;
+  try { localStorage.setItem('zhixu.zoom', String(zoom)); localStorage.setItem('zhixu.zoomY', String(zoomY)); } catch {}
+  updateZoomUi();
+  if (meta) rebuildPages(anchorPage);
+  return true;
 }
 
 function setZoom(z) {
-  z = Number(z);
-  if (!Number.isFinite(z)) return;
-  z = Math.round(clamp(z, 30, 300));
-  const anchorPage = currentPage;
-  zoom = z;
-  try { localStorage.setItem('zhixu.zoom', String(zoom)); } catch {}
-  ui.zoomStatus.textContent = zoom + '%';
-  if (!Array.from(ui.zoomSelect.options).some(o => Number(o.value) === zoom)) {
-    ui.zoomSelect.add(new Option(zoom + '%', String(zoom)));
+  return setZoomAxes(z, z);
+}
+
+function stepZoom(dir) {
+  if (!meta) return;
+  if (zoom !== zoomY) {
+    // 已手动拉伸/压扁时，按钮按同一个倍率同时作用于两轴，不偷偷恢复等比例。
+    const f = dir > 0 ? 1.25 : 0.8;
+    setZoomAxes(zoom * f, zoomY * f);
+    return;
   }
-  ui.zoomSelect.value = String(zoom);
-  if (meta) rebuildPages(anchorPage);
+  if (dir > 0) {
+    const next = zoomPresets.find(z => z > zoom);
+    setZoom(next === undefined ? zoom * 1.25 : next);
+  } else {
+    let prev = null;
+    for (const z of zoomPresets) if (z < zoom) prev = z;
+    setZoom(prev === null ? zoom * 0.8 : prev);
+  }
 }
 
 function fitWidth() {
@@ -660,7 +703,7 @@ function drawSelectionVisual(anchor) {
   const w = po.el.clientWidth || 1;
   const h = po.el.clientHeight || 1;
   const x1 = anchor.sfx * w, y1 = anchor.sfy * h, x2 = anchor.efx * w, y2 = anchor.efy * h;
-  const line = Math.max(12 * zoom / 100, Math.min(28 * zoom / 100, h * 0.022));
+  const line = Math.max(1, Math.max(12 * zoomY / 100, Math.min(28 * zoomY / 100, h * 0.022)));
   if (anchor.moved && Math.abs(y2 - y1) > line * 1.15) {
     const left = Math.max(0, Math.min(x1, x2) - 2);
     const top = Math.min(y1, y2) - line * 0.15;
@@ -1548,10 +1591,27 @@ function bindUi() {
   ui.pageInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') { e.preventDefault(); if (meta) goPage(Number(ui.pageInput.value)); ui.pageInput.blur(); try { ui.viewer.focus({preventScroll:true}); } catch {} }
   });
-  ui.zoomSelect.addEventListener('change', () => setZoom(Number(ui.zoomSelect.value)));
+  ui.zoomSelect.addEventListener('change', () => {
+    if (ui.zoomSelect.value === 'custom') { updateZoomUi(); return; }
+    setZoom(Number(ui.zoomSelect.value));
+  });
   ui.btnZoomIn.addEventListener('click', () => stepZoom(1));
   ui.btnZoomOut.addEventListener('click', () => stepZoom(-1));
   ui.btnFitWidth.addEventListener('click', fitWidth);
+  const commitZoomInputs = () => {
+    const vx = Number(ui.zoomX.value), vy = Number(ui.zoomY.value);
+    if (!Number.isFinite(vx) || !Number.isFinite(vy) || vx <= 0 || vy <= 0) {
+      toast('横向、竖向缩放百分比必须为大于 0 的数字。', 'error');
+      updateZoomUi();
+      return;
+    }
+    setZoomAxes(vx, vy);
+  };
+  ui.zoomX.addEventListener('change', commitZoomInputs);
+  ui.zoomY.addEventListener('change', commitZoomInputs);
+  for (const inp of [ui.zoomX, ui.zoomY]) inp.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); inp.blur(); }
+  });
 
   ui.viewer.addEventListener('scroll', () => {
     if (scrollRaf) return;
@@ -1781,12 +1841,16 @@ async function loadFonts() {
 }
 
 async function init() {
-  let savedZoom = 100;
-  try { const z = Number(localStorage.getItem('zhixu.zoom')); if (Number.isFinite(z) && z >= 30 && z <= 300) savedZoom = Math.round(z); } catch {}
+  let savedZoom = 100, savedZoomY = null;
+  try {
+    const z = Number(localStorage.getItem('zhixu.zoom'));
+    if (Number.isFinite(z) && z > 0) savedZoom = Math.round(z * 100) / 100;
+    const y = Number(localStorage.getItem('zhixu.zoomY'));
+    if (Number.isFinite(y) && y > 0) savedZoomY = Math.round(y * 100) / 100;
+  } catch {}
   zoom = savedZoom;
-  ui.zoomStatus.textContent = zoom + '%';
-  if (!Array.from(ui.zoomSelect.options).some(o => Number(o.value) === zoom)) ui.zoomSelect.add(new Option(zoom + '%', String(zoom)));
-  ui.zoomSelect.value = String(zoom);
+  zoomY = savedZoomY === null ? savedZoom : savedZoomY;
+  updateZoomUi();
 
   bindUi();
   applyState(appState);
