@@ -520,9 +520,24 @@ function ensurePage(i) {
   const epoch = appState.version;
   const promise = (async () => {
     try {
-      const r = await api.invoke('doc:render-page', i + 1, pw, epoch);
-      if (rid !== po.requestId || !appState || appState.version !== epoch) return false;
-      if (r && r.stale) return false; // 主进程判定该 epoch 已过期（undo/redo 等），未做无谓渲染
+      let r = null;
+      // 流式预览：目标页还在后台预取时主进程立即返回 { pending: true }（不占住 IPC 队列）。
+      // 短暂让出后用同一 po/requestId/epoch 重试，期间切标签、滚动、输入可随时插队。
+      const pendingDeadline = Date.now() + 120000;
+      let pendingDelay = 40; // 逐页就绪前轮询：从 40ms 渐退到 250ms，避免一次全页加载压满 IPC。
+      for (;;) {
+        r = await api.invoke('doc:render-page', i + 1, pw, epoch);
+        if (rid !== po.requestId || !appState || appState.version !== epoch) return false;
+        if (r && r.stale) return false; // 主进程判定该 epoch 已过期（undo/redo 等），未做无谓渲染
+        if (r && r.ok && r.pending) {
+          if (Date.now() > pendingDeadline) throw new Error('页面载入超时');
+          await new Promise((res) => setTimeout(res, pendingDelay));
+          pendingDelay = Math.min(250, Math.round(pendingDelay * 1.4));
+          if (rid !== po.requestId || !appState || appState.version !== epoch) return false;
+          continue;
+        }
+        break;
+      }
       if (!r || !r.ok) throw new Error((r && r.error) || '页面渲染失败');
       // 等本次 data URL 真正 decode 成功后才写入 po.key；否则一次失败会永远命中缓存，
       // 之后再也不会重试（is 页的 key 已经提前等于当前 key）。
@@ -1019,7 +1034,10 @@ async function openDocument(p) {
     toast((r.reused ? '已切换到 ' : '已打开 ') + st.meta.name + '（共 ' + st.meta.pageCount + ' 页）', '', 2600);
     focusIme();
     if (refreshTimer) { clearTimeout(refreshTimer); refreshTimer = 0; }
-    await startAllPagesLoad();
+    // 流式预览：不 await 全页加载。adoptTabState 已显示页面占位与“载入中…”，
+    // 首屏页面/已就绪页随即出现，其余页由 startAllPagesLoad 在后台继续逐页加载。
+    // openDocument 立即 resolve，全页加载不阻塞切 tab、滚动或输入。
+    startAllPagesLoad();
     updateCurrentPage();
     return true;
   } catch (e) {

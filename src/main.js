@@ -275,6 +275,11 @@ async function switchDocTab(tabId) {
   if (!tab) throw new Error('找不到要切换的标签页。');
   if (tab.id === activeTabId) return stateReply({ selection: await getSelectionData() });
   activateTabRecord(tab);
+  // 延迟编辑器还在后台打开时 getSelection 会等 openDocument 完成（可达数秒），
+  // 不能让它拖住标签切换；切换后渲染器本来就会清空选区。
+  if (tab.session.isEditorOpening && tab.session.isEditorOpening()) {
+    return stateReply({ selection: { text: '', html: '' } });
+  }
   return stateReply({ selection: await getSelectionData() });
 }
 
@@ -719,7 +724,10 @@ ipcMain.handle('doc:close-tab', wrap(async (e, payload) => {
     if (!Number.isInteger(n) || n < 1 || n > session.pages.length) throw new Error('页码超出范围。');
     const pw = Math.max(200, Math.min(4096, Math.round(Number(pixelWidth) || 1200)));
     perfTrace('render-page enter', n, pw);
-    const buf = await session.renderPagePng(n, pw);
+    // 流式预览：该页还在后台预取时立即返回 pending，不 await、不堵住 IPC 队列；
+    // 渲染器会短暂让出后重试同一页，期间切 tab/滚动/输入照常被处理。
+    const buf = await session.renderPagePng(n, pw, { wait: false });
+    if (!buf) { perfTrace('render-page pending', n); return { pending: true }; }
     perfTrace('render-page done', n, buf.length);
     return { dataUrl: 'data:image/png;base64,' + buf.toString('base64'), width: pw };
   }, true, 0));
