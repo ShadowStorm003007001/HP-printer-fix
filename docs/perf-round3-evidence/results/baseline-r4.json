@@ -1,0 +1,3501 @@
+{
+  "schema": "perf-preview-audit-v1",
+  "label": "baseline-r4",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\baseline-src",
+  "startedAt": "2027-01-01T14:47:06.357Z",
+  "host": {
+    "node": "v26.15.1",
+    "platform": "win32",
+    "cpus": 8,
+    "cpu": "Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz",
+    "totalMemGB": 7.76,
+    "hostname": "KKSK"
+  },
+  "scenarios": {
+    "open-docx5": {
+      "runs": [
+        {
+          "status": "ok",
+          "rep": 1,
+          "openResult": true,
+          "openError": null,
+          "openResolvedMs": 4128.8,
+          "openSnap": {
+            "docName": "docx5.docx",
+            "pageDoms": 5,
+            "imgDoms": 5,
+            "loaded": 5,
+            "visibleImgs": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "visibility": "visible",
+            "documentHidden": false,
+            "inner": [
+              1266,
+              635
+            ]
+          },
+          "openMetaName": "docx5.docx",
+          "openVersion": 1,
+          "openMetaPageCount": 5,
+          "firstVisibleDomMs": 4115.8,
+          "firstVisiblePaintedMs": null,
+          "allLoadedMs": 4127.6,
+          "timeline": [
+            {
+              "t": 0.6,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 0,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 1.3,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 1,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 3748,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 5,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 4096.3,
+              "loaded": 1,
+              "visibleImgs": 0,
+              "placeholdersShown": 5,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 4101.6,
+              "loaded": 2,
+              "visibleImgs": 0,
+              "placeholdersShown": 5,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 4111.6,
+              "loaded": 3,
+              "visibleImgs": 0,
+              "placeholdersShown": 5,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 4115.8,
+              "loaded": 4,
+              "visibleImgs": 1,
+              "placeholdersShown": 4,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 4121,
+              "loaded": 5,
+              "visibleImgs": 2,
+              "placeholdersShown": 3,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 4121.4,
+              "loaded": 5,
+              "visibleImgs": 3,
+              "placeholdersShown": 2,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 4125.1,
+              "loaded": 5,
+              "visibleImgs": 4,
+              "placeholdersShown": 1,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 4126,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholdersShown": 0,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 4127.1,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholdersShown": 0,
+              "pageDoms": 5,
+              "progress": 0,
+              "busy": null,
+              "version": 1
+            }
+          ],
+          "final": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                  "kind": "docx",
+                  "dirty": false
+                }
+              ],
+              "version": 1,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "srcChars": 1629138,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": false,
+              "canRedo": false,
+              "dirty": false,
+              "missingFonts": 0
+            },
+            "version": 1,
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "docx5.docx",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                "kind": "docx",
+                "dirty": false
+              }
+            ],
+            "metaEditable": true,
+            "metaPageCount": 5,
+            "metaRevision": 0,
+            "metaMissingFonts": [],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "busy": null,
+            "refreshTimer": 0,
+            "dom": {
+              "docName": "docx5.docx",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "pageNats": [
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ]
+          ],
+          "visibility": "visible",
+          "naturalSizes": [
+            "1270x1796"
+          ],
+          "ready": {
+            "launchToReadyMs": 1045,
+            "base": {
+              "now": 402.90000000596046,
+              "timeOrigin": 1798814827018.8,
+              "dcl": 275.2000000178814,
+              "load": 339.90000000596046,
+              "responseEnd": 35.30000001192093,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1777,
+            "readyToFontsMs": 732
+          },
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutBytes": 2,
+            "stderrBytes": 100,
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:54232/devtools/browser/160946a1-f25d-45a5-9e4b-c0d9c8a938da\r\n"
+          }
+        },
+        {
+          "status": "ok",
+          "rep": 2,
+          "openResult": true,
+          "openError": null,
+          "openResolvedMs": 2914.4,
+          "openSnap": {
+            "docName": "docx5.docx",
+            "pageDoms": 5,
+            "imgDoms": 5,
+            "loaded": 5,
+            "visibleImgs": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "visibility": "visible",
+            "documentHidden": false,
+            "inner": [
+              1266,
+              635
+            ]
+          },
+          "openMetaName": "docx5.docx",
+          "openVersion": 1,
+          "openMetaPageCount": 5,
+          "firstVisibleDomMs": 2885.6,
+          "firstVisiblePaintedMs": null,
+          "allLoadedMs": 2913.7,
+          "timeline": [
+            {
+              "t": 0.9,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 0,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 2,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 1,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 2637.9,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 5,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2881.6,
+              "loaded": 1,
+              "visibleImgs": 0,
+              "placeholdersShown": 5,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2885.6,
+              "loaded": 2,
+              "visibleImgs": 1,
+              "placeholdersShown": 4,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2899.5,
+              "loaded": 3,
+              "visibleImgs": 1,
+              "placeholdersShown": 4,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2903.8,
+              "loaded": 4,
+              "visibleImgs": 2,
+              "placeholdersShown": 3,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2909.2,
+              "loaded": 5,
+              "visibleImgs": 3,
+              "placeholdersShown": 2,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2909.9,
+              "loaded": 5,
+              "visibleImgs": 4,
+              "placeholdersShown": 1,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2912.5,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholdersShown": 0,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2913.5,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholdersShown": 0,
+              "pageDoms": 5,
+              "progress": 0,
+              "busy": null,
+              "version": 1
+            }
+          ],
+          "final": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                  "kind": "docx",
+                  "dirty": false
+                }
+              ],
+              "version": 1,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "srcChars": 1629138,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": false,
+              "canRedo": false,
+              "dirty": false,
+              "missingFonts": 0
+            },
+            "version": 1,
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "docx5.docx",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                "kind": "docx",
+                "dirty": false
+              }
+            ],
+            "metaEditable": true,
+            "metaPageCount": 5,
+            "metaRevision": 0,
+            "metaMissingFonts": [],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "busy": null,
+            "refreshTimer": 0,
+            "dom": {
+              "docName": "docx5.docx",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "pageNats": [
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ]
+          ],
+          "visibility": "visible",
+          "naturalSizes": [
+            "1270x1796"
+          ],
+          "ready": {
+            "launchToReadyMs": 1098,
+            "base": {
+              "now": 392.80000001192093,
+              "timeOrigin": 1798814833959.2,
+              "dcl": 327.90000000596046,
+              "load": 333.59999999403954,
+              "responseEnd": 36.099999994039536,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1968,
+            "readyToFontsMs": 870
+          },
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutBytes": 2,
+            "stderrBytes": 100,
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:61733/devtools/browser/97e4f15d-b42d-42d7-aaab-74e16ed1b2d4\r\n"
+          }
+        },
+        {
+          "status": "ok",
+          "rep": 3,
+          "openResult": true,
+          "openError": null,
+          "openResolvedMs": 2541.4,
+          "openSnap": {
+            "docName": "docx5.docx",
+            "pageDoms": 5,
+            "imgDoms": 5,
+            "loaded": 5,
+            "visibleImgs": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "visibility": "visible",
+            "documentHidden": false,
+            "inner": [
+              1266,
+              635
+            ]
+          },
+          "openMetaName": "docx5.docx",
+          "openVersion": 1,
+          "openMetaPageCount": 5,
+          "firstVisibleDomMs": 2516.5,
+          "firstVisiblePaintedMs": null,
+          "allLoadedMs": 2540.8,
+          "timeline": [
+            {
+              "t": 0.8,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 0,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 1.9,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 1,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 2357.8,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 5,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2513.6,
+              "loaded": 1,
+              "visibleImgs": 0,
+              "placeholdersShown": 5,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2516.5,
+              "loaded": 2,
+              "visibleImgs": 1,
+              "placeholdersShown": 4,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2527.7,
+              "loaded": 3,
+              "visibleImgs": 1,
+              "placeholdersShown": 4,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2533.4,
+              "loaded": 4,
+              "visibleImgs": 1,
+              "placeholdersShown": 4,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2536.2,
+              "loaded": 5,
+              "visibleImgs": 2,
+              "placeholdersShown": 3,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2537.2,
+              "loaded": 5,
+              "visibleImgs": 3,
+              "placeholdersShown": 2,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2538.1,
+              "loaded": 5,
+              "visibleImgs": 4,
+              "placeholdersShown": 1,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2539.7,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholdersShown": 0,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2540.6,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholdersShown": 0,
+              "pageDoms": 5,
+              "progress": 0,
+              "busy": null,
+              "version": 1
+            }
+          ],
+          "final": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                  "kind": "docx",
+                  "dirty": false
+                }
+              ],
+              "version": 1,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "srcChars": 1629138,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": false,
+              "canRedo": false,
+              "dirty": false,
+              "missingFonts": 0
+            },
+            "version": 1,
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "docx5.docx",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                "kind": "docx",
+                "dirty": false
+              }
+            ],
+            "metaEditable": true,
+            "metaPageCount": 5,
+            "metaRevision": 0,
+            "metaMissingFonts": [],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "busy": null,
+            "refreshTimer": 0,
+            "dom": {
+              "docName": "docx5.docx",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "pageNats": [
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ]
+          ],
+          "visibility": "visible",
+          "naturalSizes": [
+            "1270x1796"
+          ],
+          "ready": {
+            "launchToReadyMs": 1082,
+            "base": {
+              "now": 431.59999999403954,
+              "timeOrigin": 1798814839734.7,
+              "dcl": 362.2000000178814,
+              "load": 362.80000001192093,
+              "responseEnd": 38.099999994039536,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1932,
+            "readyToFontsMs": 850
+          },
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutBytes": 2,
+            "stderrBytes": 100,
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:65486/devtools/browser/7a8a6987-cb71-4f72-a3f3-85885e1189e6\r\n"
+          }
+        }
+      ],
+      "errors": []
+    },
+    "open-pdf24": {
+      "runs": [
+        {
+          "status": "ok",
+          "rep": 1,
+          "openResult": true,
+          "openError": null,
+          "openResolvedMs": 1517.8,
+          "openSnap": {
+            "docName": "pdf24.pdf",
+            "pageDoms": 24,
+            "imgDoms": 24,
+            "loaded": 24,
+            "visibleImgs": 24,
+            "placeholders": 24,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "visibility": "visible",
+            "documentHidden": false,
+            "inner": [
+              1266,
+              635
+            ]
+          },
+          "openMetaName": "pdf24.pdf",
+          "openVersion": 1,
+          "openMetaPageCount": 24,
+          "firstVisibleDomMs": 1117.5,
+          "firstVisiblePaintedMs": 1571.7,
+          "allLoadedMs": 1516.8,
+          "timeline": [
+            {
+              "t": 0.5,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 0,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 1.4,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 1,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 1050.9,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 24,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1102.9,
+              "loaded": 1,
+              "visibleImgs": 0,
+              "placeholdersShown": 24,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1117.4,
+              "loaded": 2,
+              "visibleImgs": 1,
+              "placeholdersShown": 23,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1135.4,
+              "loaded": 3,
+              "visibleImgs": 2,
+              "placeholdersShown": 22,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1152.1,
+              "loaded": 4,
+              "visibleImgs": 3,
+              "placeholdersShown": 21,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1166.7,
+              "loaded": 5,
+              "visibleImgs": 4,
+              "placeholdersShown": 20,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1167.5,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholdersShown": 19,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1182.1,
+              "loaded": 6,
+              "visibleImgs": 6,
+              "placeholdersShown": 18,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1200.7,
+              "loaded": 7,
+              "visibleImgs": 7,
+              "placeholdersShown": 17,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1219.8,
+              "loaded": 8,
+              "visibleImgs": 7,
+              "placeholdersShown": 17,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1220.3,
+              "loaded": 8,
+              "visibleImgs": 8,
+              "placeholdersShown": 16,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1264.9,
+              "loaded": 9,
+              "visibleImgs": 8,
+              "placeholdersShown": 16,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1273.3,
+              "loaded": 10,
+              "visibleImgs": 9,
+              "placeholdersShown": 15,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1287.6,
+              "loaded": 11,
+              "visibleImgs": 9,
+              "placeholdersShown": 15,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1289.6,
+              "loaded": 11,
+              "visibleImgs": 10,
+              "placeholdersShown": 14,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1300.4,
+              "loaded": 12,
+              "visibleImgs": 11,
+              "placeholdersShown": 13,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1311.1,
+              "loaded": 13,
+              "visibleImgs": 12,
+              "placeholdersShown": 12,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1320.6,
+              "loaded": 14,
+              "visibleImgs": 13,
+              "placeholdersShown": 11,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1321.6,
+              "loaded": 14,
+              "visibleImgs": 14,
+              "placeholdersShown": 10,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1349.2,
+              "loaded": 15,
+              "visibleImgs": 14,
+              "placeholdersShown": 10,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1358.7,
+              "loaded": 16,
+              "visibleImgs": 15,
+              "placeholdersShown": 9,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1359.8,
+              "loaded": 16,
+              "visibleImgs": 16,
+              "placeholdersShown": 8,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1376.5,
+              "loaded": 17,
+              "visibleImgs": 16,
+              "placeholdersShown": 8,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1377.5,
+              "loaded": 17,
+              "visibleImgs": 17,
+              "placeholdersShown": 7,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1392,
+              "loaded": 18,
+              "visibleImgs": 17,
+              "placeholdersShown": 7,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1392.6,
+              "loaded": 18,
+              "visibleImgs": 18,
+              "placeholdersShown": 6,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1414.1,
+              "loaded": 19,
+              "visibleImgs": 19,
+              "placeholdersShown": 5,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1437.8,
+              "loaded": 20,
+              "visibleImgs": 20,
+              "placeholdersShown": 4,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1456.8,
+              "loaded": 21,
+              "visibleImgs": 21,
+              "placeholdersShown": 3,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1479.2,
+              "loaded": 22,
+              "visibleImgs": 22,
+              "placeholdersShown": 2,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1490.4,
+              "loaded": 23,
+              "visibleImgs": 23,
+              "placeholdersShown": 1,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1513.8,
+              "loaded": 24,
+              "visibleImgs": 23,
+              "placeholdersShown": 1,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1515,
+              "loaded": 24,
+              "visibleImgs": 24,
+              "placeholdersShown": 0,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1516.3,
+              "loaded": 24,
+              "visibleImgs": 24,
+              "placeholdersShown": 0,
+              "pageDoms": 24,
+              "progress": 0,
+              "busy": null,
+              "version": 1
+            }
+          ],
+          "final": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "version": 1,
+              "pageCount": 24,
+              "pageEls": 24,
+              "loaded": 24,
+              "natural": [
+                [
+                  1654,
+                  2339
+                ],
+                [
+                  1654,
+                  2339
+                ]
+              ],
+              "srcChars": 15326776,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": false,
+              "canRedo": false,
+              "dirty": false,
+              "missingFonts": 0
+            },
+            "version": 1,
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "pdf24.pdf",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "kind": "pdf",
+                "dirty": false
+              }
+            ],
+            "metaEditable": false,
+            "metaPageCount": 24,
+            "metaRevision": 0,
+            "metaMissingFonts": [],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 24,
+            "busy": null,
+            "refreshTimer": 0,
+            "dom": {
+              "docName": "pdf24.pdf",
+              "pageDoms": 24,
+              "imgDoms": 24,
+              "loaded": 24,
+              "visibleImgs": 24,
+              "placeholders": 24,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "pageNats": [
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ]
+          ],
+          "visibility": "visible",
+          "naturalSizes": [
+            "1654x2339"
+          ],
+          "ready": {
+            "launchToReadyMs": 901,
+            "base": {
+              "now": 359.09999999403954,
+              "timeOrigin": 1798814844998.8,
+              "dcl": 234.40000000596046,
+              "load": 290.5,
+              "responseEnd": 34.900000005960464,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1966,
+            "readyToFontsMs": 1065
+          },
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutBytes": 2,
+            "stderrBytes": 100,
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:61114/devtools/browser/8eff3d04-e2da-4315-893c-d092e72c026f\r\n"
+          }
+        },
+        {
+          "status": "ok",
+          "rep": 2,
+          "openResult": true,
+          "openError": null,
+          "openResolvedMs": 1283.7,
+          "openSnap": {
+            "docName": "pdf24.pdf",
+            "pageDoms": 24,
+            "imgDoms": 24,
+            "loaded": 24,
+            "visibleImgs": 24,
+            "placeholders": 24,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "visibility": "visible",
+            "documentHidden": false,
+            "inner": [
+              1266,
+              635
+            ]
+          },
+          "openMetaName": "pdf24.pdf",
+          "openVersion": 1,
+          "openMetaPageCount": 24,
+          "firstVisibleDomMs": 937.7,
+          "firstVisiblePaintedMs": 1350.6,
+          "allLoadedMs": 1282.6,
+          "timeline": [
+            {
+              "t": 0.7,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 0,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 1.9,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 1,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 891.1,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 24,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 929.7,
+              "loaded": 1,
+              "visibleImgs": 0,
+              "placeholdersShown": 24,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 937.7,
+              "loaded": 2,
+              "visibleImgs": 1,
+              "placeholdersShown": 23,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 952.6,
+              "loaded": 3,
+              "visibleImgs": 2,
+              "placeholdersShown": 22,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 968,
+              "loaded": 4,
+              "visibleImgs": 3,
+              "placeholdersShown": 21,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 978.7,
+              "loaded": 5,
+              "visibleImgs": 4,
+              "placeholdersShown": 20,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 981,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholdersShown": 19,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 995.4,
+              "loaded": 6,
+              "visibleImgs": 6,
+              "placeholdersShown": 18,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1009.5,
+              "loaded": 7,
+              "visibleImgs": 7,
+              "placeholdersShown": 17,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1025.2,
+              "loaded": 8,
+              "visibleImgs": 8,
+              "placeholdersShown": 16,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1044.8,
+              "loaded": 9,
+              "visibleImgs": 9,
+              "placeholdersShown": 15,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1057.1,
+              "loaded": 10,
+              "visibleImgs": 10,
+              "placeholdersShown": 14,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1066.4,
+              "loaded": 11,
+              "visibleImgs": 11,
+              "placeholdersShown": 13,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1083,
+              "loaded": 12,
+              "visibleImgs": 12,
+              "placeholdersShown": 12,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1097.3,
+              "loaded": 13,
+              "visibleImgs": 13,
+              "placeholdersShown": 11,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1112.1,
+              "loaded": 14,
+              "visibleImgs": 14,
+              "placeholdersShown": 10,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1127.8,
+              "loaded": 15,
+              "visibleImgs": 15,
+              "placeholdersShown": 9,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1147.2,
+              "loaded": 16,
+              "visibleImgs": 16,
+              "placeholdersShown": 8,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1160.3,
+              "loaded": 17,
+              "visibleImgs": 17,
+              "placeholdersShown": 7,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1176.2,
+              "loaded": 18,
+              "visibleImgs": 18,
+              "placeholdersShown": 6,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1192.8,
+              "loaded": 19,
+              "visibleImgs": 19,
+              "placeholdersShown": 5,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1211.4,
+              "loaded": 20,
+              "visibleImgs": 20,
+              "placeholdersShown": 4,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1228,
+              "loaded": 21,
+              "visibleImgs": 21,
+              "placeholdersShown": 3,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1248.5,
+              "loaded": 22,
+              "visibleImgs": 21,
+              "placeholdersShown": 3,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1249.2,
+              "loaded": 22,
+              "visibleImgs": 22,
+              "placeholdersShown": 2,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1263.8,
+              "loaded": 23,
+              "visibleImgs": 23,
+              "placeholdersShown": 1,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1281.7,
+              "loaded": 24,
+              "visibleImgs": 24,
+              "placeholdersShown": 0,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1282.4,
+              "loaded": 24,
+              "visibleImgs": 24,
+              "placeholdersShown": 0,
+              "pageDoms": 24,
+              "progress": 0,
+              "busy": null,
+              "version": 1
+            }
+          ],
+          "final": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "version": 1,
+              "pageCount": 24,
+              "pageEls": 24,
+              "loaded": 24,
+              "natural": [
+                [
+                  1654,
+                  2339
+                ],
+                [
+                  1654,
+                  2339
+                ]
+              ],
+              "srcChars": 15326776,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": false,
+              "canRedo": false,
+              "dirty": false,
+              "missingFonts": 0
+            },
+            "version": 1,
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "pdf24.pdf",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "kind": "pdf",
+                "dirty": false
+              }
+            ],
+            "metaEditable": false,
+            "metaPageCount": 24,
+            "metaRevision": 0,
+            "metaMissingFonts": [],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 24,
+            "busy": null,
+            "refreshTimer": 0,
+            "dom": {
+              "docName": "pdf24.pdf",
+              "pageDoms": 24,
+              "imgDoms": 24,
+              "loaded": 24,
+              "visibleImgs": 24,
+              "placeholders": 24,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "pageNats": [
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ]
+          ],
+          "visibility": "visible",
+          "naturalSizes": [
+            "1654x2339"
+          ],
+          "ready": {
+            "launchToReadyMs": 1089,
+            "base": {
+              "now": 411,
+              "timeOrigin": 1798814849630.4,
+              "dcl": 327.80000001192093,
+              "load": 330.5,
+              "responseEnd": 42,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 2035,
+            "readyToFontsMs": 946
+          },
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutBytes": 2,
+            "stderrBytes": 100,
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:58734/devtools/browser/10acdd37-4bd2-4757-b6a3-6261985b4b1b\r\n"
+          }
+        },
+        {
+          "status": "ok",
+          "rep": 3,
+          "openResult": true,
+          "openError": null,
+          "openResolvedMs": 1252.9,
+          "openSnap": {
+            "docName": "pdf24.pdf",
+            "pageDoms": 24,
+            "imgDoms": 24,
+            "loaded": 24,
+            "visibleImgs": 24,
+            "placeholders": 24,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "visibility": "visible",
+            "documentHidden": false,
+            "inner": [
+              1266,
+              635
+            ]
+          },
+          "openMetaName": "pdf24.pdf",
+          "openVersion": 1,
+          "openMetaPageCount": 24,
+          "firstVisibleDomMs": 906.3,
+          "firstVisiblePaintedMs": 1288,
+          "allLoadedMs": 1252.4,
+          "timeline": [
+            {
+              "t": 0.6,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 0,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 1.6,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 1,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 868.2,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 24,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 902.4,
+              "loaded": 1,
+              "visibleImgs": 0,
+              "placeholdersShown": 24,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 906.3,
+              "loaded": 2,
+              "visibleImgs": 1,
+              "placeholdersShown": 23,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 909,
+              "loaded": 2,
+              "visibleImgs": 2,
+              "placeholdersShown": 22,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 929.4,
+              "loaded": 3,
+              "visibleImgs": 2,
+              "placeholdersShown": 22,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 934.9,
+              "loaded": 4,
+              "visibleImgs": 3,
+              "placeholdersShown": 21,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 935.4,
+              "loaded": 4,
+              "visibleImgs": 4,
+              "placeholdersShown": 20,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 947.1,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholdersShown": 19,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 969.4,
+              "loaded": 6,
+              "visibleImgs": 6,
+              "placeholdersShown": 18,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 981.1,
+              "loaded": 7,
+              "visibleImgs": 6,
+              "placeholdersShown": 18,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 981.8,
+              "loaded": 7,
+              "visibleImgs": 7,
+              "placeholdersShown": 17,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 999.1,
+              "loaded": 8,
+              "visibleImgs": 8,
+              "placeholdersShown": 16,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1017.3,
+              "loaded": 9,
+              "visibleImgs": 8,
+              "placeholdersShown": 16,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1018.2,
+              "loaded": 9,
+              "visibleImgs": 9,
+              "placeholdersShown": 15,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1030.5,
+              "loaded": 10,
+              "visibleImgs": 10,
+              "placeholdersShown": 14,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1041.2,
+              "loaded": 11,
+              "visibleImgs": 11,
+              "placeholdersShown": 13,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1055.1,
+              "loaded": 12,
+              "visibleImgs": 12,
+              "placeholdersShown": 12,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1070.6,
+              "loaded": 13,
+              "visibleImgs": 12,
+              "placeholdersShown": 12,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1071,
+              "loaded": 13,
+              "visibleImgs": 13,
+              "placeholdersShown": 11,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1085.7,
+              "loaded": 14,
+              "visibleImgs": 13,
+              "placeholdersShown": 11,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1086.1,
+              "loaded": 14,
+              "visibleImgs": 14,
+              "placeholdersShown": 10,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1099.9,
+              "loaded": 15,
+              "visibleImgs": 15,
+              "placeholdersShown": 9,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1114.5,
+              "loaded": 16,
+              "visibleImgs": 15,
+              "placeholdersShown": 9,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1115,
+              "loaded": 16,
+              "visibleImgs": 16,
+              "placeholdersShown": 8,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1131,
+              "loaded": 17,
+              "visibleImgs": 17,
+              "placeholdersShown": 7,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1143.3,
+              "loaded": 18,
+              "visibleImgs": 17,
+              "placeholdersShown": 7,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1143.8,
+              "loaded": 18,
+              "visibleImgs": 18,
+              "placeholdersShown": 6,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1160.5,
+              "loaded": 19,
+              "visibleImgs": 19,
+              "placeholdersShown": 5,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1180,
+              "loaded": 20,
+              "visibleImgs": 20,
+              "placeholdersShown": 4,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1199.4,
+              "loaded": 21,
+              "visibleImgs": 21,
+              "placeholdersShown": 3,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1215.8,
+              "loaded": 22,
+              "visibleImgs": 22,
+              "placeholdersShown": 2,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1234.9,
+              "loaded": 23,
+              "visibleImgs": 23,
+              "placeholdersShown": 1,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1251.4,
+              "loaded": 24,
+              "visibleImgs": 24,
+              "placeholdersShown": 0,
+              "pageDoms": 24,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 1252.1,
+              "loaded": 24,
+              "visibleImgs": 24,
+              "placeholdersShown": 0,
+              "pageDoms": 24,
+              "progress": 0,
+              "busy": null,
+              "version": 1
+            }
+          ],
+          "final": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "version": 1,
+              "pageCount": 24,
+              "pageEls": 24,
+              "loaded": 24,
+              "natural": [
+                [
+                  1654,
+                  2339
+                ],
+                [
+                  1654,
+                  2339
+                ]
+              ],
+              "srcChars": 15326776,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": false,
+              "canRedo": false,
+              "dirty": false,
+              "missingFonts": 0
+            },
+            "version": 1,
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "pdf24.pdf",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "kind": "pdf",
+                "dirty": false
+              }
+            ],
+            "metaEditable": false,
+            "metaPageCount": 24,
+            "metaRevision": 0,
+            "metaMissingFonts": [],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 24,
+            "busy": null,
+            "refreshTimer": 0,
+            "dom": {
+              "docName": "pdf24.pdf",
+              "pageDoms": 24,
+              "imgDoms": 24,
+              "loaded": 24,
+              "visibleImgs": 24,
+              "placeholders": 24,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "pageNats": [
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ]
+          ],
+          "visibility": "visible",
+          "naturalSizes": [
+            "1654x2339"
+          ],
+          "ready": {
+            "launchToReadyMs": 928,
+            "base": {
+              "now": 375.7999999821186,
+              "timeOrigin": 1798814853760.1,
+              "dcl": 315.59999999403954,
+              "load": 316.09999999403954,
+              "responseEnd": 40.400000005960464,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1635,
+            "readyToFontsMs": 707
+          },
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutBytes": 2,
+            "stderrBytes": 100,
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:61506/devtools/browser/bb51fafd-6991-446d-bc22-a0adb60cc2b5\r\n"
+          }
+        }
+      ],
+      "errors": []
+    },
+    "open-pdf5": {
+      "runs": [
+        {
+          "status": "ok",
+          "rep": 1,
+          "openResult": true,
+          "openError": null,
+          "openResolvedMs": 241.5,
+          "openSnap": {
+            "docName": "pdf5.pdf",
+            "pageDoms": 5,
+            "imgDoms": 5,
+            "loaded": 5,
+            "visibleImgs": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "visibility": "visible",
+            "documentHidden": false,
+            "inner": [
+              1266,
+              635
+            ]
+          },
+          "openMetaName": "pdf5.pdf",
+          "openVersion": 1,
+          "openMetaPageCount": 5,
+          "firstVisibleDomMs": 196.5,
+          "firstVisiblePaintedMs": null,
+          "allLoadedMs": 241.1,
+          "timeline": [
+            {
+              "t": 0.7,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 0,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 2.3,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 1,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 159.5,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 5,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 193.3,
+              "loaded": 1,
+              "visibleImgs": 0,
+              "placeholdersShown": 5,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 196.5,
+              "loaded": 2,
+              "visibleImgs": 1,
+              "placeholdersShown": 4,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 197.4,
+              "loaded": 2,
+              "visibleImgs": 2,
+              "placeholdersShown": 3,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 211.3,
+              "loaded": 3,
+              "visibleImgs": 2,
+              "placeholdersShown": 3,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 211.8,
+              "loaded": 3,
+              "visibleImgs": 3,
+              "placeholdersShown": 2,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 229.9,
+              "loaded": 4,
+              "visibleImgs": 3,
+              "placeholdersShown": 2,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 230.1,
+              "loaded": 4,
+              "visibleImgs": 4,
+              "placeholdersShown": 1,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 240.2,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholdersShown": 0,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 240.9,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholdersShown": 0,
+              "pageDoms": 5,
+              "progress": 0,
+              "busy": null,
+              "version": 1
+            }
+          ],
+          "final": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "version": 1,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1654,
+                  2339
+                ],
+                [
+                  1654,
+                  2339
+                ]
+              ],
+              "srcChars": 2252682,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": false,
+              "canRedo": false,
+              "dirty": false,
+              "missingFonts": 0
+            },
+            "version": 1,
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "pdf5.pdf",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                "kind": "pdf",
+                "dirty": false
+              }
+            ],
+            "metaEditable": false,
+            "metaPageCount": 5,
+            "metaRevision": 0,
+            "metaMissingFonts": [],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "busy": null,
+            "refreshTimer": 0,
+            "dom": {
+              "docName": "pdf5.pdf",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "pageNats": [
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ]
+          ],
+          "visibility": "visible",
+          "naturalSizes": [
+            "1654x2339"
+          ],
+          "ready": {
+            "launchToReadyMs": 864,
+            "base": {
+              "now": 336.2000000178814,
+              "timeOrigin": 1798814857520.5,
+              "dcl": 280.60000002384186,
+              "load": 284,
+              "responseEnd": 33.70000001788139,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1566,
+            "readyToFontsMs": 702
+          },
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutBytes": 2,
+            "stderrBytes": 100,
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:50986/devtools/browser/789c1023-09ec-4f36-98b1-5775e67f49b2\r\n"
+          }
+        },
+        {
+          "status": "ok",
+          "rep": 2,
+          "openResult": true,
+          "openError": null,
+          "openResolvedMs": 245.2,
+          "openSnap": {
+            "docName": "pdf5.pdf",
+            "pageDoms": 5,
+            "imgDoms": 5,
+            "loaded": 5,
+            "visibleImgs": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "visibility": "visible",
+            "documentHidden": false,
+            "inner": [
+              1266,
+              635
+            ]
+          },
+          "openMetaName": "pdf5.pdf",
+          "openVersion": 1,
+          "openMetaPageCount": 5,
+          "firstVisibleDomMs": 195.1,
+          "firstVisiblePaintedMs": null,
+          "allLoadedMs": 244.7,
+          "timeline": [
+            {
+              "t": 0.5,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 0,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 1.1,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 1,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 153.4,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 5,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 191.1,
+              "loaded": 1,
+              "visibleImgs": 0,
+              "placeholdersShown": 5,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 195.1,
+              "loaded": 2,
+              "visibleImgs": 1,
+              "placeholdersShown": 4,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 198,
+              "loaded": 2,
+              "visibleImgs": 2,
+              "placeholdersShown": 3,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 213.3,
+              "loaded": 3,
+              "visibleImgs": 3,
+              "placeholdersShown": 2,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 233.4,
+              "loaded": 4,
+              "visibleImgs": 3,
+              "placeholdersShown": 2,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 233.9,
+              "loaded": 4,
+              "visibleImgs": 4,
+              "placeholdersShown": 1,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 244,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholdersShown": 0,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 244.6,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholdersShown": 0,
+              "pageDoms": 5,
+              "progress": 0,
+              "busy": null,
+              "version": 1
+            }
+          ],
+          "final": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "version": 1,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1654,
+                  2339
+                ],
+                [
+                  1654,
+                  2339
+                ]
+              ],
+              "srcChars": 2252682,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": false,
+              "canRedo": false,
+              "dirty": false,
+              "missingFonts": 0
+            },
+            "version": 1,
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "pdf5.pdf",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                "kind": "pdf",
+                "dirty": false
+              }
+            ],
+            "metaEditable": false,
+            "metaPageCount": 5,
+            "metaRevision": 0,
+            "metaMissingFonts": [],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "busy": null,
+            "refreshTimer": 0,
+            "dom": {
+              "docName": "pdf5.pdf",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "pageNats": [
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ]
+          ],
+          "visibility": "visible",
+          "naturalSizes": [
+            "1654x2339"
+          ],
+          "ready": {
+            "launchToReadyMs": 947,
+            "base": {
+              "now": 406.5,
+              "timeOrigin": 1798814860149.5,
+              "dcl": 337.59999999403954,
+              "load": 340.5,
+              "responseEnd": 38,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1678,
+            "readyToFontsMs": 731
+          },
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutBytes": 2,
+            "stderrBytes": 100,
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:60588/devtools/browser/fcd239ed-2195-4352-bbea-e44e19502fc6\r\n"
+          }
+        },
+        {
+          "status": "ok",
+          "rep": 3,
+          "openResult": true,
+          "openError": null,
+          "openResolvedMs": 240.3,
+          "openSnap": {
+            "docName": "pdf5.pdf",
+            "pageDoms": 5,
+            "imgDoms": 5,
+            "loaded": 5,
+            "visibleImgs": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "visibility": "visible",
+            "documentHidden": false,
+            "inner": [
+              1266,
+              635
+            ]
+          },
+          "openMetaName": "pdf5.pdf",
+          "openVersion": 1,
+          "openMetaPageCount": 5,
+          "firstVisibleDomMs": 174.8,
+          "firstVisiblePaintedMs": null,
+          "allLoadedMs": 238.8,
+          "timeline": [
+            {
+              "t": 0.4,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 0,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 1,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 1,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 149.6,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 5,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 173.9,
+              "loaded": 1,
+              "visibleImgs": 0,
+              "placeholdersShown": 5,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 174.8,
+              "loaded": 1,
+              "visibleImgs": 1,
+              "placeholdersShown": 4,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 195.3,
+              "loaded": 2,
+              "visibleImgs": 2,
+              "placeholdersShown": 3,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 210.7,
+              "loaded": 3,
+              "visibleImgs": 2,
+              "placeholdersShown": 3,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 211.2,
+              "loaded": 3,
+              "visibleImgs": 3,
+              "placeholdersShown": 2,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 229.3,
+              "loaded": 4,
+              "visibleImgs": 4,
+              "placeholdersShown": 1,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 237.6,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholdersShown": 0,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 238.4,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholdersShown": 0,
+              "pageDoms": 5,
+              "progress": 0,
+              "busy": null,
+              "version": 1
+            }
+          ],
+          "final": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "version": 1,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1654,
+                  2339
+                ],
+                [
+                  1654,
+                  2339
+                ]
+              ],
+              "srcChars": 2252682,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": false,
+              "canRedo": false,
+              "dirty": false,
+              "missingFonts": 0
+            },
+            "version": 1,
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "pdf5.pdf",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                "kind": "pdf",
+                "dirty": false
+              }
+            ],
+            "metaEditable": false,
+            "metaPageCount": 5,
+            "metaRevision": 0,
+            "metaMissingFonts": [],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "busy": null,
+            "refreshTimer": 0,
+            "dom": {
+              "docName": "pdf5.pdf",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "pageNats": [
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ],
+            [
+              1654,
+              2339
+            ]
+          ],
+          "visibility": "visible",
+          "naturalSizes": [
+            "1654x2339"
+          ],
+          "ready": {
+            "launchToReadyMs": 882,
+            "base": {
+              "now": 352.90000000596046,
+              "timeOrigin": 1798814862874.9,
+              "dcl": 293.90000000596046,
+              "load": 296.60000002384186,
+              "responseEnd": 38.400000005960464,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1627,
+            "readyToFontsMs": 745
+          },
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutBytes": 2,
+            "stderrBytes": 100,
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:60793/devtools/browser/fc284b0c-51e1-4efc-97b0-fefa2a92fe3d\r\n"
+          }
+        }
+      ],
+      "errors": []
+    }
+  },
+  "summary": {
+    "open-docx5": {
+      "openResolvedMs": {
+        "n": 3,
+        "median": 2914.4,
+        "min": 2541.4,
+        "max": 4128.8,
+        "mean": 3194.9,
+        "all": [
+          2541.4,
+          2914.4,
+          4128.8
+        ]
+      },
+      "firstVisibleDomMs": {
+        "n": 3,
+        "median": 2885.6,
+        "min": 2516.5,
+        "max": 4115.8,
+        "mean": 3172.6,
+        "all": [
+          2516.5,
+          2885.6,
+          4115.8
+        ]
+      },
+      "firstVisiblePaintedMs": null,
+      "allLoadedMs": {
+        "n": 3,
+        "median": 2913.7,
+        "min": 2540.8,
+        "max": 4127.6,
+        "mean": 3194,
+        "all": [
+          2540.8,
+          2913.7,
+          4127.6
+        ]
+      },
+      "ok": 3,
+      "total": 3
+    },
+    "open-pdf24": {
+      "openResolvedMs": {
+        "n": 3,
+        "median": 1283.7,
+        "min": 1252.9,
+        "max": 1517.8,
+        "mean": 1351.5,
+        "all": [
+          1252.9,
+          1283.7,
+          1517.8
+        ]
+      },
+      "firstVisibleDomMs": {
+        "n": 3,
+        "median": 937.7,
+        "min": 906.3,
+        "max": 1117.5,
+        "mean": 987.2,
+        "all": [
+          906.3,
+          937.7,
+          1117.5
+        ]
+      },
+      "firstVisiblePaintedMs": {
+        "n": 3,
+        "median": 1350.6,
+        "min": 1288,
+        "max": 1571.7,
+        "mean": 1403.4,
+        "all": [
+          1288,
+          1350.6,
+          1571.7
+        ]
+      },
+      "allLoadedMs": {
+        "n": 3,
+        "median": 1282.6,
+        "min": 1252.4,
+        "max": 1516.8,
+        "mean": 1350.6,
+        "all": [
+          1252.4,
+          1282.6,
+          1516.8
+        ]
+      },
+      "ok": 3,
+      "total": 3
+    },
+    "open-pdf5": {
+      "openResolvedMs": {
+        "n": 3,
+        "median": 241.5,
+        "min": 240.3,
+        "max": 245.2,
+        "mean": 242.3,
+        "all": [
+          240.3,
+          241.5,
+          245.2
+        ]
+      },
+      "firstVisibleDomMs": {
+        "n": 3,
+        "median": 195.1,
+        "min": 174.8,
+        "max": 196.5,
+        "mean": 188.8,
+        "all": [
+          174.8,
+          195.1,
+          196.5
+        ]
+      },
+      "firstVisiblePaintedMs": null,
+      "allLoadedMs": {
+        "n": 3,
+        "median": 241.1,
+        "min": 238.8,
+        "max": 244.7,
+        "mean": 241.5,
+        "all": [
+          238.8,
+          241.1,
+          244.7
+        ]
+      },
+      "ok": 3,
+      "total": 3
+    }
+  },
+  "finishedAt": "2027-01-01T14:47:45.090Z"
+}

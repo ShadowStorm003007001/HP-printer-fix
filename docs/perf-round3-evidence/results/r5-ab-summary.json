@@ -1,0 +1,236 @@
+{
+  "schema": "perf-preview-audit-r5-ab-v1",
+  "sequence": [
+    "base-1",
+    "cand-1",
+    "cand-2",
+    "base-2",
+    "base-3",
+    "cand-3"
+  ],
+  "docs": {
+    "open-docx5": {
+      "openResolvedMs": {
+        "baseReps": [
+          2929.7,
+          1898.7,
+          1880.8
+        ],
+        "candReps": [
+          1771.3,
+          1802.2,
+          1749.8
+        ],
+        "baseMedian": 1898.7,
+        "candMedian": 1771.3,
+        "speedup": 1.07,
+        "deltaPct": -6.7,
+        "extended": {
+          "baseReps": [
+            2929.7,
+            1898.7,
+            1880.8,
+            2108.9,
+            1923.9
+          ],
+          "candReps": [
+            1771.3,
+            1802.2,
+            1749.8,
+            1744,
+            1702.7
+          ],
+          "baseMedian": 1923.9,
+          "candMedian": 1749.8,
+          "speedup": 1.1,
+          "deltaPct": -9,
+          "n": 5
+        }
+      },
+      "firstVisibleDomMs": {
+        "baseReps": [
+          2909.2,
+          1882.1,
+          1865.2
+        ],
+        "candReps": [
+          1877.1,
+          1903.6,
+          1870.2
+        ],
+        "baseMedian": 1882.1,
+        "candMedian": 1877.1,
+        "speedup": 1,
+        "deltaPct": -0.3,
+        "extended": {
+          "baseReps": [
+            2909.2,
+            1882.1,
+            1865.2,
+            2091,
+            1907.3
+          ],
+          "candReps": [
+            1877.1,
+            1903.6,
+            1870.2,
+            1841.7,
+            1796.1
+          ],
+          "baseMedian": 1907.3,
+          "candMedian": 1870.2,
+          "speedup": 1.02,
+          "deltaPct": -1.9,
+          "n": 5
+        }
+      },
+      "allLoadedMs": {
+        "baseReps": [
+          2929.1,
+          1898.4,
+          1880.4
+        ],
+        "candReps": [
+          2003.6,
+          2031.5,
+          2007.1
+        ],
+        "baseMedian": 1898.4,
+        "candMedian": 2007.1,
+        "speedup": 0.95,
+        "deltaPct": 5.7,
+        "extended": {
+          "baseReps": [
+            2929.1,
+            1898.4,
+            1880.4,
+            2108.3,
+            1923.5
+          ],
+          "candReps": [
+            2003.6,
+            2031.5,
+            2007.1,
+            1966.7,
+            1924.4
+          ],
+          "baseMedian": 1923.5,
+          "candMedian": 2003.6,
+          "speedup": 0.96,
+          "deltaPct": 4.2,
+          "n": 5
+        }
+      }
+    },
+    "open-pdf24": {
+      "openResolvedMs": {
+        "baseReps": [
+          1024.9,
+          1029.4,
+          955.9
+        ],
+        "candReps": [
+          90.7,
+          85.8,
+          85.9
+        ],
+        "baseMedian": 1024.9,
+        "candMedian": 85.9,
+        "speedup": 11.93,
+        "deltaPct": -91.6
+      },
+      "firstVisibleDomMs": {
+        "baseReps": [
+          737.4,
+          761.4,
+          697.4
+        ],
+        "candReps": [
+          109.4,
+          96.9,
+          101.3
+        ],
+        "baseMedian": 737.4,
+        "candMedian": 101.3,
+        "speedup": 7.28,
+        "deltaPct": -86.3
+      },
+      "allLoadedMs": {
+        "baseReps": [
+          1024.2,
+          1028.5,
+          955.4
+        ],
+        "candReps": [
+          1061.3,
+          927.5,
+          1050.5
+        ],
+        "baseMedian": 1024.2,
+        "candMedian": 1050.5,
+        "speedup": 0.97,
+        "deltaPct": 2.6
+      }
+    },
+    "open-pdf5": {
+      "openResolvedMs": {
+        "baseReps": [
+          213.8,
+          208.7,
+          182.7
+        ],
+        "candReps": [
+          61,
+          65.4,
+          68.3
+        ],
+        "baseMedian": 208.7,
+        "candMedian": 65.4,
+        "speedup": 3.19,
+        "deltaPct": -68.7
+      },
+      "firstVisibleDomMs": {
+        "baseReps": [
+          163.8,
+          159.5,
+          153.5
+        ],
+        "candReps": [
+          72.9,
+          73.8,
+          82.4
+        ],
+        "baseMedian": 159.5,
+        "candMedian": 73.8,
+        "speedup": 2.16,
+        "deltaPct": -53.7
+      },
+      "allLoadedMs": {
+        "baseReps": [
+          213.1,
+          208,
+          181.7
+        ],
+        "candReps": [
+          183.4,
+          202.1,
+          220.7
+        ],
+        "baseMedian": 208,
+        "candMedian": 202.1,
+        "speedup": 1.03,
+        "deltaPct": -2.8
+      }
+    }
+  },
+  "allRuns": 18,
+  "allOk": true,
+  "consoleErrorCount": 0,
+  "extraFiles": [
+    "results/r5docx-b4.json",
+    "results/r5docx-b5.json",
+    "results/r5docx-c4.json",
+    "results/r5docx-c5.json"
+  ],
+  "note": "primary = six-run interleaved A/B (3 per side); extended = all 5 per side after adding 2 more interleaved DOCX-only pairs"
+}

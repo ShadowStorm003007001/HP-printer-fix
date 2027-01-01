@@ -1,0 +1,324 @@
+{
+  "schema": "perf-preview-audit-v1",
+  "label": "r5docx-b4",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\baseline-src",
+  "startedAt": "2027-01-01T15:04:34.866Z",
+  "host": {
+    "node": "v26.15.1",
+    "platform": "win32",
+    "cpus": 8,
+    "cpu": "Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz",
+    "totalMemGB": 7.76,
+    "hostname": "KKSK"
+  },
+  "scenarios": {
+    "open-docx5": {
+      "runs": [
+        {
+          "status": "ok",
+          "rep": 1,
+          "openResult": true,
+          "openError": null,
+          "openResolvedMs": 2108.9,
+          "openSnap": {
+            "docName": "docx5.docx",
+            "pageDoms": 5,
+            "imgDoms": 5,
+            "loaded": 5,
+            "visibleImgs": 5,
+            "placeholders": 5,
+            "placeholdersShown": 0,
+            "opening": 0,
+            "progress": 0,
+            "loadingHidden": true,
+            "visibility": "visible",
+            "documentHidden": false,
+            "inner": [
+              1266,
+              635
+            ]
+          },
+          "openMetaName": "docx5.docx",
+          "openVersion": 1,
+          "openMetaPageCount": 5,
+          "firstVisibleDomMs": 2091,
+          "firstVisiblePaintedMs": null,
+          "allLoadedMs": 2108.3,
+          "timeline": [
+            {
+              "t": 0.6,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 0,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 1.3,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 0,
+              "pageDoms": 0,
+              "progress": 1,
+              "busy": null,
+              "version": 0
+            },
+            {
+              "t": 1935.8,
+              "loaded": 0,
+              "visibleImgs": 0,
+              "placeholdersShown": 5,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2085.4,
+              "loaded": 1,
+              "visibleImgs": 0,
+              "placeholdersShown": 5,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2090.9,
+              "loaded": 2,
+              "visibleImgs": 1,
+              "placeholdersShown": 4,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2099.7,
+              "loaded": 3,
+              "visibleImgs": 1,
+              "placeholdersShown": 4,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2103,
+              "loaded": 4,
+              "visibleImgs": 2,
+              "placeholdersShown": 3,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2106.8,
+              "loaded": 5,
+              "visibleImgs": 3,
+              "placeholdersShown": 2,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2107.3,
+              "loaded": 5,
+              "visibleImgs": 4,
+              "placeholdersShown": 1,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2107.6,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholdersShown": 0,
+              "pageDoms": 5,
+              "progress": 1,
+              "busy": "tab-1",
+              "version": 1
+            },
+            {
+              "t": 2108.1,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholdersShown": 0,
+              "pageDoms": 5,
+              "progress": 0,
+              "busy": null,
+              "version": 1
+            }
+          ],
+          "final": {
+            "snap": {
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                  "kind": "docx",
+                  "dirty": false
+                }
+              ],
+              "version": 1,
+              "pageCount": 5,
+              "pageEls": 5,
+              "loaded": 5,
+              "natural": [
+                [
+                  1270,
+                  1796
+                ],
+                [
+                  1270,
+                  1796
+                ]
+              ],
+              "srcChars": 1629138,
+              "busy": null,
+              "refreshTimer": false,
+              "zoom": 100,
+              "zoomY": 100,
+              "canUndo": false,
+              "canRedo": false,
+              "dirty": false,
+              "missingFonts": 0
+            },
+            "version": 1,
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "docx5.docx",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                "kind": "docx",
+                "dirty": false
+              }
+            ],
+            "metaEditable": true,
+            "metaPageCount": 5,
+            "metaRevision": 0,
+            "metaMissingFonts": [],
+            "keysAllCurrent": true,
+            "pendingCount": 0,
+            "hasImageCount": 5,
+            "busy": null,
+            "refreshTimer": 0,
+            "dom": {
+              "docName": "docx5.docx",
+              "pageDoms": 5,
+              "imgDoms": 5,
+              "loaded": 5,
+              "visibleImgs": 5,
+              "placeholders": 5,
+              "placeholdersShown": 0,
+              "opening": 0,
+              "progress": 0,
+              "loadingHidden": true,
+              "visibility": "visible",
+              "documentHidden": false,
+              "inner": [
+                1266,
+                635
+              ]
+            }
+          },
+          "pageNats": [
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ],
+            [
+              1270,
+              1796
+            ]
+          ],
+          "visibility": "visible",
+          "naturalSizes": [
+            "1270x1796"
+          ],
+          "ready": {
+            "launchToReadyMs": 765,
+            "base": {
+              "now": 238.69999998807907,
+              "timeOrigin": 1798815875409.1,
+              "dcl": 208,
+              "load": 210.90000000596046,
+              "responseEnd": 26.099999994039536,
+              "startTime": 0
+            },
+            "fontOptions": 158,
+            "launchToFontsReadyMs": 1339,
+            "readyToFontsMs": 574
+          },
+          "consoleErrors": [],
+          "stdio": {
+            "stdoutBytes": 2,
+            "stderrBytes": 100,
+            "stdoutTail": "\r\n",
+            "stderrTail": "\r\nDevTools listening on ws://127.0.0.1:63924/devtools/browser/6ba040c5-47e4-4f19-9a59-6211877cbc87\r\n"
+          }
+        }
+      ],
+      "errors": []
+    }
+  },
+  "summary": {
+    "open-docx5": {
+      "openResolvedMs": {
+        "n": 1,
+        "median": 2108.9,
+        "min": 2108.9,
+        "max": 2108.9,
+        "mean": 2108.9,
+        "all": [
+          2108.9
+        ]
+      },
+      "firstVisibleDomMs": {
+        "n": 1,
+        "median": 2091,
+        "min": 2091,
+        "max": 2091,
+        "mean": 2091,
+        "all": [
+          2091
+        ]
+      },
+      "firstVisiblePaintedMs": null,
+      "allLoadedMs": {
+        "n": 1,
+        "median": 2108.3,
+        "min": 2108.3,
+        "max": 2108.3,
+        "mean": 2108.3,
+        "all": [
+          2108.3
+        ]
+      },
+      "ok": 1,
+      "total": 1
+    }
+  },
+  "finishedAt": "2027-01-01T15:04:39.194Z"
+}

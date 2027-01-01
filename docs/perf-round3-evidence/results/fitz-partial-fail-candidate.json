@@ -1,0 +1,385 @@
+{
+  "schema": "perf-preview-audit-fitz-fault-v1",
+  "label": "fitz-partial-fail-candidate",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src",
+  "preload": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\fitz-partial-fail-preload.cjs",
+  "waitMs": 15000,
+  "startedAt": "2027-01-01T14:27:46.113Z",
+  "scenarios": {
+    "partial-failure": {
+      "status": "ok",
+      "data": {
+        "openMs": 115.4,
+        "openResult": true,
+        "openError": null,
+        "afterOpen": {
+          "snap": {
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "pdf24.pdf",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "kind": "pdf",
+                "dirty": false
+              }
+            ],
+            "version": 1,
+            "pageCount": 24,
+            "pageEls": 24,
+            "loaded": 0,
+            "natural": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "srcChars": 0,
+            "busy": "tab-1",
+            "refreshTimer": false,
+            "zoom": 100,
+            "zoomY": 100,
+            "canUndo": false,
+            "canRedo": false,
+            "dirty": false,
+            "missingFonts": 0
+          },
+          "dom": {
+            "pageDoms": 24,
+            "imgs": 24,
+            "loaded": 0,
+            "natural": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "placeholdersShown": 24,
+            "placeholderTexts": [
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…"
+            ],
+            "loadingHidden": true,
+            "docName": "pdf24.pdf"
+          },
+          "version": 1,
+          "activeTabId": "tab-1",
+          "metaPageCount": 24,
+          "metaEditable": false,
+          "metaRevision": 0,
+          "keysAllCurrent": false,
+          "pendingCount": 24,
+          "hasImageCount": 0,
+          "busy": "tab-1",
+          "refreshTimer": false
+        },
+        "waitedMs": 15096.2,
+        "final": {
+          "snap": {
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "pdf24.pdf",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "kind": "pdf",
+                "dirty": false
+              }
+            ],
+            "version": 1,
+            "pageCount": 24,
+            "pageEls": 24,
+            "loaded": 1,
+            "natural": [
+              [
+                1654,
+                2339
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "srcChars": 337262,
+            "busy": null,
+            "refreshTimer": false,
+            "zoom": 100,
+            "zoomY": 100,
+            "canUndo": false,
+            "canRedo": false,
+            "dirty": false,
+            "missingFonts": 0
+          },
+          "dom": {
+            "pageDoms": 24,
+            "imgs": 24,
+            "loaded": 1,
+            "natural": [
+              [
+                1654,
+                2339
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "placeholdersShown": 23,
+            "placeholderTexts": [
+              "正在载入页面…",
+              "无法显示此页：第 2 页渲染失败：unknown",
+              "无法显示此页：第 3 页渲染失败：unknown",
+              "无法显示此页：第 4 页渲染失败：unknown",
+              "无法显示此页：第 5 页渲染失败：unknown",
+              "无法显示此页：第 6 页渲染失败：unknown",
+              "无法显示此页：第 7 页渲染失败：unknown",
+              "无法显示此页：第 8 页渲染失败：unknown",
+              "无法显示此页：第 9 页渲染失败：unknown",
+              "无法显示此页：第 10 页渲染失败：unknown",
+              "无法显示此页：第 11 页渲染失败：unknown",
+              "无法显示此页：第 12 页渲染失败：unknown",
+              "无法显示此页：第 13 页渲染失败：unknown",
+              "无法显示此页：第 14 页渲染失败：unknown",
+              "无法显示此页：第 15 页渲染失败：unknown",
+              "无法显示此页：第 16 页渲染失败：unknown",
+              "无法显示此页：第 17 页渲染失败：unknown",
+              "无法显示此页：第 18 页渲染失败：unknown",
+              "无法显示此页：第 19 页渲染失败：unknown",
+              "无法显示此页：第 20 页渲染失败：unknown",
+              "无法显示此页：第 21 页渲染失败：unknown",
+              "无法显示此页：第 22 页渲染失败：unknown",
+              "无法显示此页：第 23 页渲染失败：unknown",
+              "无法显示此页：第 24 页渲染失败：unknown"
+            ],
+            "loadingHidden": true,
+            "docName": "pdf24.pdf"
+          },
+          "version": 1,
+          "activeTabId": "tab-1",
+          "metaPageCount": 24,
+          "metaEditable": false,
+          "metaRevision": 0,
+          "keysAllCurrent": false,
+          "pendingCount": 0,
+          "hasImageCount": 1,
+          "busy": null,
+          "refreshTimer": false
+        },
+        "noDomChangeForMs": 14764.1,
+        "atEndStrict": false
+      },
+      "consoleErrors": [],
+      "stdio": {
+        "stdout": "\r\n",
+        "stderr": "] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 5 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 6 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 7 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 8 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 9 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 10 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 11 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 12 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 13 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 14 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 15 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 16 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 17 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 18 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 19 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 20 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 21 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 22 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 23 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n[HP printer fix] PDF 单页补渲染失败： AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n[HP printer fix] IPC 失败： Error: 第 24 页渲染失败：unknown\n    at DocSession.renderPagePng (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\lib\\doc-service.js:740:38)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src\\src\\main.js:729:17\n"
+      }
+    }
+  },
+  "finishedAt": "2027-01-01T14:28:03.488Z"
+}

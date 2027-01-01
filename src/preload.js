@@ -10,7 +10,7 @@ const allowed = new Set([
   'association:status', 'association:register', 'print:start', 'print:decide',
   'app:startup-file', 'app:force-close',
 ]);
-const events = new Set(['print:event', 'app:request-close', 'app:close-blocked', 'app:open-external', 'doc:meta-updated']);
+const events = new Set(['print:event', 'app:request-close', 'app:close-blocked', 'app:open-external', 'doc:meta-updated', 'doc:page-ready']);
 
 contextBridge.exposeInMainWorld('zhixu', {
   invoke(channel, ...args) {

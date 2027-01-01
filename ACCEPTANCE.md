@@ -417,3 +417,18 @@
 - 回归：functional candidate/baseline 都 60 PASS/2 FAIL/62，两失败同名（undo/redo 严格 HTML 字符串差异，textMatches=true，基线已有）；before 5 页 candidate 与 baseline 像素相同；candidate undo 逐页 SHA 精确回 before，redo 精确回 bold（baseline 旧路径 undo 图 SSIM .9609 ≠ before 的旧问题已消失）。candidate bold vs baseline bold SSIM 均值 .9512（内容/分页/加粗正确，非逐像素同，未 OCR）；candidate bold vs before .9824；“MuPDF 屏幕路径 vs editor.render”本就有像素差异。fitz disabled（0）、module-null、runtime render 注入三路径均回退 loaded 全页、console0；print-order/duplex planner 6个与基线全等，preparePrintImages([1,2,3,5]) 顺序 [1,2,3,5] 一致；未真实打印。
 - 残余限制：600ms 停顿后恰进入 rebuild 时再打字，bAck=2381.8ms（baseline 2640.7，同量级）—debounce 只覆盖连续敲击；runtime fallback 第1页 31px 偏移为基线已有；pdf24 +4%；未做真实打印/OCR/其它文档。
 - 证据复制：docs/PERF-ROUND2.md（原 perf-round2-audit/REPORT.md），docs/perf-round2-evidence/results（基线/候选/像素/fallback/print-order/targeted/manifest）与 scripts（独立审计脚本）。外部完整目录 C:\Users\Shadow\Documents\deepseek-harness\default-workspace\perf-round2-audit 保留。
+
+
+## 31. 第三轮流式预览优化：未加载完成也可预览（2027-01-01 21:57–23:15）
+
+- **目标（m04995）**：打开文档一部分时就先显示可读页面，不再等全部页面渲染；解释 PDF 大文档为何打开快，并评估/优化 DOCX 的打开速度。本轮所有程序化测试只到 `DocSession.preparePrintImages`/planner 检查，**未调用 printStart/printPass/ZhixuPrint/真实打印 API**（遵 m04811 约束）。
+- **分支**：`perf/preview-streaming-round3`，基线 472b885（tag preview-baseline-472b885）。提交：54c885c（流式逐页预览 + main/preload/renderer 配合）、ca203b0（PDF prefetch 失败回退标准转换；`doc:page-ready` 唤醒等待器）、5582e16（chunked prefetch，恢复 PDF chunk 4/2、DOCX 1,2,2）。总 diff：src/lib/doc-service.js、src/main.js、src/preload.js、src/renderer/app.js（+288/−38）。
+- **机制**：页图像按页/小块的 `page-ready` 首屏先到先显示；文档只需首批页就可预览；PDF（PyMuPDF）单页/小块分别转换，远快于 DOCX（LibreOffice）整篇转换后才可出页；DOCX 的转换路径决定首图收益有限。任何 PDF 预取单页失败会回退到标准 converter 重新走完整路径（24/24 最终可载入）；退避 80→400ms；`wait:false` pending 不阻塞交互。
+- **独立审计（perf-auditor，task-12）**：**PASS（已测范围无阻断缺陷；不宣称每个指标都加速）**。报告 `docs/PERF-ROUND3.md`（原 perf-preview-audit/REPORT.md）；证据 `docs/perf-round3-evidence/{results,screenshots}`（18/18 run console0；n=3 正式交错 A/B：base,cand,cand,base,base,cand，DOCX 另补 2 对到 n=5）。
+- **R5 = 5582e16 vs 472b885 中位（ms，baseline→candidate）**：
+  · DOCX5：open 1898.7→1771.3（1.07×）；firstVisible 1882.1→1877.1（1.00×）；allLoaded 1898.4→2007.1（0.95×，+5.7%）。n=5：open 1923.9→1749.8（1.10×）；firstVisible 1907.3→1870.2（1.02×）；allLoaded 1923.5→2003.6（0.96×，+4.2%，约+80ms）。
+  · PDF24：open 1024.9→85.9（11.93×）；firstVisible 737.4→101.3（7.28×）；allLoaded 1024.2→1050.5（0.97×，+2.6%）。
+  · PDF5：open 208.7→65.4（3.19×）；firstVisible 159.5→73.8（2.16×）；allLoaded 208.0→202.1（1.03×，−2.8%）。
+- **正确性/回归**：fitz 部分失败注入（page0成功，page≥1抛）→最终24/24严格 loaded、consoleErrors[]；ZHIXU_DISABLE_FITZ=1 与 fitz 模块 null 都 24/24（DOCX 5/5）；pending-close：closeMs 114.3、标签清空、busy 3s 后 null、重开 pdf5 174.2ms/5页，无死锁。functional 60 PASS/2 FAIL/62（与 baseline 同名同因：既有 undo/redo HTML serializer 差，textMatches=true）；fidelity 与 baseline 逐页 PNG sha256 完全相同（DOCX5/PDF24/PDF5）；print-order/duplex 规划与 baseline 完全相同（未真实打印）。
+- **非阻断残余（诚实披露）**：DOCX 首图没有收益（约持平）、allLoaded +4.2–5.7%；打开后未加载完就立即输入时 ack 中位 1626.3ms 且会整轮重渲染、首图推迟到约5.98s（最终5页/脏状态正确）；goPage 后 nextRaf 仍有 2/8 次 282.8–349ms 慢帧（baseline 13 样本 3 次，同量级；中位 3.6ms），未完全消失。结论：PDF 大文档的流式首屏收益明确，DOCX 打开速度仍未接近 PDF；没有为了加速降低分页/字体/最终全页保真。
+- 证据复制之前 C:\Users\Shadow\Documents\deepseek-harness\default-workspace\perf-preview-audit 保留（完整原始脚本/日志）。

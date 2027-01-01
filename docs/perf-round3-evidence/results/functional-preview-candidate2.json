@@ -1,0 +1,1319 @@
+{
+  "label": "functional-preview-candidate2",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate2-src",
+  "startedAt": "2027-01-01T14:56:15.232Z",
+  "checks": [
+    {
+      "name": "startup/empty-document",
+      "ok": true,
+      "detail": {
+        "docName": "—",
+        "tabs": 0,
+        "pages": 0,
+        "pageCount": null
+      }
+    },
+    {
+      "name": "startup/welcome-visible-loading-hidden-not-inert",
+      "ok": true,
+      "detail": {
+        "welcomeHidden": false,
+        "loadingHidden": true,
+        "appInert": false
+      }
+    },
+    {
+      "name": "startup/fonts-ready",
+      "ok": true,
+      "detail": {
+        "fontCount": 158
+      }
+    },
+    {
+      "name": "pdf24/sync-opening-placeholder",
+      "ok": true,
+      "detail": {
+        "opening": 1,
+        "openingText": "pdf24.pdfPDF打开中…",
+        "loadingHidden": true,
+        "appInert": false,
+        "docName": "—",
+        "loaded": 0,
+        "pages": 0,
+        "activeTabId": null
+      }
+    },
+    {
+      "name": "pdf24/open-promise-true",
+      "ok": true,
+      "detail": {
+        "value": true,
+        "error": null,
+        "dt": 97
+      }
+    },
+    {
+      "name": "pdf24/final-state",
+      "ok": true,
+      "detail": {
+        "docName": "pdf24.pdf",
+        "pageTotal": "24",
+        "loaded": 24,
+        "tabs": 1,
+        "opening": 0,
+        "progress": 0
+      }
+    },
+    {
+      "name": "pdf24/natural-size-1654x2339",
+      "ok": true,
+      "detail": [
+        "1654x2339"
+      ]
+    },
+    {
+      "name": "pdf24/internal-pageEls-hasImage",
+      "ok": true,
+      "detail": {
+        "hasImageFlag": 24,
+        "busyTabId": null
+      }
+    },
+    {
+      "name": "docx-open/sync-opening-placeholder",
+      "ok": true,
+      "detail": {
+        "opening": 1,
+        "openingText": "edit-functional-preview-candidate2.docxDOCX打开中…",
+        "loadingHidden": true,
+        "appInert": false,
+        "docName": "pdf24.pdf",
+        "loaded": 24,
+        "pages": 24,
+        "activeTabId": "tab-1"
+      }
+    },
+    {
+      "name": "docx-open/old-doc-still-shown",
+      "ok": true,
+      "detail": {
+        "docName": "pdf24.pdf",
+        "loaded": 24,
+        "pages": 24
+      }
+    },
+    {
+      "name": "docx-open/old-doc-goPage-works-while-opening",
+      "ok": true,
+      "detail": {
+        "pageInput": "3"
+      }
+    },
+    {
+      "name": "docx-open/open-promise-true",
+      "ok": true,
+      "detail": {
+        "value": true,
+        "error": null,
+        "dt": 2780
+      }
+    },
+    {
+      "name": "docx-open/final-state",
+      "ok": true,
+      "detail": {
+        "docName": "edit-functional-preview-candidate2.docx",
+        "loaded": 5,
+        "tabs": [
+          "pdf24.pdf",
+          "edit-functional-preview-candidate2.docx"
+        ],
+        "activeTabId": "tab-2",
+        "opening": 0,
+        "progress": 0
+      }
+    },
+    {
+      "name": "docx-open/natural-size-1270x1796",
+      "ok": true,
+      "detail": [
+        "1270x1796"
+      ]
+    },
+    {
+      "name": "docx-open/editable-path",
+      "ok": true,
+      "detail": {
+        "editable": true,
+        "metaPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\work\\edit-functional-preview-candidate2.docx"
+      }
+    },
+    {
+      "name": "docx-open/internal-pageEls-hasImage",
+      "ok": true,
+      "detail": {
+        "hasImageFlag": 5,
+        "busyTabId": null
+      }
+    },
+    {
+      "name": "zoom/select-125-applied",
+      "ok": true,
+      "detail": {
+        "zoomText": "125%",
+        "zoomX": "125",
+        "zoomY": "125",
+        "pageW": 992.1666870117188,
+        "pageH": 1403.166748046875,
+        "loaded": 5,
+        "pages": 5,
+        "placeholdersShown": 0,
+        "busy": null
+      }
+    },
+    {
+      "name": "zoom/select-125-layout-and-reload",
+      "ok": true,
+      "detail": {
+        "before": {
+          "zoomText": "100%",
+          "zoomX": "100",
+          "zoomY": "100",
+          "pageW": 793.7291870117188,
+          "pageH": 1122.5208740234375,
+          "loaded": 5,
+          "pages": 5,
+          "placeholdersShown": 0,
+          "busy": null
+        },
+        "after": {
+          "zoomText": "125%",
+          "zoomX": "125",
+          "zoomY": "125",
+          "pageW": 992.1666870117188,
+          "pageH": 1403.166748046875,
+          "loaded": 5,
+          "pages": 5,
+          "placeholdersShown": 0,
+          "busy": null
+        }
+      }
+    },
+    {
+      "name": "zoom/back-to-100-restored",
+      "ok": true,
+      "detail": {
+        "before": {
+          "zoomText": "100%",
+          "zoomX": "100",
+          "zoomY": "100",
+          "pageW": 793.7291870117188,
+          "pageH": 1122.5208740234375,
+          "loaded": 5,
+          "pages": 5,
+          "placeholdersShown": 0,
+          "busy": null
+        },
+        "after": {
+          "zoomText": "100%",
+          "zoomX": "100",
+          "zoomY": "100",
+          "pageW": 793.7291870117188,
+          "pageH": 1122.5208740234375,
+          "loaded": 5,
+          "pages": 5,
+          "placeholdersShown": 0,
+          "busy": null
+        }
+      }
+    },
+    {
+      "name": "zoom/fit-width-button-works",
+      "ok": true,
+      "detail": {
+        "z100": {
+          "zoomText": "100%",
+          "zoomX": "100",
+          "zoomY": "100",
+          "pageW": 793.7291870117188,
+          "pageH": 1122.5208740234375,
+          "loaded": 5,
+          "pages": 5,
+          "placeholdersShown": 0,
+          "busy": null
+        },
+        "zFit": {
+          "zoomText": "148%",
+          "zoomX": "148",
+          "zoomY": "148",
+          "pageW": 1174.729248046875,
+          "pageH": 1661.34375,
+          "loaded": 5,
+          "pages": 5,
+          "placeholdersShown": 0,
+          "busy": null
+        }
+      }
+    },
+    {
+      "name": "tabs/have-two-distinct-ids",
+      "ok": true,
+      "detail": {
+        "tabPdf24": "tab-1",
+        "tabDocx": "tab-2"
+      }
+    },
+    {
+      "name": "tabs/click-pdf24-found",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "tabs/switch-pdf24-loaded",
+      "ok": true,
+      "detail": {
+        "activeTabId": "tab-1",
+        "loaded": 24,
+        "tabs": 2
+      }
+    },
+    {
+      "name": "tabs/switch-pdf24-natural-size",
+      "ok": true,
+      "detail": [
+        "1654x2339"
+      ]
+    },
+    {
+      "name": "tabs/click-docx-found",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "tabs/switch-docx-loaded",
+      "ok": true,
+      "detail": {
+        "activeTabId": "tab-2",
+        "loaded": 5,
+        "tabs": 2
+      }
+    },
+    {
+      "name": "tabs/switch-docx-natural-size",
+      "ok": true,
+      "detail": [
+        "1270x1796"
+      ]
+    },
+    {
+      "name": "edit/select-all-has-text",
+      "ok": true,
+      "detail": {
+        "textLen": 1855,
+        "htmlLen": 43356,
+        "head": "\r\n\r\n\r\n\r\n纸  序\r\n本地文档阅读与双面打印\r\n双面打"
+      }
+    },
+    {
+      "name": "edit/bold-button-enabled",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "edit/bold-changed-selection-html",
+      "ok": true,
+      "detail": {
+        "beforeLen": 43356,
+        "afterLen": 38679,
+        "afterHead": "<!DOCTYPE html>\r\n<html>\r\n<head>\r\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\"/>\r\n\t<title></title>\r\n\t<meta name=\"generator\" content=\"%PRODUCTNAME %PRODUCTVERSION%PRODUCTEXTENSION"
+      }
+    },
+    {
+      "name": "edit/bold-html-marks-bold",
+      "ok": true,
+      "detail": {
+        "afterHead": "<!DOCTYPE html>\r\n<html>\r\n<head>\r\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\"/>\r\n\t<title></title>\r\n\t<meta name=\"generator\" content=\"%PRODUCTNAME %PRODUCTVERSION%PRODUCTEXTENSION"
+      }
+    },
+    {
+      "name": "edit/bold-state-dirty-canUndo",
+      "ok": true,
+      "detail": {
+        "dirty": true,
+        "canUndo": true,
+        "canRedo": false,
+        "version": 5
+      }
+    },
+    {
+      "name": "edit/undo-clears-selection-like-baseline",
+      "ok": true,
+      "detail": {
+        "selLen": 0
+      }
+    },
+    {
+      "name": "edit/undo-restores-html",
+      "ok": false,
+      "detail": {
+        "htmlLen": 46389,
+        "beforeLen": 43356,
+        "textLen": 1855,
+        "beforeTextLen": 1855,
+        "matches": false,
+        "textMatches": true
+      }
+    },
+    {
+      "name": "edit/undo-state-canRedo",
+      "ok": true,
+      "detail": {
+        "canUndo": false,
+        "canRedo": true,
+        "dirty": false
+      }
+    },
+    {
+      "name": "edit/redo-restores-bold-html",
+      "ok": false,
+      "detail": {
+        "htmlLen": 41583,
+        "beforeLen": 38679,
+        "textLen": 1855,
+        "beforeTextLen": 1855,
+        "matches": false,
+        "textMatches": true
+      }
+    },
+    {
+      "name": "edit/redo-state-dirty-canUndo",
+      "ok": true,
+      "detail": {
+        "dirty": true,
+        "canUndo": true,
+        "canRedo": false
+      }
+    },
+    {
+      "name": "save/confirm-dialog-visible",
+      "ok": true,
+      "detail": [
+        {
+          "id": "confirmCancel",
+          "text": "取消",
+          "cls": "btn"
+        },
+        {
+          "id": "confirmDiscard",
+          "text": "我已确认，继续保存",
+          "cls": "btn primary"
+        }
+      ]
+    },
+    {
+      "name": "save/confirm-dialog-warns-bak",
+      "ok": true,
+      "detail": {
+        "text": "保存会先在当前文件夹创建 .bak 备份，再用本地排版引擎重写 DOCX，最后原子替换原文件。正文、字体、表格、图片、页眉页脚等常见内容会保留，但宏、ActiveX、加密、复杂域等高级对象可能不受支持。如果文档含这类对象，请取消并用“另存为”保留原件。"
+      }
+    },
+    {
+      "name": "save/ack-button-clicked",
+      "ok": true,
+      "detail": {
+        "id": "confirmDiscard",
+        "text": "我已确认，继续保存"
+      }
+    },
+    {
+      "name": "save/dirty-false",
+      "ok": true,
+      "detail": {
+        "dirty": false
+      }
+    },
+    {
+      "name": "save/file-sha-changed",
+      "ok": true,
+      "detail": {
+        "before": "e03f49529d16ece1",
+        "after": "2b6c61ff6abb0d63"
+      }
+    },
+    {
+      "name": "save/original-input-untouched",
+      "ok": true,
+      "detail": {
+        "sha": "e03f49529d16ece1"
+      }
+    },
+    {
+      "name": "save/bak-exists-with-original-bytes",
+      "ok": true,
+      "detail": {
+        "exists": true
+      }
+    },
+    {
+      "name": "save/meta-path-is-copy",
+      "ok": true,
+      "detail": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\work\\edit-functional-preview-candidate2.docx"
+    },
+    {
+      "name": "save/toast-mentions-saved",
+      "ok": true,
+      "detail": "已保存：C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\work\\edit-functional-preview-candidate2.docx（已备份原文件 .bak）"
+    },
+    {
+      "name": "save/still-five-pages-all-loaded",
+      "ok": true,
+      "detail": {
+        "pages": 5,
+        "loaded": 5
+      }
+    },
+    {
+      "name": "save/docx-zip-readable",
+      "ok": true,
+      "detail": {
+        "xmlLen": 70553,
+        "status": 0
+      }
+    },
+    {
+      "name": "save/bold-markers-changed",
+      "ok": true,
+      "detail": {
+        "before": 27,
+        "after": 303
+      }
+    },
+    {
+      "name": "pdf5/third-tab-ok",
+      "ok": true,
+      "detail": {
+        "value": true,
+        "docName": "pdf5.pdf",
+        "tabs": [
+          "pdf24.pdf",
+          "edit-functional-preview-candidate2.docx",
+          "pdf5.pdf"
+        ],
+        "loaded": 5
+      }
+    },
+    {
+      "name": "pdf5/natural-size",
+      "ok": true,
+      "detail": [
+        "1654x2339"
+      ]
+    },
+    {
+      "name": "tabs/click-saved-docx-found",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "tabs/saved-docx-tab-loads-after-switch",
+      "ok": true,
+      "detail": {
+        "loaded": 5,
+        "dirty": false,
+        "tabs": 3
+      }
+    },
+    {
+      "name": "print/dialog-settings",
+      "ok": true,
+      "detail": {
+        "totals": "共 5 页 · 可全部打印或指定页码",
+        "allCount": "（共 5 页）",
+        "rangeAll": true,
+        "rangeCustom": false,
+        "duplex": false,
+        "copies": "1",
+        "printers": 3,
+        "printer": "HP LaserJet Professional P1106",
+        "confirmDisabled": false,
+        "dialogText": "打印\n\n共 5 页 · 可全部打印或指定页码\n\n×\n打印机\nHP LaserJet Professional P1106（系统默认）（脱机）\n导出为WPS PDF · 虚拟 PDF\nMicrosoft Print to PDF · 虚拟 PDF\n系统默认打印机（仅用于本次作业，不会修改系统默认） · 当前显示脱机，提交时会报错\n打印范围\n全部\n（共 5 页）\n \n选择页面 \n双面打印\n\n固定流程："
+      }
+    },
+    {
+      "name": "print/printers-listed",
+      "ok": true,
+      "detail": {
+        "printers": 3,
+        "printer": "HP LaserJet Professional P1106"
+      }
+    },
+    {
+      "name": "print/parsePageRange-valid",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "pages": [
+          1,
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "name": "print/parsePageRange-invalid",
+      "ok": true,
+      "detail": {
+        "b": {
+          "ok": false,
+          "error": "页码必须从 1 开始。"
+        },
+        "c": {
+          "ok": false,
+          "error": "无法识别“abc”。请输入如 1-3,5,8-10 的页码。"
+        },
+        "d": {
+          "ok": false,
+          "error": "页码超出范围：本文档共 5 页。"
+        }
+      }
+    },
+    {
+      "name": "print/range-input-valid-no-error",
+      "ok": true,
+      "detail": {
+        "err": "",
+        "disabled": false
+      }
+    },
+    {
+      "name": "print/range-input-invalid-shows-error",
+      "ok": true,
+      "detail": {
+        "error": "页码超出范围：本文档共 5 页。"
+      }
+    },
+    {
+      "name": "print/dialog-cancelled-without-printing",
+      "ok": true,
+      "detail": {
+        "printConfirmClicked": false
+      }
+    },
+    {
+      "name": "final/no-busy-and-all-loaded",
+      "ok": true,
+      "detail": {
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "loaded": 5,
+        "pages": 5
+      }
+    },
+    {
+      "name": "console/zero-errors-exceptions-logErrors",
+      "ok": true,
+      "detail": {
+        "counts": {
+          "total": 0,
+          "errors": 0,
+          "exceptions": 0,
+          "logErrors": 0
+        },
+        "errs": [],
+        "exceptions": [],
+        "logErrs": []
+      }
+    }
+  ],
+  "phases": [
+    {
+      "name": "open-pdf24",
+      "elapsedMs": 1348,
+      "sync": {
+        "opening": 1,
+        "openingText": "pdf24.pdfPDF打开中…",
+        "loadingHidden": true,
+        "appInert": false,
+        "docName": "—",
+        "loaded": 0,
+        "pages": 0,
+        "activeTabId": null
+      },
+      "rec": {
+        "done": true,
+        "value": true,
+        "error": null,
+        "dt": 97,
+        "sync": {
+          "opening": 1,
+          "openingText": "pdf24.pdfPDF打开中…",
+          "loadingHidden": true,
+          "appInert": false,
+          "docName": "—",
+          "loaded": 0,
+          "pages": 0,
+          "activeTabId": null
+        }
+      },
+      "snap": {
+        "t": 2825,
+        "docName": "pdf24.pdf",
+        "pageTotal": "24",
+        "docState": "本地 PDF · 只读 · 每趟单面提交",
+        "pages": 24,
+        "imgs": 24,
+        "loaded": 24,
+        "visible": 24,
+        "placeholders": 24,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "appInert": false,
+        "welcomeHidden": true,
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "pdf24.pdf",
+            "kind": "pdf",
+            "dirty": false
+          }
+        ],
+        "activeTabId": "tab-1",
+        "dirty": false,
+        "canUndo": false,
+        "canRedo": false,
+        "version": 1,
+        "editable": false,
+        "pageCount": 24,
+        "metaPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+        "selLen": 0,
+        "selHtmlLen": 0,
+        "selHead": "",
+        "selHtmlHead": "",
+        "busyTabId": null,
+        "hasImageFlag": 24,
+        "natUnique": [
+          "1654x2339"
+        ],
+        "natFirst": [
+          "1654x2339",
+          "1654x2339",
+          "1654x2339"
+        ],
+        "toastText": "已打开 pdf24.pdf（共 24 页）",
+        "confirmOpen": false,
+        "confirmText": "",
+        "printOpen": false
+      }
+    },
+    {
+      "name": "open-docx-copy",
+      "elapsedMs": 3131,
+      "sync": {
+        "opening": 1,
+        "openingText": "edit-functional-preview-candidate2.docxDOCX打开中…",
+        "loadingHidden": true,
+        "appInert": false,
+        "docName": "pdf24.pdf",
+        "loaded": 24,
+        "pages": 24,
+        "activeTabId": "tab-1"
+      },
+      "rec": {
+        "done": true,
+        "value": true,
+        "error": null,
+        "dt": 2780,
+        "sync": {
+          "opening": 1,
+          "openingText": "edit-functional-preview-candidate2.docxDOCX打开中…",
+          "loadingHidden": true,
+          "appInert": false,
+          "docName": "pdf24.pdf",
+          "loaded": 24,
+          "pages": 24,
+          "activeTabId": "tab-1"
+        }
+      },
+      "snap": {
+        "t": 6338,
+        "docName": "edit-functional-preview-candidate2.docx",
+        "pageTotal": "5",
+        "docState": "本地 DOCX · 可编辑 · 每趟单面提交",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "placeholders": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "appInert": false,
+        "welcomeHidden": true,
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "pdf24.pdf",
+            "kind": "pdf",
+            "dirty": false
+          },
+          {
+            "id": "tab-2",
+            "name": "edit-functional-preview-candidate2.docx",
+            "kind": "docx",
+            "dirty": false
+          }
+        ],
+        "activeTabId": "tab-2",
+        "dirty": false,
+        "canUndo": false,
+        "canRedo": false,
+        "version": 2,
+        "editable": true,
+        "pageCount": 5,
+        "metaPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\work\\edit-functional-preview-candidate2.docx",
+        "selLen": 0,
+        "selHtmlLen": 0,
+        "selHead": "",
+        "selHtmlHead": "",
+        "busyTabId": null,
+        "hasImageFlag": 5,
+        "natUnique": [
+          "1270x1796"
+        ],
+        "natFirst": [
+          "1270x1796",
+          "1270x1796",
+          "1270x1796"
+        ],
+        "toastText": "已打开 edit-functional-preview-candidate2.docx（共 5 页）",
+        "confirmOpen": false,
+        "confirmText": "",
+        "printOpen": false
+      },
+      "goPageResult": "3"
+    },
+    {
+      "name": "zoom-125",
+      "before": {
+        "zoomText": "100%",
+        "zoomX": "100",
+        "zoomY": "100",
+        "pageW": 793.7291870117188,
+        "pageH": 1122.5208740234375,
+        "loaded": 5,
+        "pages": 5,
+        "placeholdersShown": 0,
+        "busy": null
+      },
+      "after": {
+        "zoomText": "125%",
+        "zoomX": "125",
+        "zoomY": "125",
+        "pageW": 992.1666870117188,
+        "pageH": 1403.166748046875,
+        "loaded": 5,
+        "pages": 5,
+        "placeholdersShown": 0,
+        "busy": null
+      }
+    },
+    {
+      "name": "zoom-reset-fitwidth",
+      "z100": {
+        "zoomText": "100%",
+        "zoomX": "100",
+        "zoomY": "100",
+        "pageW": 793.7291870117188,
+        "pageH": 1122.5208740234375,
+        "loaded": 5,
+        "pages": 5,
+        "placeholdersShown": 0,
+        "busy": null
+      },
+      "zFit": {
+        "zoomText": "148%",
+        "zoomX": "148",
+        "zoomY": "148",
+        "pageW": 1174.729248046875,
+        "pageH": 1661.34375,
+        "loaded": 5,
+        "pages": 5,
+        "placeholdersShown": 0,
+        "busy": null
+      }
+    },
+    {
+      "name": "switch-to-pdf24",
+      "elapsedMs": 423,
+      "snap": {
+        "t": 8462,
+        "docName": "pdf24.pdf",
+        "pageTotal": "24",
+        "docState": "本地 PDF · 只读 · 每趟单面提交",
+        "pages": 24,
+        "imgs": 24,
+        "loaded": 24,
+        "visible": 24,
+        "placeholders": 24,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "appInert": false,
+        "welcomeHidden": true,
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "pdf24.pdf",
+            "kind": "pdf",
+            "dirty": false
+          },
+          {
+            "id": "tab-2",
+            "name": "edit-functional-preview-candidate2.docx",
+            "kind": "docx",
+            "dirty": false
+          }
+        ],
+        "activeTabId": "tab-1",
+        "dirty": false,
+        "canUndo": false,
+        "canRedo": false,
+        "version": 3,
+        "editable": false,
+        "pageCount": 24,
+        "metaPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+        "selLen": 0,
+        "selHtmlLen": 0,
+        "selHead": "",
+        "selHtmlHead": "",
+        "busyTabId": null,
+        "hasImageFlag": 24,
+        "natUnique": [
+          "1654x2339"
+        ],
+        "natFirst": [
+          "1654x2339",
+          "1654x2339",
+          "1654x2339"
+        ],
+        "toastText": "已打开 edit-functional-preview-candidate2.docx（共 5 页）",
+        "confirmOpen": false,
+        "confirmText": "",
+        "printOpen": false
+      }
+    },
+    {
+      "name": "switch-to-docx",
+      "elapsedMs": 314,
+      "snap": {
+        "t": 8776,
+        "docName": "edit-functional-preview-candidate2.docx",
+        "pageTotal": "5",
+        "docState": "本地 DOCX · 可编辑 · 每趟单面提交",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "placeholders": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "appInert": false,
+        "welcomeHidden": true,
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "pdf24.pdf",
+            "kind": "pdf",
+            "dirty": false
+          },
+          {
+            "id": "tab-2",
+            "name": "edit-functional-preview-candidate2.docx",
+            "kind": "docx",
+            "dirty": false
+          }
+        ],
+        "activeTabId": "tab-2",
+        "dirty": false,
+        "canUndo": false,
+        "canRedo": false,
+        "version": 4,
+        "editable": true,
+        "pageCount": 5,
+        "metaPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\work\\edit-functional-preview-candidate2.docx",
+        "selLen": 0,
+        "selHtmlLen": 0,
+        "selHead": "",
+        "selHtmlHead": "",
+        "busyTabId": null,
+        "hasImageFlag": 5,
+        "natUnique": [
+          "1270x1796"
+        ],
+        "natFirst": [
+          "1270x1796",
+          "1270x1796",
+          "1270x1796"
+        ],
+        "toastText": "",
+        "confirmOpen": false,
+        "confirmText": "",
+        "printOpen": false
+      }
+    },
+    {
+      "name": "select-all",
+      "selectionLength": 1855,
+      "htmlLength": 43356,
+      "htmlHash": "cf5d87c5d7397cf4e503c815d2c0c134d4112ffe17182b8ae4b87ed778b010ba",
+      "htmlHead": "<!DOCTYPE html>\r\n<html>\r\n<head>\r\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\"/>\r\n\t<title></title>\r\n\t<meta name=\"generator\" content=\"%PRODUCTNAME %PRODUCTVERSION%PRODUCTEXTENSION"
+    },
+    {
+      "name": "bold",
+      "version": 5,
+      "dirty": true,
+      "canUndo": true,
+      "canRedo": false,
+      "htmlHash": "a4eca1a054407354c331983c2b5628e02a8efa6755e2067ad166819a34717ec7",
+      "htmlLength": 38679,
+      "htmlHead": "<!DOCTYPE html>\r\n<html>\r\n<head>\r\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\"/>\r\n\t<title></title>\r\n\t<meta name=\"generator\" content=\"%PRODUCTNAME %PRODUCTVERSION%PRODUCTEXTENSION"
+    },
+    {
+      "name": "undo",
+      "version": 6,
+      "dirty": false,
+      "canUndo": false,
+      "canRedo": true,
+      "selectionCleared": true
+    },
+    {
+      "name": "redo",
+      "version": 7,
+      "dirty": true,
+      "canUndo": true,
+      "canRedo": false
+    },
+    {
+      "name": "save-confirm-dialog",
+      "dialog": {
+        "title": "保存前请确认",
+        "text": "保存会先在当前文件夹创建 .bak 备份，再用本地排版引擎重写 DOCX，最后原子替换原文件。正文、字体、表格、图片、页眉页脚等常见内容会保留，但宏、ActiveX、加密、复杂域等高级对象可能不受支持。如果文档含这类对象，请取消并用“另存为”保留原件。",
+        "buttons": [
+          {
+            "id": "confirmCancel",
+            "text": "取消",
+            "cls": "btn"
+          },
+          {
+            "id": "confirmDiscard",
+            "text": "我已确认，继续保存",
+            "cls": "btn primary"
+          }
+        ]
+      }
+    },
+    {
+      "name": "save-complete",
+      "elapsedMs": 66,
+      "snap": {
+        "t": 15529,
+        "docName": "edit-functional-preview-candidate2.docx",
+        "pageTotal": "5",
+        "docState": "本地 DOCX · 可编辑 · 每趟单面提交",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "placeholders": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 1,
+        "loadingHidden": true,
+        "appInert": false,
+        "welcomeHidden": true,
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "pdf24.pdf",
+            "kind": "pdf",
+            "dirty": false
+          },
+          {
+            "id": "tab-2",
+            "name": "edit-functional-preview-candidate2.docx",
+            "kind": "docx",
+            "dirty": false
+          }
+        ],
+        "activeTabId": "tab-2",
+        "dirty": false,
+        "canUndo": true,
+        "canRedo": false,
+        "version": 8,
+        "editable": true,
+        "pageCount": 5,
+        "metaPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\work\\edit-functional-preview-candidate2.docx",
+        "selLen": 1855,
+        "selHtmlLen": 41583,
+        "selHead": "\r\n\r\n\r\n\r\n纸  序\r\n本地文档阅读与双面打印\r\n双面打",
+        "selHtmlHead": "<!DOCTYPE html>\r\n<html>\r\n<head>\r\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\"/>\r\n\t<title></title>",
+        "busyTabId": "tab-2",
+        "hasImageFlag": 5,
+        "natUnique": [
+          "1270x1796"
+        ],
+        "natFirst": [
+          "1270x1796",
+          "1270x1796",
+          "1270x1796"
+        ],
+        "toastText": "已保存：C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\work\\edit-functional-preview-candidate2.docx（已备份原文件 .bak）",
+        "confirmOpen": false,
+        "confirmText": "保存会先在当前文件夹创建 .bak 备份，再用本地排版引擎重写 DOCX，最后原子替换原文件。正文、字体、表格、图片、页眉页脚等常见内容会保留，但宏、ActiveX、加密、复杂域等高级对象可能不受支持。如果文档含这类对象，请取消并用“另存为”保留原件。",
+        "printOpen": false
+      }
+    },
+    {
+      "name": "open-pdf5",
+      "elapsedMs": 2713,
+      "sync": {
+        "opening": 1,
+        "openingText": "pdf5.pdfPDF打开中…",
+        "loadingHidden": true,
+        "appInert": false,
+        "docName": "edit-functional-preview-candidate2.docx",
+        "loaded": 5,
+        "pages": 5,
+        "activeTabId": "tab-2"
+      },
+      "rec": {
+        "done": true,
+        "value": true,
+        "error": null,
+        "dt": 2619,
+        "sync": {
+          "opening": 1,
+          "openingText": "pdf5.pdfPDF打开中…",
+          "loadingHidden": true,
+          "appInert": false,
+          "docName": "edit-functional-preview-candidate2.docx",
+          "loaded": 5,
+          "pages": 5,
+          "activeTabId": "tab-2"
+        }
+      },
+      "snap": {
+        "t": 18922,
+        "docName": "pdf5.pdf",
+        "pageTotal": "5",
+        "docState": "本地 PDF · 只读 · 每趟单面提交",
+        "pages": 5,
+        "imgs": 5,
+        "loaded": 5,
+        "visible": 5,
+        "placeholders": 5,
+        "placeholdersShown": 0,
+        "opening": 0,
+        "progress": 0,
+        "loadingHidden": true,
+        "appInert": false,
+        "welcomeHidden": true,
+        "tabs": [
+          {
+            "id": "tab-1",
+            "name": "pdf24.pdf",
+            "kind": "pdf",
+            "dirty": false
+          },
+          {
+            "id": "tab-2",
+            "name": "edit-functional-preview-candidate2.docx",
+            "kind": "docx",
+            "dirty": false
+          },
+          {
+            "id": "tab-3",
+            "name": "pdf5.pdf",
+            "kind": "pdf",
+            "dirty": false
+          }
+        ],
+        "activeTabId": "tab-3",
+        "dirty": false,
+        "canUndo": false,
+        "canRedo": false,
+        "version": 9,
+        "editable": false,
+        "pageCount": 5,
+        "metaPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+        "selLen": 0,
+        "selHtmlLen": 0,
+        "selHead": "",
+        "selHtmlHead": "",
+        "busyTabId": null,
+        "hasImageFlag": 5,
+        "natUnique": [
+          "1654x2339"
+        ],
+        "natFirst": [
+          "1654x2339",
+          "1654x2339",
+          "1654x2339"
+        ],
+        "toastText": "已保存：C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\work\\edit-functional-preview-candidate2.docx（已备份原文件 .bak）已打开 pdf5.pdf（共 5 页）",
+        "confirmOpen": false,
+        "confirmText": "保存会先在当前文件夹创建 .bak 备份，再用本地排版引擎重写 DOCX，最后原子替换原文件。正文、字体、表格、图片、页眉页脚等常见内容会保留，但宏、ActiveX、加密、复杂域等高级对象可能不受支持。如果文档含这类对象，请取消并用“另存为”保留原件。",
+        "printOpen": false
+      }
+    },
+    {
+      "name": "print-dialog",
+      "dialog": {
+        "totals": "共 5 页 · 可全部打印或指定页码",
+        "allCount": "（共 5 页）",
+        "rangeAll": true,
+        "rangeCustom": false,
+        "duplex": false,
+        "copies": "1",
+        "printers": 3,
+        "printer": "HP LaserJet Professional P1106",
+        "confirmDisabled": false,
+        "dialogText": "打印\n\n共 5 页 · 可全部打印或指定页码\n\n×\n打印机\nHP LaserJet Professional P1106（系统默认）（脱机）\n导出为WPS PDF · 虚拟 PDF\nMicrosoft Print to PDF · 虚拟 PDF\n系统默认打印机（仅用于本次作业，不会修改系统默认） · 当前显示脱机，提交时会报错\n打印范围\n全部\n（共 5 页）\n \n选择页面 \n双面打印\n\n固定流程："
+      }
+    },
+    {
+      "name": "parsePageRange",
+      "rangeTests": {
+        "a": {
+          "ok": true,
+          "pages": [
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        "b": {
+          "ok": false,
+          "error": "页码必须从 1 开始。"
+        },
+        "c": {
+          "ok": false,
+          "error": "无法识别“abc”。请输入如 1-3,5,8-10 的页码。"
+        },
+        "d": {
+          "ok": false,
+          "error": "页码超出范围：本文档共 5 页。"
+        }
+      }
+    }
+  ],
+  "notes": [],
+  "electronVersion": "Chrome/142.0.7444.265",
+  "gitHead": "",
+  "gitStatus": "",
+  "files": {
+    "editDocx": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\work\\edit-functional-preview-candidate2.docx",
+    "origSha": "e03f49529d16ece1da5257960ea42fa2ad69a01a49ef401df35073f96a759f26",
+    "editShaBefore": "e03f49529d16ece1da5257960ea42fa2ad69a01a49ef401df35073f96a759f26"
+  },
+  "summary": {
+    "passed": 60,
+    "failed": 2,
+    "total": 62,
+    "fatalError": null
+  },
+  "initialFontCount": 158,
+  "savedDocx": {
+    "xmlLen": 70553,
+    "xmlLenBefore": 37517,
+    "bBefore": 27,
+    "bAfter": 303,
+    "textLen": 1696,
+    "t1status": 0,
+    "stderr": ""
+  },
+  "finalSnap": {
+    "t": 21335,
+    "docName": "edit-functional-preview-candidate2.docx",
+    "pageTotal": "5",
+    "docState": "本地 DOCX · 可编辑 · 每趟单面提交",
+    "pages": 5,
+    "imgs": 5,
+    "loaded": 5,
+    "visible": 5,
+    "placeholders": 5,
+    "placeholdersShown": 0,
+    "opening": 0,
+    "progress": 0,
+    "loadingHidden": true,
+    "appInert": false,
+    "welcomeHidden": true,
+    "tabs": [
+      {
+        "id": "tab-1",
+        "name": "pdf24.pdf",
+        "kind": "pdf",
+        "dirty": false
+      },
+      {
+        "id": "tab-2",
+        "name": "edit-functional-preview-candidate2.docx",
+        "kind": "docx",
+        "dirty": false
+      },
+      {
+        "id": "tab-3",
+        "name": "pdf5.pdf",
+        "kind": "pdf",
+        "dirty": false
+      }
+    ],
+    "activeTabId": "tab-2",
+    "dirty": false,
+    "canUndo": true,
+    "canRedo": false,
+    "version": 10,
+    "editable": true,
+    "pageCount": 5,
+    "metaPath": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\work\\edit-functional-preview-candidate2.docx",
+    "selLen": 1855,
+    "selHtmlLen": 41583,
+    "selHead": "\r\n\r\n\r\n\r\n纸  序\r\n本地文档阅读与双面打印\r\n双面打",
+    "selHtmlHead": "<!DOCTYPE html>\r\n<html>\r\n<head>\r\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\"/>\r\n\t<title></title>",
+    "busyTabId": null,
+    "hasImageFlag": 5,
+    "natUnique": [
+      "1270x1796"
+    ],
+    "natFirst": [
+      "1270x1796",
+      "1270x1796",
+      "1270x1796"
+    ],
+    "toastText": "已打开 pdf5.pdf（共 5 页）",
+    "confirmOpen": false,
+    "confirmText": "保存会先在当前文件夹创建 .bak 备份，再用本地排版引擎重写 DOCX，最后原子替换原文件。正文、字体、表格、图片、页眉页脚等常见内容会保留，但宏、ActiveX、加密、复杂域等高级对象可能不受支持。如果文档含这类对象，请取消并用“另存为”保留原件。",
+    "printOpen": false
+  },
+  "console": [],
+  "exceptions": [],
+  "logs": [],
+  "consoleCounts": {
+    "total": 0,
+    "errors": 0,
+    "exceptions": 0,
+    "logErrors": 0
+  },
+  "stdoutLogBytes": 102,
+  "stdoutLog": "\r\n\r\nDevTools listening on ws://127.0.0.1:53425/devtools/browser/63c5ded2-3fbe-45ef-8287-5f61de455746\r\n",
+  "finishedAt": "2027-01-01T14:56:37.750Z"
+}

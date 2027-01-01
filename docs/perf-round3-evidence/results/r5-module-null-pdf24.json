@@ -1,0 +1,385 @@
+{
+  "schema": "perf-preview-audit-fitz-fault-v1",
+  "label": "r5-module-null-pdf24",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate3-src",
+  "preload": null,
+  "waitMs": 30000,
+  "startedAt": "2027-01-01T15:10:59.747Z",
+  "scenarios": {
+    "partial-failure": {
+      "status": "ok",
+      "data": {
+        "openMs": 10794.5,
+        "openResult": true,
+        "openError": null,
+        "afterOpen": {
+          "snap": {
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "pdf24.pdf",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "kind": "pdf",
+                "dirty": false
+              }
+            ],
+            "version": 1,
+            "pageCount": 24,
+            "pageEls": 24,
+            "loaded": 0,
+            "natural": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "srcChars": 0,
+            "busy": "tab-1",
+            "refreshTimer": false,
+            "zoom": 100,
+            "zoomY": 100,
+            "canUndo": false,
+            "canRedo": false,
+            "dirty": false,
+            "missingFonts": 0
+          },
+          "dom": {
+            "pageDoms": 24,
+            "imgs": 24,
+            "loaded": 0,
+            "natural": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "placeholdersShown": 24,
+            "placeholderTexts": [
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…"
+            ],
+            "loadingHidden": true,
+            "docName": "pdf24.pdf"
+          },
+          "version": 1,
+          "activeTabId": "tab-1",
+          "metaPageCount": 24,
+          "metaEditable": false,
+          "metaRevision": 0,
+          "keysAllCurrent": false,
+          "pendingCount": 24,
+          "hasImageCount": 0,
+          "busy": "tab-1",
+          "refreshTimer": false
+        },
+        "waitedMs": 30199.3,
+        "final": {
+          "snap": {
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "pdf24.pdf",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "kind": "pdf",
+                "dirty": false
+              }
+            ],
+            "version": 1,
+            "pageCount": 24,
+            "pageEls": 24,
+            "loaded": 24,
+            "natural": [
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ]
+            ],
+            "srcChars": 12464816,
+            "busy": null,
+            "refreshTimer": false,
+            "zoom": 100,
+            "zoomY": 100,
+            "canUndo": false,
+            "canRedo": false,
+            "dirty": false,
+            "missingFonts": 0
+          },
+          "dom": {
+            "pageDoms": 24,
+            "imgs": 24,
+            "loaded": 24,
+            "natural": [
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ]
+            ],
+            "placeholdersShown": 0,
+            "placeholderTexts": [
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…"
+            ],
+            "loadingHidden": true,
+            "docName": "pdf24.pdf"
+          },
+          "version": 1,
+          "activeTabId": "tab-1",
+          "metaPageCount": 24,
+          "metaEditable": false,
+          "metaRevision": 0,
+          "keysAllCurrent": true,
+          "pendingCount": 0,
+          "hasImageCount": 24,
+          "busy": null,
+          "refreshTimer": false
+        },
+        "noDomChangeForMs": 19181.4,
+        "atEndStrict": true
+      },
+      "consoleErrors": [],
+      "stdio": {
+        "stdout": "\r\n",
+        "stderr": "\r\nDevTools listening on ws://127.0.0.1:63803/devtools/browser/0a1e24b6-33b4-4d2c-8e78-7e1b76558dc3\r\n"
+      }
+    }
+  },
+  "finishedAt": "2027-01-01T15:11:32.053Z"
+}

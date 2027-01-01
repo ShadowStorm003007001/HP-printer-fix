@@ -243,6 +243,10 @@ async function openPath(filePath) {
   candidate.onMetaUpdated = () => {
     if (session === candidate && win && !win.isDestroyed()) win.webContents.send('doc:meta-updated');
   };
+  // 逐页就绪：渲染器正在等待该页时立即醒来取图，不再靠固定间隔轮询。
+  candidate.onPageReady = (pageNumber) => {
+    if (win && !win.isDestroyed()) win.webContents.send('doc:page-ready', { tabId: candidate.id || null, page: pageNumber });
+  };
   // 后台初始化保持队列外（不阻塞当前文档），真正的切换/入列必须进入队列内串行提交。
   try { await candidate.init(); }
   catch (e) { try { await candidate.close(); } catch {} throw e; }
@@ -258,6 +262,7 @@ async function openPath(filePath) {
       }
       // 多文档：新文件成为新标签页，已打开文档（包括未保存的）保持不动。
       const tab = { id: 'tab-' + (++tabSeq), session: candidate, snap: makeSnapState(), needsReset: false };
+      candidate.id = tab.id;
       docs.push(tab);
       activateTabRecord(tab);
       committed = true;
@@ -275,6 +280,11 @@ async function switchDocTab(tabId) {
   if (!tab) throw new Error('找不到要切换的标签页。');
   if (tab.id === activeTabId) return stateReply({ selection: await getSelectionData() });
   activateTabRecord(tab);
+  // 延迟编辑器还在后台打开时 getSelection 会等 openDocument 完成（可达数秒），
+  // 不能让它拖住标签切换；切换后渲染器本来就会清空选区。
+  if (tab.session.isEditorOpening && tab.session.isEditorOpening()) {
+    return stateReply({ selection: { text: '', html: '' } });
+  }
   return stateReply({ selection: await getSelectionData() });
 }
 
@@ -719,7 +729,10 @@ ipcMain.handle('doc:close-tab', wrap(async (e, payload) => {
     if (!Number.isInteger(n) || n < 1 || n > session.pages.length) throw new Error('页码超出范围。');
     const pw = Math.max(200, Math.min(4096, Math.round(Number(pixelWidth) || 1200)));
     perfTrace('render-page enter', n, pw);
-    const buf = await session.renderPagePng(n, pw);
+    // 流式预览：该页还在后台预取时立即返回 pending，不 await、不堵住 IPC 队列；
+    // 渲染器会短暂让出后重试同一页，期间切 tab/滚动/输入照常被处理。
+    const buf = await session.renderPagePng(n, pw, { wait: false });
+    if (!buf) { perfTrace('render-page pending', n); return { pending: true }; }
     perfTrace('render-page done', n, buf.length);
     return { dataUrl: 'data:image/png;base64,' + buf.toString('base64'), width: pw };
   }, true, 0));

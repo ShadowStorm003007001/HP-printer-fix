@@ -1,0 +1,385 @@
+{
+  "schema": "perf-preview-audit-fitz-fault-v1",
+  "label": "fitz-partial-fail-baseline",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\baseline-src",
+  "preload": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\fitz-partial-fail-preload.cjs",
+  "waitMs": 15000,
+  "startedAt": "2027-01-01T14:28:08.663Z",
+  "scenarios": {
+    "partial-failure": {
+      "status": "ok",
+      "data": {
+        "openMs": 11625.7,
+        "openResult": true,
+        "openError": null,
+        "afterOpen": {
+          "snap": {
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "pdf24.pdf",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "kind": "pdf",
+                "dirty": false
+              }
+            ],
+            "version": 1,
+            "pageCount": 24,
+            "pageEls": 24,
+            "loaded": 24,
+            "natural": [
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ]
+            ],
+            "srcChars": 12464816,
+            "busy": null,
+            "refreshTimer": false,
+            "zoom": 100,
+            "zoomY": 100,
+            "canUndo": false,
+            "canRedo": false,
+            "dirty": false,
+            "missingFonts": 0
+          },
+          "dom": {
+            "pageDoms": 24,
+            "imgs": 24,
+            "loaded": 24,
+            "natural": [
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ]
+            ],
+            "placeholdersShown": 0,
+            "placeholderTexts": [
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…"
+            ],
+            "loadingHidden": true,
+            "docName": "pdf24.pdf"
+          },
+          "version": 1,
+          "activeTabId": "tab-1",
+          "metaPageCount": 24,
+          "metaEditable": false,
+          "metaRevision": 0,
+          "keysAllCurrent": true,
+          "pendingCount": 0,
+          "hasImageCount": 24,
+          "busy": null,
+          "refreshTimer": false
+        },
+        "waitedMs": 15000.8,
+        "final": {
+          "snap": {
+            "activeTabId": "tab-1",
+            "tabs": [
+              {
+                "id": "tab-1",
+                "name": "pdf24.pdf",
+                "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "kind": "pdf",
+                "dirty": false
+              }
+            ],
+            "version": 1,
+            "pageCount": 24,
+            "pageEls": 24,
+            "loaded": 24,
+            "natural": [
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ]
+            ],
+            "srcChars": 12464816,
+            "busy": null,
+            "refreshTimer": false,
+            "zoom": 100,
+            "zoomY": 100,
+            "canUndo": false,
+            "canRedo": false,
+            "dirty": false,
+            "missingFonts": 0
+          },
+          "dom": {
+            "pageDoms": 24,
+            "imgs": 24,
+            "loaded": 24,
+            "natural": [
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ],
+              [
+                1654,
+                2339
+              ]
+            ],
+            "placeholdersShown": 0,
+            "placeholderTexts": [
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…",
+              "正在载入页面…"
+            ],
+            "loadingHidden": true,
+            "docName": "pdf24.pdf"
+          },
+          "version": 1,
+          "activeTabId": "tab-1",
+          "metaPageCount": 24,
+          "metaEditable": false,
+          "metaRevision": 0,
+          "keysAllCurrent": true,
+          "pendingCount": 0,
+          "hasImageCount": 24,
+          "busy": null,
+          "refreshTimer": false
+        },
+        "noDomChangeForMs": 3364.3,
+        "atEndStrict": true
+      },
+      "consoleErrors": [],
+      "stdio": {
+        "stdout": "\r\n",
+        "stderr": "\r\nDevTools listening on ws://127.0.0.1:49806/devtools/browser/e589d545-2201-40d7-bff5-012ad616112c\r\n[HP printer fix] PDF 加速渲染失败，回退内置转换器： Error: AUDIT_FAULT_INJECTED_FITZ_PAGE2PLUS\n    at client.render (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\fitz-partial-fail-preload.cjs:15:59)\n    at DocSession.initPdfFast (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\baseline-src\\src\\lib\\doc-service.js:383:32)\n    at async DocSession.initPdf (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\baseline-src\\src\\lib\\doc-service.js:361:9)\n    at async DocSession.init (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\baseline-src\\src\\lib\\doc-service.js:147:35)\n    at async openPath (C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\baseline-src\\src\\main.js:247:9)\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\baseline-src\\src\\main.js:705:19\n    at async C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\baseline-src\\src\\main.js:89:80\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:112762)\n"
+      }
+    }
+  },
+  "finishedAt": "2027-01-01T14:28:26.025Z"
+}

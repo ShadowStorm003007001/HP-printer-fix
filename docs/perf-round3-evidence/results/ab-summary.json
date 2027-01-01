@@ -1,0 +1,168 @@
+{
+  "schema": "perf-preview-audit-ab-v1",
+  "createdAt": "2027-01-01T14:49:58.902Z",
+  "scenarios": {
+    "open-docx5": {
+      "base": {
+        "openResolvedMs": [
+          2294.5,
+          2469.6,
+          2253.2
+        ],
+        "firstVisibleDomMs": [
+          2270.5,
+          2450.9,
+          2230.1
+        ],
+        "allLoadedMs": [
+          2294.1,
+          2469.3,
+          2252.6
+        ]
+      },
+      "cand": {
+        "openResolvedMs": [
+          2047,
+          2246.6,
+          1963
+        ],
+        "firstVisibleDomMs": [
+          2174.3,
+          2374.8,
+          2077.1
+        ],
+        "allLoadedMs": [
+          2317.7,
+          2527.2,
+          2220.3
+        ]
+      },
+      "openResolvedMs": {
+        "baseMedian": 2294.5,
+        "candMedian": 2047,
+        "speedup": 1.121,
+        "deltaPct": -10.8
+      },
+      "firstVisibleDomMs": {
+        "baseMedian": 2270.5,
+        "candMedian": 2174.3,
+        "speedup": 1.044,
+        "deltaPct": -4.2
+      },
+      "allLoadedMs": {
+        "baseMedian": 2294.1,
+        "candMedian": 2317.7,
+        "speedup": 0.99,
+        "deltaPct": 1
+      }
+    },
+    "open-pdf24": {
+      "base": {
+        "openResolvedMs": [
+          1173.8,
+          1291.3,
+          1223.5
+        ],
+        "firstVisibleDomMs": [
+          831.6,
+          926.8,
+          866
+        ],
+        "allLoadedMs": [
+          1172.6,
+          1290.1,
+          1222.9
+        ]
+      },
+      "cand": {
+        "openResolvedMs": [
+          95,
+          117.2,
+          156.1
+        ],
+        "firstVisibleDomMs": [
+          112.5,
+          142.3,
+          178.2
+        ],
+        "allLoadedMs": [
+          1951.8,
+          1329.4,
+          1709.2
+        ]
+      },
+      "openResolvedMs": {
+        "baseMedian": 1223.5,
+        "candMedian": 117.2,
+        "speedup": 10.439,
+        "deltaPct": -90.4
+      },
+      "firstVisibleDomMs": {
+        "baseMedian": 866,
+        "candMedian": 142.3,
+        "speedup": 6.086,
+        "deltaPct": -83.6
+      },
+      "allLoadedMs": {
+        "baseMedian": 1222.9,
+        "candMedian": 1709.2,
+        "speedup": 0.715,
+        "deltaPct": 39.8
+      }
+    },
+    "open-pdf5": {
+      "base": {
+        "openResolvedMs": [
+          215.5,
+          217,
+          236.4
+        ],
+        "firstVisibleDomMs": [
+          169.1,
+          159,
+          173.5
+        ],
+        "allLoadedMs": [
+          215.1,
+          216.5,
+          235.6
+        ]
+      },
+      "cand": {
+        "openResolvedMs": [
+          95.8,
+          83.4,
+          91
+        ],
+        "firstVisibleDomMs": [
+          111.5,
+          100.1,
+          119.6
+        ],
+        "allLoadedMs": [
+          307.2,
+          269.7,
+          308.7
+        ]
+      },
+      "openResolvedMs": {
+        "baseMedian": 217,
+        "candMedian": 91,
+        "speedup": 2.385,
+        "deltaPct": -58.1
+      },
+      "firstVisibleDomMs": {
+        "baseMedian": 169.1,
+        "candMedian": 111.5,
+        "speedup": 1.517,
+        "deltaPct": -34.1
+      },
+      "allLoadedMs": {
+        "baseMedian": 216.5,
+        "candMedian": 307.2,
+        "speedup": 0.705,
+        "deltaPct": 41.9
+      }
+    }
+  }
+}

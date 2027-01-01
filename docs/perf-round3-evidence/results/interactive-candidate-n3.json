@@ -1,0 +1,4602 @@
+{
+  "schema": "perf-preview-audit-interactive-v1",
+  "label": "ic-candidate-n3",
+  "root": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\candidate-src",
+  "startedAt": "2027-01-01T14:33:52.779Z",
+  "scenarios": {
+    "tab": {
+      "runs": [
+        {
+          "rep": 1,
+          "status": "ok",
+          "data": {
+            "timeline": [],
+            "oldTab": "tab-1",
+            "windowTriggered": true,
+            "openResolvedAt": 110.2,
+            "openResult": true,
+            "newTab": "tab-2",
+            "triggerAt": 123.2,
+            "atTrigger": {
+              "snap": {
+                "activeTabId": "tab-2",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 2,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-2",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 2,
+              "activeTabId": "tab-2",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-2",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "oldListAtTrigger": [
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 0,
+                "key": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingKey": null,
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": true
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 1,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 2,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 3,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 4,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 5,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 6,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 7,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 8,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 9,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 10,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 11,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 12,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 13,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 14,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 15,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 16,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 17,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 18,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 19,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 20,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 21,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 22,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 23,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              }
+            ],
+            "oldListAtTriggerLen": 24,
+            "switchActiveMs": 4.3,
+            "activeAfterSwitch": "tab-1",
+            "afterSwitchImmediate": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 3,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 0,
+                "natural": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 0,
+                "busy": "tab-2",
+                "refreshTimer": true,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 3,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 0,
+              "hasImageCount": 0,
+              "busy": "tab-2",
+              "refreshTimer": true,
+              "dom": {
+                "docName": "pdf5.pdf",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 0,
+                "visibleImgs": 0,
+                "placeholders": 5,
+                "placeholdersShown": 5,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "oldTabSettledMs": 100,
+            "afterOldSettled": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 3,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 2252682,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 3,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf5.pdf",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "visibleImgs": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "oldListAfterOldSettled": 1,
+            "oldListAfterWait": 1,
+            "oldListWaitMs": 8006.6,
+            "afterOldWait": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 3,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 2252682,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 3,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf5.pdf",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "visibleImgs": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "switchBackActiveMs": 12.6,
+            "afterSwitchBackImmediate": {
+              "snap": {
+                "activeTabId": "tab-2",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 4,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 0,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": null,
+                "refreshTimer": true,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 4,
+              "activeTabId": "tab-2",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 1,
+              "hasImageCount": 0,
+              "busy": null,
+              "refreshTimer": true,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 0,
+                "placeholders": 24,
+                "placeholdersShown": 24,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "switchBackSettledMs": 399.6,
+            "afterSwitchBackSettled": {
+              "snap": {
+                "activeTabId": "tab-2",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 4,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 4,
+              "activeTabId": "tab-2",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "afterStable600": {
+              "snap": {
+                "activeTabId": "tab-2",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 4,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 4,
+              "activeTabId": "tab-2",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "elapsed": 9722.9
+          },
+          "consoleErrors": []
+        },
+        {
+          "rep": 2,
+          "status": "ok",
+          "data": {
+            "timeline": [],
+            "oldTab": "tab-1",
+            "windowTriggered": true,
+            "openResolvedAt": 158,
+            "openResult": true,
+            "newTab": "tab-2",
+            "triggerAt": 176.4,
+            "atTrigger": {
+              "snap": {
+                "activeTabId": "tab-2",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 2,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-2",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 2,
+              "activeTabId": "tab-2",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-2",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "oldListAtTrigger": [
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 0,
+                "key": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingKey": null,
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": true
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 1,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 2,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 3,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 4,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 5,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 6,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 7,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 8,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 9,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 10,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 11,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 12,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 13,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 14,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 15,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 16,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 17,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 18,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 19,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 20,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 21,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 22,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 23,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              }
+            ],
+            "oldListAtTriggerLen": 24,
+            "switchActiveMs": 10,
+            "activeAfterSwitch": "tab-1",
+            "afterSwitchImmediate": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 3,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 0,
+                "natural": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 0,
+                "busy": "tab-2",
+                "refreshTimer": true,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 3,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 0,
+              "hasImageCount": 0,
+              "busy": "tab-2",
+              "refreshTimer": true,
+              "dom": {
+                "docName": "pdf5.pdf",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 0,
+                "visibleImgs": 0,
+                "placeholders": 5,
+                "placeholdersShown": 5,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "oldTabSettledMs": 118,
+            "afterOldSettled": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 3,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 2252682,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 3,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf5.pdf",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "visibleImgs": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "oldListAfterOldSettled": 1,
+            "oldListAfterWait": 1,
+            "oldListWaitMs": 8010,
+            "afterOldWait": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 3,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 2252682,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 3,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf5.pdf",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "visibleImgs": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "switchBackActiveMs": 19.8,
+            "afterSwitchBackImmediate": {
+              "snap": {
+                "activeTabId": "tab-2",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 4,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 0,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": null,
+                "refreshTimer": true,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 4,
+              "activeTabId": "tab-2",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 1,
+              "hasImageCount": 0,
+              "busy": null,
+              "refreshTimer": true,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 0,
+                "placeholders": 24,
+                "placeholdersShown": 24,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "switchBackSettledMs": 573.5,
+            "afterSwitchBackSettled": {
+              "snap": {
+                "activeTabId": "tab-2",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 4,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 4,
+              "activeTabId": "tab-2",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "afterStable600": {
+              "snap": {
+                "activeTabId": "tab-2",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 4,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 4,
+              "activeTabId": "tab-2",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "elapsed": 10370.8
+          },
+          "consoleErrors": []
+        },
+        {
+          "rep": 3,
+          "status": "ok",
+          "data": {
+            "timeline": [],
+            "oldTab": "tab-1",
+            "windowTriggered": true,
+            "openResolvedAt": 120.7,
+            "openResult": true,
+            "newTab": "tab-2",
+            "triggerAt": 140.4,
+            "atTrigger": {
+              "snap": {
+                "activeTabId": "tab-2",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 2,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-2",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 2,
+              "activeTabId": "tab-2",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-2",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "oldListAtTrigger": [
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 0,
+                "key": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingKey": null,
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": true
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 1,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 2,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 3,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 4,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 5,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 6,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 7,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 8,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 9,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 10,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 11,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 12,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 13,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 14,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 15,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 16,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 17,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 18,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 19,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 20,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 21,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 22,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              },
+              {
+                "el": {},
+                "img": {},
+                "ph": {},
+                "label": {},
+                "index": 23,
+                "key": null,
+                "pendingKey": "2:1270:C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                "pendingPromise": null,
+                "requestId": 2,
+                "hasImage": false
+              }
+            ],
+            "oldListAtTriggerLen": 24,
+            "switchActiveMs": 8,
+            "activeAfterSwitch": "tab-1",
+            "afterSwitchImmediate": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 3,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 0,
+                "natural": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 0,
+                "busy": "tab-2",
+                "refreshTimer": true,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 3,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 0,
+              "hasImageCount": 0,
+              "busy": "tab-2",
+              "refreshTimer": true,
+              "dom": {
+                "docName": "pdf5.pdf",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 0,
+                "visibleImgs": 0,
+                "placeholders": 5,
+                "placeholdersShown": 5,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "oldTabSettledMs": 112.6,
+            "afterOldSettled": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 3,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 2252682,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 3,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf5.pdf",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "visibleImgs": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "oldListAfterOldSettled": 1,
+            "oldListAfterWait": 1,
+            "oldListWaitMs": 8002.2,
+            "afterOldWait": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 3,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 2252682,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 3,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf5.pdf",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "visibleImgs": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "switchBackActiveMs": 18.7,
+            "afterSwitchBackImmediate": {
+              "snap": {
+                "activeTabId": "tab-2",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 4,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 0,
+                "natural": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 0,
+                "busy": null,
+                "refreshTimer": true,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 4,
+              "activeTabId": "tab-2",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 1,
+              "hasImageCount": 0,
+              "busy": null,
+              "refreshTimer": true,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 0,
+                "visibleImgs": 0,
+                "placeholders": 24,
+                "placeholdersShown": 24,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "switchBackSettledMs": 583,
+            "afterSwitchBackSettled": {
+              "snap": {
+                "activeTabId": "tab-2",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 4,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 4,
+              "activeTabId": "tab-2",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "afterStable600": {
+              "snap": {
+                "activeTabId": "tab-2",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf5.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf5.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  },
+                  {
+                    "id": "tab-2",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 4,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 4,
+              "activeTabId": "tab-2",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf5.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                },
+                {
+                  "id": "tab-2",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "elapsed": 10592.8
+          },
+          "consoleErrors": []
+        }
+      ],
+      "errors": []
+    },
+    "scroll": {
+      "runs": [
+        {
+          "rep": 1,
+          "status": "ok",
+          "data": {
+            "timeline": [],
+            "firstVisibleAt": 124,
+            "beforeScroll": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "windowTriggered": true,
+            "goPageCallMs": 0.8,
+            "scrollTopBefore": 0,
+            "scrollTopAfterCall": 21854.666015625,
+            "pageInputAfterCall": "20",
+            "nextRafMs": 1.4,
+            "afterRaf": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "targetLoadedAt": 1191.6,
+            "openResult": true,
+            "openResolvedAt": 1191.7,
+            "afterOpen": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 20,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 12556688,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 4,
+              "hasImageCount": 20,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 20,
+                "visibleImgs": 20,
+                "placeholders": 24,
+                "placeholdersShown": 4,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "allLoadedAt": null,
+            "afterStrictAt": 1325.5,
+            "afterStrict": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "afterStable600": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "scrollAfter": 21854.666015625,
+            "currentPageAfter": 20,
+            "elapsed": 2132.7
+          },
+          "consoleErrors": []
+        },
+        {
+          "rep": 2,
+          "status": "ok",
+          "data": {
+            "timeline": [],
+            "firstVisibleAt": 111,
+            "beforeScroll": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "windowTriggered": true,
+            "goPageCallMs": 0.8,
+            "scrollTopBefore": 0,
+            "scrollTopAfterCall": 21854.666015625,
+            "pageInputAfterCall": "20",
+            "nextRafMs": 2.2,
+            "afterRaf": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "targetLoadedAt": 1081.8,
+            "openResult": true,
+            "openResolvedAt": 1081.9,
+            "afterOpen": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 20,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 12556688,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 4,
+              "hasImageCount": 20,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 20,
+                "visibleImgs": 20,
+                "placeholders": 24,
+                "placeholdersShown": 4,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "allLoadedAt": null,
+            "afterStrictAt": 1196.9,
+            "afterStrict": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "afterStable600": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "scrollAfter": 21854.666015625,
+            "currentPageAfter": 20,
+            "elapsed": 1973.7
+          },
+          "consoleErrors": []
+        },
+        {
+          "rep": 3,
+          "status": "ok",
+          "data": {
+            "timeline": [],
+            "firstVisibleAt": 111.9,
+            "beforeScroll": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "windowTriggered": true,
+            "goPageCallMs": 0.9,
+            "scrollTopBefore": 0,
+            "scrollTopAfterCall": 21854.666015625,
+            "pageInputAfterCall": "20",
+            "nextRafMs": 2.7,
+            "afterRaf": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 1,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 337262,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 23,
+              "hasImageCount": 1,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 1,
+                "visibleImgs": 1,
+                "placeholders": 24,
+                "placeholdersShown": 23,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "targetLoadedAt": 1410,
+            "openResult": true,
+            "openResolvedAt": 1410.1,
+            "afterOpen": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 20,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 12556688,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 4,
+              "hasImageCount": 20,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 20,
+                "visibleImgs": 20,
+                "placeholders": 24,
+                "placeholdersShown": 4,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "allLoadedAt": null,
+            "afterStrictAt": 1547.1,
+            "afterStrict": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "afterStable600": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "pdf24.pdf",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\pdf24.pdf",
+                    "kind": "pdf",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 24,
+                "pageEls": 24,
+                "loaded": 24,
+                "natural": [
+                  [
+                    1654,
+                    2339
+                  ],
+                  [
+                    1654,
+                    2339
+                  ]
+                ],
+                "srcChars": 15326776,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "pdf24.pdf",
+                  "kind": "pdf",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 24,
+              "metaRevision": 0,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 24,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "pdf24.pdf",
+                "pageDoms": 24,
+                "imgDoms": 24,
+                "loaded": 24,
+                "visibleImgs": 24,
+                "placeholders": 24,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "scrollAfter": 21854.666015625,
+            "currentPageAfter": 20,
+            "elapsed": 2361.7
+          },
+          "consoleErrors": []
+        }
+      ],
+      "errors": []
+    },
+    "input": {
+      "runs": [
+        {
+          "rep": 1,
+          "status": "ok",
+          "data": {
+            "timeline": [],
+            "openResult": true,
+            "openResolvedAt": 2356.7,
+            "atOpen": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 0,
+                "natural": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 0,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "kind": "docx",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 5,
+              "hasImageCount": 0,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 0,
+                "visibleImgs": 0,
+                "placeholders": 5,
+                "placeholdersShown": 5,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "loadedAtOpen": 0,
+            "wasAllLoadedAtOpen": false,
+            "firstVisibleAtWhenChecked": null,
+            "allLoadedAtWhenChecked": null,
+            "windowTriggered": true,
+            "acked": true,
+            "ackMs": 1924.9,
+            "ackAt": 4282.3,
+            "afterAck": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": true
+                  }
+                ],
+                "version": 2,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 0,
+                "natural": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 0,
+                "busy": null,
+                "refreshTimer": true,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": true,
+                "canRedo": false,
+                "dirty": true,
+                "missingFonts": 1
+              },
+              "version": 2,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "kind": "docx",
+                  "dirty": true
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 2,
+              "keysAllCurrent": false,
+              "pendingCount": 0,
+              "hasImageCount": 0,
+              "busy": null,
+              "refreshTimer": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 0,
+                "visibleImgs": 0,
+                "placeholders": 5,
+                "placeholdersShown": 5,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "dirtyAfterAck": true,
+            "canUndoAfterAck": true,
+            "versionAfterAck": 2,
+            "settledAt": 7450.7,
+            "afterSettled": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": true
+                  }
+                ],
+                "version": 2,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1630054,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": true,
+                "canRedo": false,
+                "dirty": true,
+                "missingFonts": 1
+              },
+              "version": 2,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "kind": "docx",
+                  "dirty": true
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 2,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "visibleImgs": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "allLoadedAt": 7450.6,
+            "firstVisibleAt": 7286.5,
+            "ackBeforeAllLoaded": true,
+            "afterStable600": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": true
+                  }
+                ],
+                "version": 2,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1630054,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": true,
+                "canRedo": false,
+                "dirty": true,
+                "missingFonts": 1
+              },
+              "version": 2,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "kind": "docx",
+                  "dirty": true
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 2,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "visibleImgs": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "elapsed": 8070.8
+          },
+          "consoleErrors": []
+        },
+        {
+          "rep": 2,
+          "status": "ok",
+          "data": {
+            "timeline": [],
+            "openResult": true,
+            "openResolvedAt": 1999.6,
+            "atOpen": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 0,
+                "natural": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 0,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "kind": "docx",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 5,
+              "hasImageCount": 0,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 0,
+                "visibleImgs": 0,
+                "placeholders": 5,
+                "placeholdersShown": 5,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "loadedAtOpen": 0,
+            "wasAllLoadedAtOpen": false,
+            "firstVisibleAtWhenChecked": null,
+            "allLoadedAtWhenChecked": null,
+            "windowTriggered": true,
+            "acked": true,
+            "ackMs": 2021.4,
+            "ackAt": 4022,
+            "afterAck": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": true
+                  }
+                ],
+                "version": 2,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 0,
+                "natural": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 0,
+                "busy": null,
+                "refreshTimer": true,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": true,
+                "canRedo": false,
+                "dirty": true,
+                "missingFonts": 1
+              },
+              "version": 2,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "kind": "docx",
+                  "dirty": true
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 2,
+              "keysAllCurrent": false,
+              "pendingCount": 0,
+              "hasImageCount": 0,
+              "busy": null,
+              "refreshTimer": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 0,
+                "visibleImgs": 0,
+                "placeholders": 5,
+                "placeholdersShown": 5,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "dirtyAfterAck": true,
+            "canUndoAfterAck": true,
+            "versionAfterAck": 2,
+            "settledAt": 7256.5,
+            "afterSettled": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": true
+                  }
+                ],
+                "version": 2,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1630054,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": true,
+                "canRedo": false,
+                "dirty": true,
+                "missingFonts": 1
+              },
+              "version": 2,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "kind": "docx",
+                  "dirty": true
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 2,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "visibleImgs": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "allLoadedAt": null,
+            "firstVisibleAt": 7084.2,
+            "ackBeforeAllLoaded": null,
+            "afterStable600": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": true
+                  }
+                ],
+                "version": 2,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1630054,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": true,
+                "canRedo": false,
+                "dirty": true,
+                "missingFonts": 1
+              },
+              "version": 2,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "kind": "docx",
+                  "dirty": true
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 2,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "visibleImgs": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "elapsed": 7879.7
+          },
+          "consoleErrors": []
+        },
+        {
+          "rep": 3,
+          "status": "ok",
+          "data": {
+            "timeline": [],
+            "openResult": true,
+            "openResolvedAt": 2192.8,
+            "atOpen": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": false
+                  }
+                ],
+                "version": 1,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 0,
+                "natural": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 0,
+                "busy": "tab-1",
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": false,
+                "canRedo": false,
+                "dirty": false,
+                "missingFonts": 0
+              },
+              "version": 1,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "kind": "docx",
+                  "dirty": false
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 0,
+              "keysAllCurrent": false,
+              "pendingCount": 5,
+              "hasImageCount": 0,
+              "busy": "tab-1",
+              "refreshTimer": false,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 0,
+                "visibleImgs": 0,
+                "placeholders": 5,
+                "placeholdersShown": 5,
+                "opening": 0,
+                "progress": 1,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "loadedAtOpen": 0,
+            "wasAllLoadedAtOpen": false,
+            "firstVisibleAtWhenChecked": null,
+            "allLoadedAtWhenChecked": null,
+            "windowTriggered": true,
+            "acked": true,
+            "ackMs": 1948,
+            "ackAt": 4141.9,
+            "afterAck": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": true
+                  }
+                ],
+                "version": 2,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 0,
+                "natural": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "srcChars": 0,
+                "busy": null,
+                "refreshTimer": true,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": true,
+                "canRedo": false,
+                "dirty": true,
+                "missingFonts": 1
+              },
+              "version": 2,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "kind": "docx",
+                  "dirty": true
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 2,
+              "keysAllCurrent": false,
+              "pendingCount": 0,
+              "hasImageCount": 0,
+              "busy": null,
+              "refreshTimer": true,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 0,
+                "visibleImgs": 0,
+                "placeholders": 5,
+                "placeholdersShown": 5,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "dirtyAfterAck": true,
+            "canUndoAfterAck": true,
+            "versionAfterAck": 2,
+            "settledAt": 7159.2,
+            "afterSettled": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": true
+                  }
+                ],
+                "version": 2,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1630054,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": true,
+                "canRedo": false,
+                "dirty": true,
+                "missingFonts": 1
+              },
+              "version": 2,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "kind": "docx",
+                  "dirty": true
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 2,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "visibleImgs": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "allLoadedAt": 7158.9,
+            "firstVisibleAt": 6977.1,
+            "ackBeforeAllLoaded": true,
+            "afterStable600": {
+              "snap": {
+                "activeTabId": "tab-1",
+                "tabs": [
+                  {
+                    "id": "tab-1",
+                    "name": "docx5.docx",
+                    "path": "C:\\Users\\Shadow\\Documents\\deepseek-harness\\default-workspace\\perf-preview-audit\\inputs\\docx5.docx",
+                    "kind": "docx",
+                    "dirty": true
+                  }
+                ],
+                "version": 2,
+                "pageCount": 5,
+                "pageEls": 5,
+                "loaded": 5,
+                "natural": [
+                  [
+                    1270,
+                    1796
+                  ],
+                  [
+                    1270,
+                    1796
+                  ]
+                ],
+                "srcChars": 1630054,
+                "busy": null,
+                "refreshTimer": false,
+                "zoom": 100,
+                "zoomY": 100,
+                "canUndo": true,
+                "canRedo": false,
+                "dirty": true,
+                "missingFonts": 1
+              },
+              "version": 2,
+              "activeTabId": "tab-1",
+              "tabs": [
+                {
+                  "id": "tab-1",
+                  "name": "docx5.docx",
+                  "kind": "docx",
+                  "dirty": true
+                }
+              ],
+              "metaPageCount": 5,
+              "metaRevision": 2,
+              "keysAllCurrent": true,
+              "pendingCount": 0,
+              "hasImageCount": 5,
+              "busy": null,
+              "refreshTimer": false,
+              "dom": {
+                "docName": "docx5.docx",
+                "pageDoms": 5,
+                "imgDoms": 5,
+                "loaded": 5,
+                "visibleImgs": 5,
+                "placeholders": 5,
+                "placeholdersShown": 0,
+                "opening": 0,
+                "progress": 0,
+                "loadingHidden": true,
+                "visibility": "visible"
+              }
+            },
+            "elapsed": 7779
+          },
+          "consoleErrors": []
+        }
+      ],
+      "errors": []
+    }
+  },
+  "finishedAt": "2027-01-01T14:35:17.964Z"
+}
