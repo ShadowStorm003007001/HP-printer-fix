@@ -107,6 +107,12 @@ class DocSession {
     this.docxPdfRevision = null;
     this.docxPngDir = null;
     this.docxPrefetch = null;    // 批量预热全页位图的 Promise（默认缩放）
+    this.onMetaUpdated = null;   // 延迟编辑器就绪后元数据（missingFonts 等）变化的通知钩子（主进程推 state）
+  }
+
+  notifyMetaUpdated() {
+    try { if (typeof this.onMetaUpdated === 'function') this.onMetaUpdated(); }
+    catch (e) { console.error('[HP printer fix] 推送文档元数据通知失败：', e && e.message ? e.message : e); }
   }
 
   cacheScreenPage(key, buf) {
@@ -265,6 +271,8 @@ class DocSession {
           });
           if (ed.revision !== this.docxPdfRevision) await this.dropDocxPdf();
           trace('deferred editor ready rev=' + ed.revision + ' pages=' + rects.length);
+          // missingFonts 只有编辑器打开后才知道：推给渲染器刷新字体提示条（不递增 docVersion，不重载页面）。
+          this.notifyMetaUpdated();
         } else {
           console.error('[HP printer fix] 延迟编辑器页数与 PDF 不一致，回退编辑器位图：', rects.length, this.pages.length);
           await this.dropDocxPdf();

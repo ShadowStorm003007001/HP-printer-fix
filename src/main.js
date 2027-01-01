@@ -62,16 +62,31 @@ let snap = makeSnapState();
 const MAX_UNDO = 40;
 const TYPE_COALESCE_MS = 700;
 
-let jobs = Promise.resolve();
-function enqueue(fn) {
-  const run = jobs.then(fn, fn);
-  jobs = run.catch(() => {});
-  return run;
+// 交互操作（编辑、撤销/重做、切换标签…）优先于后台页面位图渲染。
+// doc:render-page 用低优先级（0）入队：用户一旦发起撤销/重做等操作，它会先于尚未开始的
+// 旧页面渲染执行；旧 epoch 的渲染请求之后因 docVersion 不符被立即判为 stale，不再空耗数秒。
+const jobQueue = [];
+let jobRunning = false;
+function enqueue(fn, priority = 1) {
+  return new Promise((resolve, reject) => {
+    jobQueue.push({ fn, resolve, reject, priority });
+    pumpJobs();
+  });
 }
-function wrap(fn, useQueue = true) {
+function pumpJobs() {
+  if (jobRunning || !jobQueue.length) return;
+  let best = 0;
+  for (let i = 1; i < jobQueue.length; i++) {
+    if (jobQueue[i].priority > jobQueue[best].priority) best = i; // 同优先级保持 FIFO
+  }
+  const job = jobQueue.splice(best, 1)[0];
+  jobRunning = true;
+  Promise.resolve().then(job.fn).then(job.resolve, job.reject).finally(() => { jobRunning = false; pumpJobs(); });
+}
+function wrap(fn, useQueue = true, priority = 1) {
   return async (event, ...args) => {
     try {
-      const r = useQueue ? await enqueue(() => fn(event, ...args)) : await fn(event, ...args);
+      const r = useQueue ? await enqueue(() => fn(event, ...args), priority) : await fn(event, ...args);
       if (r && typeof r === 'object' && !Array.isArray(r)) return Object.assign({ ok: true }, r);
       return { ok: true, value: r === undefined ? null : r };
     } catch (e) {
@@ -217,6 +232,10 @@ async function openPath(filePath) {
     return stateReply({ reused: true });
   }
   const candidate = new DocSession(p, ext === '.docx' ? 'docx' : 'pdf');
+  // 延迟打开编辑器就绪后 missingFonts 才确定：若它仍是当前文档，推一条通知让渲染器刷新 state。
+  candidate.onMetaUpdated = () => {
+    if (session === candidate && win && !win.isDestroyed()) win.webContents.send('doc:meta-updated');
+  };
   await candidate.init();
   // 后台打开期间用户可能已开始打印；此时不要让新文档顶掉当前打印文档。
   if (printInProgress) {
@@ -658,8 +677,11 @@ ipcMain.handle('doc:close-tab', wrap(async (e, payload) => {
   const o = (payload && typeof payload === 'object') ? payload : { tabId: payload };
   return closeDocTab(String(o.tabId || ''), !!o.force);
 }));
-  ipcMain.handle('doc:render-page', wrap(async (e, page, pixelWidth) => {
+  ipcMain.handle('doc:render-page', wrap(async (e, page, pixelWidth, stateVersion) => {
     if (!session) throw new Error('当前没有文档。');
+    // 渲染器带上的 state epoch：排队期间若已发生 undo/redo/切换标签（docVersion 递增），
+    // 这个旧请求的位图必然被渲染器丢弃，直接返回 stale，别浪费几秒渲染。
+    if (stateVersion !== undefined && Number(stateVersion) !== docVersion) return { stale: true };
     const n = Number(page);
     if (!Number.isInteger(n) || n < 1 || n > session.pages.length) throw new Error('页码超出范围。');
     const pw = Math.max(200, Math.min(4096, Math.round(Number(pixelWidth) || 1200)));
@@ -667,7 +689,7 @@ ipcMain.handle('doc:close-tab', wrap(async (e, payload) => {
     const buf = await session.renderPagePng(n, pw);
     perfTrace('render-page done', n, buf.length);
     return { dataUrl: 'data:image/png;base64,' + buf.toString('base64'), width: pw };
-  }));
+  }, true, 0));
   ipcMain.handle('doc:mouse', wrap((e, payload) => handleMouse(payload)));
   ipcMain.handle('doc:key', wrap((e, payload) => handleKey(payload)));
   ipcMain.handle('doc:type-text', wrap((e, payload) => typeText(payload)));
