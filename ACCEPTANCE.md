@@ -289,3 +289,12 @@
 - **认证**：使用 Git Credential Manager（系统 credential.helper=manager）的浏览器 OAuth，Edge 中已登录 GitHub 账号 ShadowStorm003007001。授权页经用户保存的 GitHub 密码自动填充并确认（未读取或输出密码明文），GCM 显示 Authentication Succeeded。首次 push 在 OAuth 后卡住已取消重试；第二次 OAuth（浏览器已记住授权）后 push 完成：`main -> origin/main`、`branch main set up to track origin/main`。
 - **开源文件**：新增 MIT LICENSE（Copyright 2027 ShadowStorm003007001）、THIRD_PARTY_NOTICES.md、.gitignore；README 顶部加仓库与许可证链接，package.json 加 repository/homepage 字段。D 盘文件夹同时也是 git 工作区，已设置 local user.name=ShadowStorm003007001 / user.email=874590351@qq.com。
 - **证据**：`docs/screenshots/51-github-public-repo-after-push.png`（GitHub 仓库首页：分支 main、1 Branch、1 Commit、文件与目录、Public、MIT license、README）。
+
+
+## 23. 单实例：外部打开新文档 → 追加为现有窗口的新标签（2027-01-01 11:45）
+
+- 用户要求：打开新文档时，自动跟在应用内上方任务栏的前一个文档后，不再新开一个应用。
+- 实现：`src/main.js` 在 `app.setPath(userData)` 之后调用 `app.requestSingleInstanceLock()`。未拿到锁的进程直接 `app.quit()`（不运行 whenReady/createWindow）；首实例监听 `second-instance`，用 `findFileArg(argv, workingDirectory)` 解析相对/绝对 .docx/.pdf 路径，恢复并聚焦现有窗口，再向渲染器发送 `app:open-external`。渲染器原有监听调用 `requestOpenPaths → openDocument` 的既有新标签路径：`docs.push(...)`，所以新文档排在当前所有标签之后并设为活动标签（不是复用旧窗口单文档，也不是新开窗口）。
+- 实测（生产 `src/main.js`，`--no-sandbox --remote-debugging-port=9222`，主进程 pid 2944）：先在已有窗口打开 5 页 DOCX → tab1；用第二个 Electron 进程带 5 页 PDF 路径启动 → 次进程 `WaitForExit=True, exitcode=0`，只有一个主窗口（pid 2944 且变前台），`appState.tabs=[纸序双面打印验收样张.docx, 纸序双面打印验收样张.pdf]`、active=tab-2、pageCount=5。再用第二进程带 `.tmp-test\新文档.docx` → tabs 依次为 `[纸序双面打印验收样张.docx, 纸序双面打印验收样张.pdf, 新文档.docx]`、active=tab-3、pageCount=5，仍只有一个窗口/同一组 Electron 进程。
+- 证据：`docs/screenshots/52-single-instance-new-document-new-tab.png`（2 标签）、`53-single-instance-three-tabs-appended.png`（3 标签）。
+- 说明：旧版本曾因本机 `app.getPath(userData)` 崩溃而临时移除单实例锁；把 userData 设到自定义目录后，`requestSingleInstanceLock()` 在本机正常，本轮已恢复并实测。未重跑打印/编辑（未改这些代码）。

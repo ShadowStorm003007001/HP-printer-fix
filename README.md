@@ -83,3 +83,8 @@ Windows 11 中文桌面小应用：打开 `.docx` / `.pdf`，DOCX 可编辑，PD
 - 本机完整可运行包：`D:\HP printer fix`（含 node_modules，约 579 MB；双击其中的 `start.cmd` 启动）。
 - 公开仓库：https://github.com/ShadowStorm003007001/HP-printer-fix （MIT License；`main` 分支）。
 - 仓库文件只含源码、测试样张、验收文档/截图与构建脚本，不含 node_modules / 测试临时文件。详见 ACCEPTANCE §22。
+
+
+## 单实例行为（2027-01-01 11:45）
+
+应用已经在运行时，再次双击 .docx / .pdf（或通过命令行传入文件）不会新开窗口：第二进程把文件路径交给已运行窗口后退出；新文档会排在顶部标签栏现有文档之后并设为当前标签。由 `src/main.js` 的 `app.requestSingleInstanceLock()` + `second-instance` → `app:open-external` 实现，详见 ACCEPTANCE §23 与截图 52、53。

@@ -42,6 +42,10 @@ try {
   console.error('[HP printer fix] setPath userData failed:', err);
 }
 
+// 单实例：第二次双击/命令行带入新文档时，由已经运行的窗口把它作为新标签页接住。
+// 锁和 second-instance 事件都依赖上面已经设定的 userData 目录。
+const gotSingleInstanceLock = app.requestSingleInstanceLock();
+
 let win = null;
 let session = null;          // 当前打开的 DocSession
 let docs = [];               // 多个打开文档：{ id, session, snap, needsReset }
@@ -83,14 +87,15 @@ let pendingStartupPath = null;
 let rendererReady = false;
 let pendingExternalPath = null;
 
-function findFileArg(argv) {
+function findFileArg(argv, baseDir) {
   for (const a of (argv || []).slice(1)) {
     if (!a || a.startsWith('-')) continue;
     try {
-      const st = fs.statSync(a);
+      const candidate = path.isAbsolute(a) ? a : path.resolve(baseDir || process.cwd(), a);
+      const st = fs.statSync(candidate);
       if (!st.isFile()) continue;
-      const ext = path.extname(a).toLowerCase();
-      if (ext === '.docx' || ext === '.pdf') return path.resolve(a);
+      const ext = path.extname(candidate).toLowerCase();
+      if (ext === '.docx' || ext === '.pdf') return candidate;
     } catch {}
   }
   return null;
@@ -732,15 +737,27 @@ function createWindow() {
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
 }
 
-// 注：本机宿主环境禁止 Electron 的单实例命名管道（requestSingleInstanceLock 会立即终止进程），
-// 因此不调用该 API：双击文件时由系统启动新的HP printer fix窗口。文件加载本身不经由这一点。
-
-app.whenReady().then(() => {
-  pendingStartupPath = findFileArg(process.argv);
-  registerIpc();
-  createWindow();
-  app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
-});
+if (!gotSingleInstanceLock) {
+  app.quit();
+} else {
+  app.on('second-instance', (event, argv, workingDirectory) => {
+    // 系统把双击文件/命令行参数交给已运行的实例；不创建第二个应用窗口。
+    const incoming = findFileArg(argv, workingDirectory);
+    if (win) {
+      try { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } catch {}
+    }
+    if (incoming) {
+      if (rendererReady && win && !win.isDestroyed()) win.webContents.send('app:open-external', incoming);
+      else pendingExternalPath = incoming;
+    }
+  });
+  app.whenReady().then(() => {
+    pendingStartupPath = findFileArg(process.argv);
+    registerIpc();
+    createWindow();
+    app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
+  });
+}
 app.on('window-all-closed', () => { app.quit(); });
 process.on('uncaughtException', (e) => { console.error('[HP printer fix] uncaughtException', e); });
 process.on('unhandledRejection', (e) => { console.error('[HP printer fix] unhandledRejection', e); });
