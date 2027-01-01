@@ -101,6 +101,7 @@ class DocSession {
     this.missingFonts = [];
     this.pageRenderCache = new Map();
     this.editorPageCache = new Map(); // 仅 editor.render 产物（打印保真 + 回退），绝不与屏幕 MuPDF 位图混用
+    this.printPageCache = new Map(); // 300dpi 打印位图缓存（键含 revision，编辑/重开时清空）
     this.closed = false;
     this.fitz = null;            // 可选 PyMuPDF 加速器客户端（不可用则为 null）
     this.docxPdf = null;         // 当前编辑版本对应的 DOCX→PDF 快照（仅用于屏幕显示）
@@ -121,6 +122,19 @@ class DocSession {
     this.pageRenderCache.set(key, buf);
     const limit = Math.max(24, Math.min(160, this.pages.length || 0));
     while (this.pageRenderCache.size > limit) this.pageRenderCache.delete(this.pageRenderCache.keys().next().value);
+  }
+
+  // 300dpi 打印位图缓存：重复打印同一版本时省掉重新栅格化；键含 revision，大小有界。
+  cachePrintPage(key, buf) {
+    if (this.printPageCache.has(key)) this.printPageCache.delete(key);
+    this.printPageCache.set(key, buf);
+    let total = 0;
+    for (const b of this.printPageCache.values()) total += b.length;
+    while (this.printPageCache.size > 24 || (this.printPageCache.size > 1 && total > 96 * 1024 * 1024)) {
+      const oldest = this.printPageCache.keys().next().value;
+      total -= this.printPageCache.get(oldest).length;
+      this.printPageCache.delete(oldest);
+    }
   }
 
   async init() {
@@ -608,6 +622,7 @@ class DocSession {
     this.missingFonts = Array.from(this.editor.missingFonts || this.missingFonts);
     this.pageRenderCache.clear();
     this.editorPageCache.clear();
+    this.printPageCache.clear();
     await this.applyViewport();
     return this.meta();
   }
@@ -633,7 +648,120 @@ class DocSession {
   }
 
   // 为打印生成高分辨率位图。返回 [{page, path, width, height, widthTwip, heightTwip}]
+  // 可选 PyMuPDF 加速：PDF 直接 300dpi 栅格化；DOCX 用当前版本 PDF 快照栅格化。
+  // 任何一步失败都回退到原来的转换器/编辑器位图路径（与旧输出一致）。
   async preparePrintImages(pageNumbers, outDir) {
+    if (this.fitz && this.kind === 'pdf') {
+      try {
+        return await this.preparePrintImagesPdfFitz(pageNumbers, outDir);
+      } catch (e) {
+        console.error('[HP printer fix] PyMuPDF PDF 打印位图失败，回退内置转换器：', e && e.message ? e.message : e);
+        // 原 PDF 转换器要求输出目录不存在（内部只做单层 mkdir）：先清掉本次的半成品再回退。
+        try { await fsp.rm(outDir, { recursive: true, force: true }); } catch {}
+      }
+    } else if (this.fitz && this.kind === 'docx') {
+      try {
+        return await this.preparePrintImagesDocxFitz(pageNumbers, outDir);
+      } catch (e) {
+        console.error('[HP printer fix] PyMuPDF DOCX 打印位图失败，回退编辑器位图：', e && e.message ? e.message : e);
+      }
+    }
+    return await this.preparePrintImagesLegacy(pageNumbers, outDir);
+  }
+
+  async preparePrintImagesPdfFitz(pageNumbers, outDir) {
+    const info = await this.fitz.info(this.path);
+    const jobs = [];
+    for (const page of pageNumbers) {
+      if (!this.pages[page - 1]) throw new Error('页码超出范围：' + page);
+      // 与原转换器相同的 300dpi 像素上限：超限就抛错走回退（回退路径会按 200dpi 再试）。
+      const pt = info.pages && info.pages[page - 1];
+      if (pt) {
+        const w = Math.ceil(pt.width / 72 * 300), h = Math.ceil(pt.height / 72 * 300);
+        if (w * h > 16777216 || w > 8192 || h > 8192) throw new Error('PDF 第 ' + page + ' 页 300dpi 位图超过像素上限。');
+      }
+      jobs.push({ path: this.path, page: page - 1, out: path.join(outDir, 'pdf-print-' + page + '.png'), dpi: 300 });
+    }
+    await fsp.mkdir(outDir, { recursive: true });
+    const results = await this.fitz.render(jobs);
+    if (!Array.isArray(results) || results.length !== jobs.length) throw new Error('PyMuPDF 打印位图返回数量不符。');
+    const out = [];
+    for (let i = 0; i < jobs.length; i++) {
+      const r = results[i];
+      if (!r || !r.ok) throw new Error('PyMuPDF 第 ' + pageNumbers[i] + ' 页打印位图生成失败：' + ((r && r.error) || 'unknown'));
+      const p = this.pages[pageNumbers[i] - 1];
+      out.push({ page: pageNumbers[i], path: r.file || jobs[i].out, width: r.width, height: r.height, widthTwip: p.width, heightTwip: p.height });
+    }
+    return out;
+  }
+
+  async preparePrintImagesDocxFitz(pageNumbers, outDir) {
+    await this.waitForEditor();
+    if (this.closed) throw new Error('文档会话已关闭。');
+    const rev = this.editor.revision;
+    let pdfPath;
+    if (this.docxPdf && this.docxPdfRevision === rev) {
+      if (!fs.existsSync(this.docxPdf.path)) throw new Error('DOCX 的 PDF 快照文件不存在。');
+      pdfPath = this.docxPdf.path;
+    } else {
+      // 编辑/撤销/改色后 docxPdf 已作废：从编辑器当前状态导出 DOCX 快照，再转成 PDF 打印。
+      await fsp.mkdir(outDir, { recursive: true });
+      const snap = await this.editor.exportSnapshot();
+      const snapshotDocx = path.join(outDir, 'print-snapshot.docx');
+      pdfPath = path.join(outDir, 'print-snapshot.pdf');
+      await fsp.writeFile(snapshotDocx, Buffer.from(snap.bytes));
+      const converter = await this.ensureConverter();
+      await converter.convert({ inputPath: snapshotDocx, outputPath: pdfPath });
+    }
+
+    const info = await this.fitz.info(pdfPath);
+    if (!info.pageCount || info.pageCount !== this.pages.length) {
+      throw new Error('打印快照页数 ' + info.pageCount + ' 与文档页数 ' + this.pages.length + ' 不一致。');
+    }
+
+    const MAX_EDGE = 4096;
+    const items = [];
+    for (const page of pageNumbers) {
+      const r = this.pages[page - 1];
+      if (!r) throw new Error('页码超出范围：' + page);
+      // 与旧 DOCX 打印路径完全相同的取整：声明尺寸按 twip*300/1440，
+      // 实际像素尺寸再按 renderEditorPagePng 的宽高比公式重算（旧输出高 3507 而非 3508）。
+      let pw = Math.round(r.width / 1440 * 300);
+      let phDecl = Math.round(r.height / 1440 * 300);
+      if (pw > MAX_EDGE || phDecl > MAX_EDGE) {
+        const k = Math.min(MAX_EDGE / pw, MAX_EDGE / phDecl);
+        pw = Math.max(16, Math.round(pw * k)); phDecl = Math.max(16, Math.round(phDecl * k));
+      }
+      if (pw < 16) pw = 16;
+      let ph = Math.round(pw * r.height / r.width);
+      if (ph > MAX_EDGE) { ph = MAX_EDGE; pw = Math.round(ph * r.width / r.height); }
+      if (pw > MAX_EDGE) { pw = MAX_EDGE; ph = Math.round(pw * r.height / r.width); }
+      items.push({ page, r, pw, ph, phDecl, file: path.join(outDir, 'docx-page-' + page + '.png'), key: page + ':' + pw + ':' + ph + ':' + rev });
+    }
+
+    await fsp.mkdir(outDir, { recursive: true });
+    const jobs = [];
+    for (const it of items) {
+      const hit = this.printPageCache.get(it.key);
+      if (hit) await fsp.writeFile(it.file, hit);
+      else jobs.push(it);
+    }
+    if (jobs.length) {
+      const results = await this.fitz.render(jobs.map(it => ({ path: pdfPath, page: it.page - 1, out: it.file, width: it.pw, height: it.ph })));
+      if (!Array.isArray(results) || results.length !== jobs.length) throw new Error('PyMuPDF 打印位图返回数量不符。');
+      for (let i = 0; i < jobs.length; i++) {
+        const r = results[i], it = jobs[i];
+        if (!r || !r.ok) throw new Error('PyMuPDF 第 ' + it.page + ' 页打印位图生成失败：' + ((r && r.error) || 'unknown'));
+        if (r.width !== it.pw || r.height !== it.ph) throw new Error('PyMuPDF 打印位图尺寸不符：' + r.width + 'x' + r.height + ' ≠ ' + it.pw + 'x' + it.ph);
+        const buf = await fsp.readFile(r.file || it.file);
+        this.cachePrintPage(it.key, buf);
+      }
+    }
+    return items.map(it => ({ page: it.page, path: it.file, width: it.pw, height: it.phDecl, widthTwip: it.r.width, heightTwip: it.r.height }));
+  }
+
+  // 旧打印路径（无 PyMuPDF 时的回退；也是未加速前的原始实现）。
+  async preparePrintImagesLegacy(pageNumbers, outDir) {
     const result = [];
     if (this.kind === 'pdf') {
       if (!this.converter) await this.ensureConverter();
