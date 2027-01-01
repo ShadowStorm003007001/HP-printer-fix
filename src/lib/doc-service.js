@@ -108,6 +108,7 @@ class DocSession {
     this.docxPngDir = null;
     this.docxPrefetch = null;    // 批量预热全页位图的 Promise（默认缩放）
     this.onMetaUpdated = null;   // 延迟编辑器就绪后元数据（missingFonts 等）变化的通知钩子（主进程推 state）
+    this.editorUnavailable = false; // 连标准编辑器回退也失败时，meta.editable 置 false（不再假装可编辑）
   }
 
   notifyMetaUpdated() {
@@ -183,6 +184,7 @@ class DocSession {
     this.pages = parseRectangles(this.info.rectangles);
     if (!this.pages.length) throw new Error('文档没有可显示的页面。');
     this.missingFonts = Array.from(this.editor.missingFonts || []);
+    this.editorUnavailable = false;
     await this.applyViewport();
   }
 
@@ -258,35 +260,57 @@ class DocSession {
       try {
         const info = await ed.getInfo();
         const rects = parseRectangles(info.rectangles);
-        if (rects.length && rects.length === this.pages.length) {
-          this.info = info;
-          this.pages = rects;
-          this.missingFonts = Array.from(ed.missingFonts || []);
-          await ed.setViewport({
-            x: 0, y: 0,
-            width: Math.max(1, Math.round(info.width || 1)),
-            height: Math.max(1, Math.round(info.height || 1)),
-            pixelSize: 96,
-            twipSize: 1440,
-          });
-          if (ed.revision !== this.docxPdfRevision) await this.dropDocxPdf();
-          trace('deferred editor ready rev=' + ed.revision + ' pages=' + rects.length);
-          // missingFonts 只有编辑器打开后才知道：推给渲染器刷新字体提示条（不递增 docVersion，不重载页面）。
-          this.notifyMetaUpdated();
-        } else {
-          console.error('[HP printer fix] 延迟编辑器页数与 PDF 不一致，回退编辑器位图：', rects.length, this.pages.length);
-          await this.dropDocxPdf();
+        if (!rects.length || rects.length !== this.pages.length) {
+          throw new Error('编辑器页数 ' + rects.length + ' 与 PDF 页数 ' + this.pages.length + ' 不一致');
         }
+        this.info = info;
+        this.pages = rects;
+        this.missingFonts = Array.from(ed.missingFonts || []);
+        await ed.setViewport({
+          x: 0, y: 0,
+          width: Math.max(1, Math.round(info.width || 1)),
+          height: Math.max(1, Math.round(info.height || 1)),
+          pixelSize: 96,
+          twipSize: 1440,
+        });
+        if (ed.revision !== this.docxPdfRevision) await this.dropDocxPdf();
+        trace('deferred editor ready rev=' + ed.revision + ' pages=' + rects.length);
+        // missingFonts 只有编辑器打开后才知道：推给渲染器刷新字体提示条（不递增 docVersion，不重载页面）。
+        this.notifyMetaUpdated();
+        return ed;
       } catch (e) {
-        console.error('[HP printer fix] 延迟编辑器打开后初始化失败，回退编辑器位图：', e && e.message ? e.message : e);
-        await this.dropDocxPdf();
+        console.error('[HP printer fix] 延迟编辑器打开后初始化失败，回退标准编辑器路径：', e && e.message ? e.message : e);
+        return await this.fallbackFromDeferredEditor(e);
       }
-      return ed;
-    }).catch((e) => {
-      console.error('[HP printer fix] 延迟打开编辑器失败：', e && e.stack ? e.stack : e);
-      return null;
+    }).catch(async (e) => {
+      console.error('[HP printer fix] 延迟打开编辑器失败，回退标准编辑器路径：', e && e.stack ? e.stack : e);
+      return await this.fallbackFromDeferredEditor(e);
     });
     this._editorReady.catch(() => {});
+  }
+
+  // 延迟编辑器打开失败（或 getInfo/页数校验失败）时必须真正回退：与基线相同的
+  // initDocxStandard 路径会重新打开一个可用的 Writer 编辑器，恢复缺失字体提示、编辑、
+  // 保存与打印行为；只丢弃 PDF 快照会把 this.editor 留成一个永远 reject 的代理。
+  async fallbackFromDeferredEditor(reason) {
+    if (this.closed) return null;
+    try {
+      try { if (this.editor) await this.editor.close(); } catch {}
+      this.editor = null;
+      this.info = null;
+      this._editorHolder = null;
+      await this.dropDocxPdf();
+      await this.initDocxStandard();
+      trace('deferred editor fallback to standard editor ok pages=' + this.pages.length);
+      this.notifyMetaUpdated();
+      return this.editor;
+    } catch (e) {
+      console.error('[HP printer fix] 标准编辑器回退也失败：', e && e.stack ? e.stack : e);
+      this.editor = null;
+      this.editorUnavailable = true;
+      try { this.notifyMetaUpdated(); } catch {}
+      return null;
+    }
   }
 
   async discardDocxAccel() {
@@ -399,7 +423,7 @@ class DocSession {
       path: this.path,
       name: this.name,
       kind: this.kind,
-      editable: this.kind === 'docx',
+      editable: this.kind === 'docx' && !this.editorUnavailable,
       pageCount: this.pages.length,
       pages: this.pages.map(p => ({ x: p.x, y: p.y, width: p.width, height: p.height })),
       missingFonts: this.missingFonts.slice(),
