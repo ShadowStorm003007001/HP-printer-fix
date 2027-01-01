@@ -492,8 +492,9 @@ function ensurePage(i) {
   const epoch = appState.version;
   const promise = (async () => {
     try {
-      const r = await api.invoke('doc:render-page', i + 1, pw);
+      const r = await api.invoke('doc:render-page', i + 1, pw, epoch);
       if (rid !== po.requestId || !appState || appState.version !== epoch) return false;
+      if (r && r.stale) return false; // 主进程判定该 epoch 已过期（undo/redo 等），未做无谓渲染
       if (!r || !r.ok) throw new Error((r && r.error) || '页面渲染失败');
       po.img.src = r.dataUrl;
       po.key = key;
@@ -556,11 +557,15 @@ function startAllPagesLoad() {
   return (async () => {
     let ok = true;
     try {
-      for (let i = 0; i < list.length; i++) {
-        if (token !== pageLoadToken || list !== pageEls) return false;
-        if (!appState || appState.version !== epoch) return false;
-        if (!(await ensurePage(i))) ok = false;
-      }
+      // 全页并行请求：主进程的页面位图已经预渲染/预热，逐页 await 只会把 IPC、
+      // base64 传输与 <img> 解码串行化。每个页面的 requestId/epoch 校验仍在，
+      // 换文档或缩放换代时旧响应会被丢弃。
+      const results = await Promise.all(list.map((po) => {
+        if (token !== pageLoadToken || list !== pageEls) return Promise.resolve(false);
+        if (!appState || appState.version !== epoch) return Promise.resolve(false);
+        return ensurePage(po.index);
+      }));
+      ok = results.every(Boolean);
     } finally {
       if (token === pageLoadToken) {
         if (pageLoadBusyTabId === tabId) pageLoadBusyTabId = null;
@@ -1639,6 +1644,14 @@ function bindUi() {
   api.on('app:request-close', () => { handleRequestClose(); });
   api.on('app:close-blocked', onCloseBlocked);
   api.on('app:open-external', (p) => { requestOpenPath(p); });
+  // 延迟打开的 DOCX 编辑器就绪后 missingFonts 才可得知：重新拉一次 state 以显示字体提示条。
+  // 该 state 的 version 与上次相同，applyState 不会重载页面。
+  api.on('doc:meta-updated', async () => {
+    try {
+      const r = await api.invoke('doc:state');
+      if (r && r.ok && r.state) applyState(r.state);
+    } catch (e) { console.warn('刷新文档元数据失败：', e); }
+  });
 }
 
 // ---------- Pointer-driven document editing ----------

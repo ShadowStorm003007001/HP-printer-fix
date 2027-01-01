@@ -17,6 +17,12 @@
   "devDependencies": {
     "electron": "^39.8.10"
   },
+  "optionalAccelerator": {
+    "name": "PyMuPDF",
+    "requires": "Python >= 3.11 with pymupdf (tested 2.3)",
+    "fallback": "libreoffice-kit (PDFium / Writer editor bitmaps)",
+    "env": ["ZHIXU_FITZ_PYTHON", "ZHIXU_FITZ_WORKERS", "ZHIXU_DISABLE_FITZ"]
+  },
   "allowScripts": {
     "electron@39.8.10": true,
     "koffi@3.1.1": true

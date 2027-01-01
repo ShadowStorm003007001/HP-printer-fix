@@ -1,6 +1,8 @@
 node_modules/
 .tmp-test/
 .runtime-temp/
+tests/perf/.runs/
+__pycache__/
 %SystemDrive%/
 *.log
 .DS_Store

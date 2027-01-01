@@ -10,6 +10,15 @@ const os = require('node:os');
 const crypto = require('node:crypto');
 const { pathToFileURL } = require('node:url');
 const { PNG } = require('pngjs');
+const { getFitzAccelerator } = require('./fitz-accel');
+
+// 可选性能追踪：设置 ZHIXU_PERF_TRACE=<file> 时记录关键步骤时间戳。
+const PERF_TRACE = process.env.ZHIXU_PERF_TRACE || '';
+const TRACE_T0 = Date.now();
+function trace(...parts) {
+  if (!PERF_TRACE) return;
+  try { fs.appendFileSync(PERF_TRACE, Date.now() + ' ds ' + parts.join(' ') + '\n'); } catch {}
+}
 
 const APP_ROOT = path.resolve(__dirname, '..', '..');
 const LOCAL_ENGINE_DIR = path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local'), 'ZhixuEngine');
@@ -60,6 +69,20 @@ function parseRectangles(text) {
   return out;
 }
 
+
+// 延迟编辑器代理：打开完成前 revision=0（与全新编辑器一致）、missingFonts=[]；
+// 其它任何方法调用都等 openDocument 完成后转发给真实编辑器（透明 Promise 语义）。
+function makeDeferredEditor(holder, promise) {
+  return new Proxy({}, {
+    get(_t, prop) {
+      if (prop === 'revision') return holder.ed ? holder.ed.revision : 0;
+      if (prop === 'missingFonts') return holder.ed ? (holder.ed.missingFonts || []) : [];
+      if (prop === 'then' || typeof prop === 'symbol') return undefined;
+      return (...args) => promise.then((ed) => ed[prop](...args));
+    },
+  });
+}
+
 function makeTempName(prefix) {
   return path.join(os.tmpdir(), prefix + '-' + Date.now() + '-' + crypto.randomBytes(4).toString('hex'));
 }
@@ -77,6 +100,27 @@ class DocSession {
     this.pdfDisplay = null;
     this.missingFonts = [];
     this.pageRenderCache = new Map();
+    this.editorPageCache = new Map(); // 仅 editor.render 产物（打印保真 + 回退），绝不与屏幕 MuPDF 位图混用
+    this.closed = false;
+    this.fitz = null;            // 可选 PyMuPDF 加速器客户端（不可用则为 null）
+    this.docxPdf = null;         // 当前编辑版本对应的 DOCX→PDF 快照（仅用于屏幕显示）
+    this.docxPdfRevision = null;
+    this.docxPngDir = null;
+    this.docxPrefetch = null;    // 批量预热全页位图的 Promise（默认缩放）
+    this.onMetaUpdated = null;   // 延迟编辑器就绪后元数据（missingFonts 等）变化的通知钩子（主进程推 state）
+    this.editorUnavailable = false; // 连标准编辑器回退也失败时，meta.editable 置 false（不再假装可编辑）
+  }
+
+  notifyMetaUpdated() {
+    try { if (typeof this.onMetaUpdated === 'function') this.onMetaUpdated(); }
+    catch (e) { console.error('[HP printer fix] 推送文档元数据通知失败：', e && e.message ? e.message : e); }
+  }
+
+  cacheScreenPage(key, buf) {
+    if (this.pageRenderCache.has(key)) this.pageRenderCache.delete(key);
+    this.pageRenderCache.set(key, buf);
+    const limit = Math.max(24, Math.min(160, this.pages.length || 0));
+    while (this.pageRenderCache.size > limit) this.pageRenderCache.delete(this.pageRenderCache.keys().next().value);
   }
 
   async init() {
@@ -89,7 +133,39 @@ class DocSession {
     return this.meta();
   }
 
+  async makeConverter() {
+    const kit = await getKit();
+    return kit.createConverter({
+      resolveEnginePackage,
+      timeoutMs: 180000,
+      maxInputBytes: 512 * 1024 * 1024,
+      maxOutputBytes: 512 * 1024 * 1024,
+    });
+  }
+
+  async ensureConverter() {
+    if (!this.converter) this.converter = await this.makeConverter();
+    return this.converter;
+  }
+
   async initDocx() {
+    trace('initDocx before fitz');
+    const fitz = await getFitzAccelerator();
+    trace('initDocx after fitz ' + !!fitz);
+    if (fitz) {
+      try {
+        this.fitz = fitz;
+        await this.initDocxFast(fitz);
+        return;
+      } catch (e) {
+        console.error('[HP printer fix] DOCX 加速初始化失败，回退内置渲染：', e && e.stack ? e.stack : e);
+        await this.discardDocxAccel();
+      }
+    }
+    await this.initDocxStandard();
+  }
+
+  async initDocxStandard() {
     const kit = await getKit();
     const bytes = await fsp.readFile(this.path);
     this.editor = await kit.openDocument({
@@ -108,10 +184,198 @@ class DocSession {
     this.pages = parseRectangles(this.info.rectangles);
     if (!this.pages.length) throw new Error('文档没有可显示的页面。');
     this.missingFonts = Array.from(this.editor.missingFonts || []);
+    this.editorUnavailable = false;
     await this.applyViewport();
   }
 
+  // 快速路径：先只做 Writer→PDF 转换（不再与编辑器打开争 CPU），随即用 PyMuPDF 直接
+  // 从转换出的 PDF 快照渲染屏幕位图，并把文档元数据立刻返回给渲染器。Writer 编辑器
+  // （编辑/撤销/打印要用）继续在后台打开：this.editor 是一个延迟代理，任何编辑器调用都会
+  // 排到打开完成之后，因此主进程/渲染器无需改动。转换失败则回退原来的 editor.render 路径。
+  async initDocxFast(fitz) {
+    trace('initDocxFast start (deferred editor)');
+    const kit = await getKit();
+    trace('kit loaded');
+    const bytes = await fsp.readFile(this.path);
+    trace('bytes read ' + bytes.length);
+    const converter = await this.ensureConverter();
+    trace('converter ready');
+    const pdfPath = makeTempName('zhixu-docx-pdf') + '.pdf';
+    trace('start convert (editor deferred)');
+    let converted = false;
+    try { await converter.convert({ inputPath: this.path, outputPath: pdfPath }); converted = true; }
+    catch (e) { console.error('[HP printer fix] DOCX→PDF 转换失败，本会话回退编辑器位图：', e && e.message ? e.message : e); }
+    trace('convert awaited, converted=' + converted);
+    if (converted) {
+      try {
+        const pinfo = await fitz.info(pdfPath);
+        if (pinfo.pageCount > 0 && pinfo.pages && pinfo.pages.length === pinfo.pageCount) {
+          // 页面几何先取自 PDF（与编辑器 getInfo().rectangles 的宽高逐位一致，见 perf 文档）；
+          // 编辑器稍后打开时再用它自己的 rectangles 覆盖 x/y 偏移并核对页数。
+          this.pages = pinfo.pages.map((p) => ({
+            x: 0, y: 0,
+            width: Math.round(p.width * 96 / 72 * 15),
+            height: Math.round(p.height * 96 / 72 * 15),
+          }));
+          this.docxPdf = { path: pdfPath, pageCount: pinfo.pageCount, pages: pinfo.pages };
+          this.docxPdfRevision = 0;
+          this.startDeferredEditor(kit, bytes);
+          this.startDocxPrefetch();
+          trace('docx fast path ready pages=' + pinfo.pageCount);
+          return;
+        }
+        console.error('[HP printer fix] DOCX→PDF 页数为空，回退编辑器位图：', pinfo.pageCount);
+      } catch (e) {
+        console.error('[HP printer fix] 读取 DOCX→PDF 页信息失败：', e && e.message ? e.message : e);
+      }
+      try { await fsp.rm(pdfPath, { force: true }); } catch {}
+    } else {
+      try { await fsp.rm(pdfPath, { force: true }); } catch {}
+    }
+    await this.initDocxStandard();
+  }
+
+  // 后台打开 Writer 编辑器；this.editor 先替换为延迟代理。打开完成后核对页面几何，
+  // 并把 getInfo 的 x/y 偏移（编辑器画布坐标）写回 this.pages；页数/版本不符则丢弃
+  // PDF 快照并回退到 editor.render 位图，绝不显示错版。
+  startDeferredEditor(kit, bytes) {
+    const openP = kit.openDocument({
+      bytes,
+      format: 'docx',
+      writable: true,
+      renderBackend: 'raster',
+      options: {
+        timeoutMs: 180000,
+        resolveEnginePackage,
+        maxInputBytes: 512 * 1024 * 1024,
+        maxOutputBytes: 512 * 1024 * 1024,
+      },
+    });
+    const holder = { ed: null };
+    this._editorHolder = holder;
+    this.editor = makeDeferredEditor(holder, openP);
+    this._editorReady = openP.then(async (ed) => {
+      holder.ed = ed;
+      if (this.closed) { try { await ed.close(); } catch {} return null; }
+      try {
+        const info = await ed.getInfo();
+        const rects = parseRectangles(info.rectangles);
+        if (!rects.length || rects.length !== this.pages.length) {
+          throw new Error('编辑器页数 ' + rects.length + ' 与 PDF 页数 ' + this.pages.length + ' 不一致');
+        }
+        this.info = info;
+        this.pages = rects;
+        this.missingFonts = Array.from(ed.missingFonts || []);
+        await ed.setViewport({
+          x: 0, y: 0,
+          width: Math.max(1, Math.round(info.width || 1)),
+          height: Math.max(1, Math.round(info.height || 1)),
+          pixelSize: 96,
+          twipSize: 1440,
+        });
+        if (ed.revision !== this.docxPdfRevision) await this.dropDocxPdf();
+        trace('deferred editor ready rev=' + ed.revision + ' pages=' + rects.length);
+        // missingFonts 只有编辑器打开后才知道：推给渲染器刷新字体提示条（不递增 docVersion，不重载页面）。
+        this.notifyMetaUpdated();
+        return ed;
+      } catch (e) {
+        console.error('[HP printer fix] 延迟编辑器打开后初始化失败，回退标准编辑器路径：', e && e.message ? e.message : e);
+        return await this.fallbackFromDeferredEditor(e);
+      }
+    }).catch(async (e) => {
+      console.error('[HP printer fix] 延迟打开编辑器失败，回退标准编辑器路径：', e && e.stack ? e.stack : e);
+      return await this.fallbackFromDeferredEditor(e);
+    });
+    this._editorReady.catch(() => {});
+  }
+
+  // 延迟编辑器打开失败（或 getInfo/页数校验失败）时必须真正回退：与基线相同的
+  // initDocxStandard 路径会重新打开一个可用的 Writer 编辑器，恢复缺失字体提示、编辑、
+  // 保存与打印行为；只丢弃 PDF 快照会把 this.editor 留成一个永远 reject 的代理。
+  async fallbackFromDeferredEditor(reason) {
+    if (this.closed) return null;
+    try {
+      try { if (this.editor) await this.editor.close(); } catch {}
+      this.editor = null;
+      this.info = null;
+      this._editorHolder = null;
+      await this.dropDocxPdf();
+      await this.initDocxStandard();
+      trace('deferred editor fallback to standard editor ok pages=' + this.pages.length);
+      this.notifyMetaUpdated();
+      return this.editor;
+    } catch (e) {
+      console.error('[HP printer fix] 标准编辑器回退也失败：', e && e.stack ? e.stack : e);
+      this.editor = null;
+      this.editorUnavailable = true;
+      try { this.notifyMetaUpdated(); } catch {}
+      return null;
+    }
+  }
+
+  async discardDocxAccel() {
+    try { if (this.editor) await this.editor.close(); } catch {}
+    this.editor = null;
+    await this.dropDocxPdf();
+    try { if (this.converter) await this.converter.dispose(); } catch {}
+    this.converter = null;
+  }
+
+  async dropDocxPdf() {
+    const p = this.docxPdf && this.docxPdf.path;
+    this.docxPdf = null;
+    this.docxPdfRevision = null;
+    if (!p) return;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try { await fsp.rm(p, { force: true }); return; }
+      catch { await new Promise((r) => setTimeout(r, 120)); }
+    }
+  }
+
   async initPdf() {
+    const fitz = await getFitzAccelerator();
+    if (fitz) {
+      try {
+        this.fitz = fitz;
+        await this.initPdfFast(fitz);
+        return;
+      } catch (e) {
+        console.error('[HP printer fix] PDF 加速渲染失败，回退内置转换器：', e && e.stack ? e.stack : e);
+        try { if (this.pdfDir) await fsp.rm(this.pdfDir, { recursive: true, force: true }); } catch {}
+        this.pdfDir = null; this.pdfDisplay = null; this.pdfDisplayImages = null;
+        this.pages = [];
+      }
+    }
+    await this.initPdfStandard();
+  }
+
+  async initPdfFast(fitz) {
+    const info = await fitz.info(this.path);
+    if (!info.pageCount || !info.pages || info.pages.length !== info.pageCount) throw new Error('PyMuPDF 页信息不完整。');
+    this.pdfDir = makeTempName('zhixu-pdf-display');
+    await fsp.mkdir(this.pdfDir, { recursive: true });
+    const jobs = info.pages.map((p, i) => ({
+      path: this.path, page: i,
+      out: path.join(this.pdfDir, 'page-' + String(i + 1).padStart(4, '0') + '.png'),
+      dpi: 200,
+    }));
+    const results = await fitz.render(jobs);
+    const imgs = [];
+    for (let i = 0; i < results.length; i++) {
+      const r = results[i];
+      if (!r || !r.ok) throw new Error('PyMuPDF 第 ' + (i + 1) + ' 页渲染失败：' + ((r && r.error) || 'unknown'));
+      imgs.push({ index: i, page: i + 1, path: path.basename(r.file), width: r.width, height: r.height });
+    }
+    this.pdfDisplayImages = imgs;
+    this.pages = info.pages.map((p) => ({
+      x: 0, y: 0,
+      width: Math.round(p.width * 96 / 72 * 15),
+      height: Math.round(p.height * 96 / 72 * 15),
+    }));
+    this.missingFonts = [];
+  }
+
+  async initPdfStandard() {
     const kit = await getKit();
     this.converter = await kit.createConverter({
       resolveEnginePackage,
@@ -159,7 +423,7 @@ class DocSession {
       path: this.path,
       name: this.name,
       kind: this.kind,
-      editable: this.kind === 'docx',
+      editable: this.kind === 'docx' && !this.editorUnavailable,
       pageCount: this.pages.length,
       pages: this.pages.map(p => ({ x: p.x, y: p.y, width: p.width, height: p.height })),
       missingFonts: this.missingFonts.slice(),
@@ -193,6 +457,91 @@ class DocSession {
     return { data, path: path.resolve(this.pdfDir, img.path), width: img.width, height: img.height };
   }
 
+  // 编辑器位图路径（打印保真路径必须使用它，不受 PyMuPDF 加速影响）。
+  async renderEditorPagePng(pageNumber, pixelWidth) {
+    const r = this.pages[pageNumber - 1];
+    if (!r) throw new Error('页码超出范围。');
+    let pw = Math.max(16, Math.round(Number(pixelWidth) || 1200));
+    let ph = Math.round(pw * r.height / r.width);
+    const MAX_EDGE = 4096;
+    if (ph > MAX_EDGE) { ph = MAX_EDGE; pw = Math.round(ph * r.width / r.height); }
+    if (pw > MAX_EDGE) { pw = MAX_EDGE; ph = Math.round(pw * r.height / r.width); }
+    const key = pageNumber + ':' + pw + ':' + ph + ':' + (this.editor.revision);
+    const cached = this.editorPageCache.get(key);
+    if (cached) return cached;
+    const px = await this.editor.render({ x: r.x, y: r.y, width: r.width, height: r.height }, pw, ph);
+    const png = new PNG({ width: px.width, height: px.height });
+    png.data.set(px.pixels);
+    const buf = PNG.sync.write(png);
+    if (this.editorPageCache.size > 24) this.editorPageCache.delete(this.editorPageCache.keys().next().value);
+    this.editorPageCache.set(key, buf);
+    return buf;
+  }
+
+  // 打开后立即用 PyMuPDF 进程池并行渲染所有页面（按渲染器默认缩放会用的像素宽度）。
+  // 渲染器随后逐页请求时直接命中 pageRenderCache；失败则退回按需渲染，不影响正确性。
+  startDocxPrefetch() {
+    if (!this.docxPdf || !this.fitz) return;
+    const rev = this.editor.revision;
+    const pdfPath = this.docxPdf.path;
+    const jobs = [];
+    for (let n = 1; n <= this.pages.length; n++) {
+      const r = this.pages[n - 1];
+      let pw = Math.round(Math.min(2400, Math.max(800, (r.width / 15) * 1.6)));
+      let ph = Math.round(pw * r.height / r.width);
+      const MAX_EDGE = 4096;
+      if (ph > MAX_EDGE) { ph = MAX_EDGE; pw = Math.round(ph * r.width / r.height); }
+      if (pw > MAX_EDGE) { pw = MAX_EDGE; ph = Math.round(pw * r.height / r.width); }
+      const key = n + ':' + pw + ':' + ph + ':' + rev;
+      if (this.pageRenderCache.has(key)) continue;
+      jobs.push({ n, pw, ph, key });
+    }
+    if (!jobs.length) return;
+    const run = async () => {
+      if (this.closed) return;
+      if (!this.docxPngDir) { this.docxPngDir = makeTempName('zhixu-docx-display'); await fsp.mkdir(this.docxPngDir, { recursive: true }); }
+      const results = await this.fitz.render(jobs.map(j => ({
+        path: pdfPath, page: j.n - 1,
+        out: path.join(this.docxPngDir, 'page-' + j.n + '-' + j.pw + '.png'), width: j.pw, height: j.ph,
+      })));
+      if (this.closed || !this.editor || this.editor.revision !== rev || !this.docxPdf || this.docxPdf.path !== pdfPath) return;
+      for (let i = 0; i < jobs.length; i++) {
+        const res = results[i];
+        if (!res || !res.ok) continue;
+        const buf = await fsp.readFile(res.file);
+        this.cacheScreenPage(jobs[i].key, buf);
+      }
+      trace('docx prefetch cached ' + jobs.length);
+    };
+    this.docxPrefetch = run().catch((e) => {
+      trace('docx prefetch failed ' + (e && e.message ? e.message : e));
+    }).finally(() => { this.docxPrefetch = null; });
+  }
+
+  async renderDocxPageWithFitz(pageNumber, pw, ph) {
+    if (!this.docxPngDir) {
+      this.docxPngDir = makeTempName('zhixu-docx-display');
+      await fsp.mkdir(this.docxPngDir, { recursive: true });
+    }
+    const out = path.join(this.docxPngDir, 'page-' + pageNumber + '-' + pw + '.png');
+    const results = await this.fitz.render([{ path: this.docxPdf.path, page: pageNumber - 1, out, width: pw, height: ph }]);
+    trace('fitz.render returned', pageNumber);
+    const r = results[0];
+    if (!r || !r.ok) throw new Error((r && r.error) || 'PyMuPDF 渲染失败');
+    return fsp.readFile(out);
+  }
+
+  // 延迟编辑器打开失败并回退标准编辑器期间，this.editor 会短暂为 null。并发的
+  // doc:render-page 必须等回退完成，不能把 TypeError 抛给渲染器（否则会永远停在占位）。
+  async waitForEditor() {
+    if (this.editor) return this.editor;
+    if (this.closed) throw new Error('文档会话已关闭。');
+    if (this._editorReady) { try { await this._editorReady; } catch {} }
+    if (this.closed) throw new Error('文档会话已关闭。');
+    if (!this.editor) throw new Error('编辑器尚未就绪。');
+    return this.editor;
+  }
+
   // 用于屏幕显示的位图。返回 PNG Buffer；尺寸由调用方按缩放/清晰度给出。
   async renderPagePng(pageNumber, pixelWidth) {
     if (this.kind === 'pdf') {
@@ -200,6 +549,7 @@ class DocSession {
       if (!img) throw new Error('页码超出范围。');
       return fsp.readFile(path.resolve(this.pdfDir, img.path));
     }
+    if (!this.editor) await this.waitForEditor();
     const r = this.pages[pageNumber - 1];
     if (!r) throw new Error('页码超出范围。');
     let pw = Math.max(16, Math.round(Number(pixelWidth) || 1200));
@@ -210,13 +560,30 @@ class DocSession {
     const key = pageNumber + ':' + pw + ':' + ph + ':' + (this.editor.revision);
     const cached = this.pageRenderCache.get(key);
     if (cached) return cached;
-    const px = await this.editor.render({ x: r.x, y: r.y, width: r.width, height: r.height }, pw, ph);
-    const png = new PNG({ width: px.width, height: px.height });
-    png.data.set(px.pixels);
-    const buf = PNG.sync.write(png);
-    if (this.pageRenderCache.size > 24) this.pageRenderCache.clear();
-    this.pageRenderCache.set(key, buf);
-    return buf;
+    if (this.docxPrefetch) {
+      try { await this.docxPrefetch; } catch {}
+      const hit = this.pageRenderCache.get(key);
+      if (hit) return hit;
+    }
+    if (this.closed || !this.editor) throw new Error('文档会话已关闭。');
+
+    if (this.docxPdf) {
+      if (this.editor.revision !== this.docxPdfRevision) {
+        // 文档被编辑/撤销/改色后 revision 变化：旧 PDF 快照立即作废，绝不显示旧版。
+        await this.dropDocxPdf();
+      } else {
+        try {
+          trace('fitz render page start', pageNumber, pw);
+          const buf = await this.renderDocxPageWithFitz(pageNumber, pw, ph);
+          trace('fitz render page done', pageNumber, buf.length);
+          this.cacheScreenPage(key, buf);
+          return buf;
+        } catch (e) {
+          console.error('[HP printer fix] PyMuPDF 页面渲染失败，回退编辑器位图：', e && e.message ? e.message : e);
+        }
+      }
+    }
+    return this.renderEditorPagePng(pageNumber, pixelWidth);
   }
 
   // 颜色等通过 HTML 粘贴完成的修改会让 Writer 的选区状态失效；用刚导出的快照重开编辑器。
@@ -225,6 +592,7 @@ class DocSession {
     const kit = await getKit();
     if (this.editor) { try { await this.editor.close(); } catch {} }
     this.editor = null;
+    await this.dropDocxPdf();
     this.editor = await kit.openDocument({
       bytes, format: 'docx', writable: true, renderBackend: 'raster',
       options: {
@@ -239,6 +607,7 @@ class DocSession {
     if (next.length) this.pages = next;
     this.missingFonts = Array.from(this.editor.missingFonts || this.missingFonts);
     this.pageRenderCache.clear();
+    this.editorPageCache.clear();
     await this.applyViewport();
     return this.meta();
   }
@@ -251,8 +620,13 @@ class DocSession {
   }
 
   async close() {
+    this.closed = true;
+    // 在飞的 prefetch 可能还会写 docxPngDir：先等它收尾（最多 2 秒），再删目录。
+    if (this.docxPrefetch) { try { await Promise.race([this.docxPrefetch, new Promise((r) => setTimeout(r, 2000))]); } catch {} }
     try { if (this.editor) await this.editor.close(); } catch (e) { console.error('[HP printer fix] 关闭编辑会话失败：', e.message); }
     this.editor = null;
+    await this.dropDocxPdf();
+    if (this.docxPngDir) { try { await fsp.rm(this.docxPngDir, { recursive: true, force: true }); } catch {} this.docxPngDir = null; }
     try { if (this.converter) await this.converter.dispose(); } catch (e) { console.error('[HP printer fix] 关闭 PDF 转换器失败：', e.message); }
     this.converter = null;
     if (this.pdfDir) { try { await fsp.rm(this.pdfDir, { recursive: true, force: true }); } catch {} this.pdfDir = null; }
@@ -262,6 +636,7 @@ class DocSession {
   async preparePrintImages(pageNumbers, outDir) {
     const result = [];
     if (this.kind === 'pdf') {
+      if (!this.converter) await this.ensureConverter();
       let res;
       let actualOut = null;
       try {
@@ -310,7 +685,7 @@ class DocSession {
         const k = Math.min(MAX_EDGE / pw, MAX_EDGE / ph);
         pw = Math.max(16, Math.round(pw * k)); ph = Math.max(16, Math.round(ph * k));
       }
-      const buf = await this.renderPagePng(page, pw);
+      const buf = await this.renderEditorPagePng(page, pw);
       const file = path.join(outDir, 'docx-page-' + page + '.png');
       await fsp.writeFile(file, buf);
       result.push({ page, path: file, width: pw, height: ph, widthTwip: r.width, heightTwip: r.height });

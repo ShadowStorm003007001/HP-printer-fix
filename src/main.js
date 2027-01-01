@@ -9,7 +9,8 @@ const os = require('node:os');
 const crypto = require('node:crypto');
 const { PNG } = require('pngjs');
 
-const { DocSession, buildColoredSelectionHtml, buildColoredTextHtml, makeTempName } = require('./lib/doc-service');
+const { DocSession, buildColoredSelectionHtml, buildColoredTextHtml, makeTempName, getKit } = require('./lib/doc-service');
+const { getFitzAccelerator, shutdownFitzAccelerator } = require('./lib/fitz-accel');
 const ps = require('./lib/print-service');
 const registry = require('./lib/registry');
 const { buildDuplexBackPlan } = require('./lib/duplex-plan');
@@ -61,16 +62,31 @@ let snap = makeSnapState();
 const MAX_UNDO = 40;
 const TYPE_COALESCE_MS = 700;
 
-let jobs = Promise.resolve();
-function enqueue(fn) {
-  const run = jobs.then(fn, fn);
-  jobs = run.catch(() => {});
-  return run;
+// 交互操作（编辑、撤销/重做、切换标签…）优先于后台页面位图渲染。
+// doc:render-page 用低优先级（0）入队：用户一旦发起撤销/重做等操作，它会先于尚未开始的
+// 旧页面渲染执行；旧 epoch 的渲染请求之后因 docVersion 不符被立即判为 stale，不再空耗数秒。
+const jobQueue = [];
+let jobRunning = false;
+function enqueue(fn, priority = 1) {
+  return new Promise((resolve, reject) => {
+    jobQueue.push({ fn, resolve, reject, priority });
+    pumpJobs();
+  });
 }
-function wrap(fn, useQueue = true) {
+function pumpJobs() {
+  if (jobRunning || !jobQueue.length) return;
+  let best = 0;
+  for (let i = 1; i < jobQueue.length; i++) {
+    if (jobQueue[i].priority > jobQueue[best].priority) best = i; // 同优先级保持 FIFO
+  }
+  const job = jobQueue.splice(best, 1)[0];
+  jobRunning = true;
+  Promise.resolve().then(job.fn).then(job.resolve, job.reject).finally(() => { jobRunning = false; pumpJobs(); });
+}
+function wrap(fn, useQueue = true, priority = 1) {
   return async (event, ...args) => {
     try {
-      const r = useQueue ? await enqueue(() => fn(event, ...args)) : await fn(event, ...args);
+      const r = useQueue ? await enqueue(() => fn(event, ...args), priority) : await fn(event, ...args);
       if (r && typeof r === 'object' && !Array.isArray(r)) return Object.assign({ ok: true }, r);
       return { ok: true, value: r === undefined ? null : r };
     } catch (e) {
@@ -216,6 +232,10 @@ async function openPath(filePath) {
     return stateReply({ reused: true });
   }
   const candidate = new DocSession(p, ext === '.docx' ? 'docx' : 'pdf');
+  // 延迟打开编辑器就绪后 missingFonts 才确定：若它仍是当前文档，推一条通知让渲染器刷新 state。
+  candidate.onMetaUpdated = () => {
+    if (session === candidate && win && !win.isDestroyed()) win.webContents.send('doc:meta-updated');
+  };
   await candidate.init();
   // 后台打开期间用户可能已开始打印；此时不要让新文档顶掉当前打印文档。
   if (printInProgress) {
@@ -637,24 +657,39 @@ function askContinue(info) {
   });
 }
 
+function perfTrace(...args) {
+  if (!process.env.ZHIXU_PERF_TRACE) return;
+  try { require('node:fs').appendFileSync(process.env.ZHIXU_PERF_TRACE, Date.now() + ' main ' + args.join(' ') + '\n'); } catch {}
+}
+
 function registerIpc() {
+perfTrace('registerIpc');
 ipcMain.handle('doc:state', wrap(async () => stateReply()));
 // doc:open 不进入全局 jobs 队列：初始化新文档只在后台进行，不阻塞已经在读的文档的切换、滚动或编辑。
 // 打开期间它的候选 DocSession 尚未加入 docs；真正切换时仍是普通同步的 activateTabRecord。
-ipcMain.handle('doc:open', wrap(async (e, filePath) => openPath(filePath), false));
+ipcMain.handle('doc:open', wrap(async (e, filePath) => {
+  perfTrace('doc:open enter', filePath);
+  try { const r = await openPath(filePath); perfTrace('doc:open done'); return r; }
+  catch (err) { perfTrace('doc:open error', String(err && err.message)); throw err; }
+}, false));
 ipcMain.handle('doc:switch-tab', wrap(async (e, tabId) => switchDocTab(String(tabId || ''))));
 ipcMain.handle('doc:close-tab', wrap(async (e, payload) => {
   const o = (payload && typeof payload === 'object') ? payload : { tabId: payload };
   return closeDocTab(String(o.tabId || ''), !!o.force);
 }));
-  ipcMain.handle('doc:render-page', wrap(async (e, page, pixelWidth) => {
+  ipcMain.handle('doc:render-page', wrap(async (e, page, pixelWidth, stateVersion) => {
     if (!session) throw new Error('当前没有文档。');
+    // 渲染器带上的 state epoch：排队期间若已发生 undo/redo/切换标签（docVersion 递增），
+    // 这个旧请求的位图必然被渲染器丢弃，直接返回 stale，别浪费几秒渲染。
+    if (stateVersion !== undefined && Number(stateVersion) !== docVersion) return { stale: true };
     const n = Number(page);
     if (!Number.isInteger(n) || n < 1 || n > session.pages.length) throw new Error('页码超出范围。');
     const pw = Math.max(200, Math.min(4096, Math.round(Number(pixelWidth) || 1200)));
+    perfTrace('render-page enter', n, pw);
     const buf = await session.renderPagePng(n, pw);
+    perfTrace('render-page done', n, buf.length);
     return { dataUrl: 'data:image/png;base64,' + buf.toString('base64'), width: pw };
-  }));
+  }, true, 0));
   ipcMain.handle('doc:mouse', wrap((e, payload) => handleMouse(payload)));
   ipcMain.handle('doc:key', wrap((e, payload) => handleKey(payload)));
   ipcMain.handle('doc:type-text', wrap((e, payload) => typeText(payload)));
@@ -747,6 +782,10 @@ function createWindow() {
 if (!gotSingleInstanceLock) {
   app.quit();
 } else {
+  // 尽早预热（模块加载通常早于 app ready 约 0.5–1 秒）：提前加载 LibreOffice 模块并启动
+  // 可选的 PyMuPDF 进程池。两者失败都只影响加速，不影响正常打开。
+  getKit().catch(() => {});
+  getFitzAccelerator().catch(() => {});
   app.on('second-instance', (event, argv, workingDirectory) => {
     // 系统把双击文件/命令行参数交给已运行的实例；不创建第二个应用窗口。
     const incoming = findFileArg(argv, workingDirectory);
@@ -766,5 +805,6 @@ if (!gotSingleInstanceLock) {
   });
 }
 app.on('window-all-closed', () => { app.quit(); });
+app.on('will-quit', () => { shutdownFitzAccelerator(); });
 process.on('uncaughtException', (e) => { console.error('[HP printer fix] uncaughtException', e); });
 process.on('unhandledRejection', (e) => { console.error('[HP printer fix] unhandledRejection', e); });
